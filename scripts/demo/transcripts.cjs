@@ -1,4 +1,4 @@
-// Sample transcripts for the demo: 30 days of made-up Claude Code usage, the same every run (seeded), with
+// Sample transcripts for the demo: 75 days of made-up Claude Code usage, the same every run (seeded), with
 // enough variety for every report and dashboard panel: several projects and models, subagents, skills, an
 // MCP server, cache tiers, thinking, web searches, fast mode, long contexts, rate-limit hits.
 //   node transcripts.cjs <claude dir> <profile>   profiles: personal | work-pc | work-mac
@@ -18,18 +18,18 @@ const between = (a, b) => a + Math.floor(rnd() * (b - a + 1));
 const PROFILES = {
     personal: {
         projects: [['api-server', 5], ['web-app', 3], ['infra', 1]],
-        models: [['claude-opus-5', 6], ['claude-sonnet-5', 3], ['claude-fable-5-1', 1]],
-        sessionsPerDay: [1, 3], callsPerSession: [8, 40], fast: 0.08, limits: 2,
+        models: [['claude-opus-5-5', 6], ['claude-sonnet-5-5', 3], ['claude-fable-5-2', 1]],
+        sessionsPerDay: [1, 3], callsPerSession: [8, 40], fast: 0.1, limits: 4,
     },
     'work-pc': {
         projects: [['mobile-app', 4], ['data-pipeline', 2]],
-        models: [['claude-sonnet-5', 7], ['claude-opus-5', 2], ['claude-haiku-4-5', 1]],
-        sessionsPerDay: [1, 2], callsPerSession: [6, 30], fast: 0, limits: 3,
+        models: [['claude-sonnet-5-5', 7], ['claude-opus-5-5', 2], ['claude-haiku-5-5', 1]],
+        sessionsPerDay: [1, 2], callsPerSession: [6, 30], fast: 0.05, limits: 5,
     },
     'work-mac': {
         projects: [['docs-site', 3], ['mobile-app', 2]],
-        models: [['claude-haiku-4-5', 5], ['claude-sonnet-5', 4]],
-        sessionsPerDay: [0, 2], callsPerSession: [5, 25], fast: 0, limits: 1,
+        models: [['claude-haiku-5-5', 5], ['claude-sonnet-5-5', 4]],
+        sessionsPerDay: [0, 2], callsPerSession: [5, 25], fast: 0, limits: 2,
     },
 };
 const P = PROFILES[profile];
@@ -48,7 +48,7 @@ const add = (file, obj) => (lines[file] ??= []).push(JSON.stringify(obj));
 let seq = 0;
 const limits = [];
 
-for (let daysAgo = 29; daysAgo >= 0; daysAgo--) {
+for (let daysAgo = 74; daysAgo >= 0; daysAgo--) {
     const day = new Date(now - daysAgo * DAY);
     const weekend = [0, 6].includes(day.getDay());
     const sessions = weekend ? Math.round(between(...P.sessionsPerDay) / 3) : between(...P.sessionsPerDay);
@@ -81,7 +81,7 @@ for (let daysAgo = 29; daysAgo >= 0; daysAgo--) {
                 cache_creation: { ephemeral_5m_input_tokens: Math.round(fresh * 0.2), ephemeral_1h_input_tokens: Math.round(fresh * 0.8) },
                 output_tokens_details: { thinking_tokens: rnd() < 0.5 ? Math.round(output * rnd() * 0.6) : 0 },
                 ...(rnd() < 0.04 && { server_tool_use: { web_search_requests: between(1, 3) } }),
-                ...(rnd() < P.fast && model === 'claude-opus-5' && { speed: 'fast' }),
+                ...(rnd() < P.fast && ['claude-opus-5-5', 'claude-fable-5-2'].includes(model) && { speed: 'fast' }),
             };
             const call = {
                 type: 'assistant', requestId: 'req-' + id, timestamp: ts.toISOString(), sessionId: session, cwd: `/work/${project}`,
@@ -95,7 +95,7 @@ for (let daysAgo = 29; daysAgo >= 0; daysAgo--) {
             // streaming writes the same message again with more output: the duplicate the scan must fold
             if (i === 0) add(file, { ...call, message: { ...call.message, usage: { ...usage, output_tokens: 10 } } });
         }
-        if (limits.length < P.limits && rnd() < 0.12) {
+        if (limits.length < P.limits && rnd() < 0.04) {
             const ts = new Date(start.getTime() + calls * 90 * 1000);
             limits.push({ file, line: { timestamp: ts.toISOString(), quotaLimits: { rateLimitType: 'five_hour', status: 'rejected', resetsAt: Math.floor(ts.getTime() / 1000) + 3600 } } });
         }

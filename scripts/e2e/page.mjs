@@ -1,0 +1,32 @@
+// The dashboard in Chromium, inside the Playwright image: node page.mjs <url>
+// Prints what the page shows over the whole period as JSON: the total, the machines and the notices, and the page's
+// errors. The page is closed at the end, so a page served by `cc-cost report` says goodbye.
+import { chromium } from 'playwright';
+import { en } from '../../src/i18n/en.ts';
+
+const [url] = process.argv.slice(2);
+const T = en.dash;
+const browser = await chromium.launch();
+try {
+    const context = await browser.newContext({ locale: 'en-US', timezoneId: 'UTC' });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('dialog', (d) => {
+        errors.push(`dialog: ${d.message()}`);
+        void d.dismiss();
+    });
+    await page.goto(url);
+    await page.locator('.periods').getByRole('radio', { name: T.periods.all, exact: true }).click();
+    await page.locator('.periods [aria-checked="true"]', { hasText: T.periods.all }).waitFor();
+    const total = await page.locator('.receipt .total').textContent();
+    const notices = await page.locator('.notices li').allTextContents();
+    await page.locator('.side-nav a[href="#machines"]').click();
+    await page.locator('[data-screen="machines"]').waitFor();
+    // each row's machine, without the accounts under it
+    const machines = await page.locator('.machines .list tbody th').evaluateAll((ths) => ths.map((th) => th.firstChild.textContent));
+    await page.close({ runBeforeUnload: true });
+    console.log(JSON.stringify({ total, notices, machines, errors }));
+} finally {
+    await browser.close();
+}

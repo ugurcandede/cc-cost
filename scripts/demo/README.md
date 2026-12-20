@@ -13,8 +13,8 @@ own server without touching your real config, Claude folders, `~/.ssh` or schedu
 
 Everything lives in `$TMPDIR/cc-cost-demo` (`/tmp/cc-cost-demo`) and the `cc-cost-demo-sshd` container.
 
-The sample usage covers 30 days and is the same every run (`transcripts.cjs`, one profile per Claude
-folder): six projects, five models, subagents, skills, an MCP server, cache tiers, thinking, web searches,
+The sample usage covers 75 days and is the same every run (`transcripts.cjs`, one profile per Claude
+folder): six projects, four models, subagents, skills, an MCP server, cache tiers, thinking, web searches,
 fast mode, long contexts and a few rate-limit hits, so every report and dashboard panel has something to
 show. `termshot.cjs` renders the colored terminal reports as HTML pages for the docs' screenshots.
 `demo-pc` and `demo-mac` both run on this computer; the names only tell the two pretend machines apart.
@@ -25,6 +25,9 @@ show. `termshot.cjs` renders the colored terminal reports as HTML pages for the 
 - bash: Git Bash on Windows (run the commands there, not in PowerShell, which opens `.sh` files in a
   separate window)
 - Node 22.18 or newer (the sources run through type stripping)
+- the page built once, and again after a change to `src/dashboard`: `scripts/demo/demo.sh build`, which builds
+  it as the next major release (package.json keeps its version until the release), so the page and the docs'
+  screenshots name the version about to be released
 - `ssh`, `scp`, `ssh-keygen`, `ssh-keyscan`: built into macOS, Linux and Git for Windows
 
 ## Commands
@@ -37,6 +40,7 @@ scripts/demo/demo.sh server              # the files on the SSH server
 scripts/demo/demo.sh server-stop         # stop the SSH server, to test without it
 scripts/demo/demo.sh server-start        # start it again, with its files and host key
 scripts/demo/demo.sh down                # remove the container and the demo folder
+scripts/demo/demo.sh build               # build the page as the next major release (CC_COST_VERSION)
 ```
 
 The SSH server is a container that Docker starts by itself whenever Docker runs: after `up`, after Docker
@@ -79,7 +83,7 @@ refused: in that form only the first `:` separates the server from the folder. S
 
 After the address, setup connects at once and shows `✓ Connected to demo-pi:cc-cost`. On this first
 connection ssh records the server's host key in demo-pc's `known_hosts` by itself; nothing to confirm.
-The first sync then prints `exchanged with demo-pi:cc-cost` and a summary with demo-pc's 42 calls, both
+The first sync then prints `demo-pc: scanned 217 transcripts` and a summary with demo-pc's 4,827 calls, both
 accounts together.
 
 ## 2. A second machine
@@ -89,7 +93,7 @@ scripts/demo/demo.sh demo-mac config set remote demo-pi:cc-cost
 scripts/demo/demo.sh demo-mac            # uploads demo-mac's file, downloads demo-pc's
 scripts/demo/demo.sh demo-pc             # downloads demo-mac's file
 
-scripts/demo/demo.sh demo-pc machines    # demo-pc 42 calls, demo-mac 40
+scripts/demo/demo.sh demo-pc machines    # demo-pc 4,827 calls, demo-mac 932
 scripts/demo/demo.sh demo-pc models      # Opus, Sonnet and Haiku together
 scripts/demo/demo.sh server              # both machines' files on the server
 ```
@@ -108,16 +112,15 @@ scripts/demo/demo.sh demo-pc plan               # each account against its own p
 scripts/demo/demo.sh demo-pc blocks --last 1    # 5-hour windows, one timeline per account
 scripts/demo/demo.sh demo-pc models --account work
 scripts/demo/demo.sh demo-pc config             # Claude accounts: rename, change a plan, a sponsored seat
-scripts/demo/demo.sh demo-pc report             # serves the folder and opens the dashboard (see the browser on
-                                                # Windows): account buttons above the filters, a card per account
-                                                # in the total, chart by account
+scripts/demo/demo.sh demo-pc report --no-open   # prints the address the page is handed over at; open it in your
+                                                # browser: the accounts in the sidebar, each against its own plan
 ```
 
 Usage from before accounts were told apart has no account. To see the question setup asks about it, give
 demo-pc a month like that on the server and run `config` → Claude accounts → Usage from before accounts:
 
 ```bash
-docker exec cc-cost-demo-sshd sh -c 'cd /config/cc-cost/machines && echo "{\"rows\":[{\"d\":\"2026-07-01\",\"p\":\"old\",\"s\":\"old\",\"m\":\"claude-opus-5\",\"t\":[1000000,0,0,0,0,3,0,0,0,0,0,0,0,0]}],\"hourly\":[],\"sessions\":{},\"limits\":[]}" > demo-pc/2026-07.json && sed -i "s/\"months\":\[/\"months\":[\"2026-07\",/" demo-pc.json'
+docker exec cc-cost-demo-sshd sh -c 'cd /config/cc-cost/machines && printf "ccCost(\"machines/demo-pc/2026-07\",\n{\"rows\":[{\"d\":\"2026-07-01\",\"p\":\"old\",\"s\":\"old\",\"m\":\"claude-opus-5\",\"t\":[1000000,0,0,0,0,3,0,0,0,0,0,0,0,0]}],\"hourly\":[],\"sessions\":{},\"limits\":[]}\n);\n" > demo-pc/2026-07.cc-cost && sed -i "s/\"months\":\[/\"months\":[\"2026-07\",/" demo-pc.cc-cost'
 scripts/demo/demo.sh demo-pc accounts --no-sync # $5 under (unknown)
 scripts/demo/demo.sh demo-pc config             # give it to an account
 ```
@@ -136,7 +139,7 @@ scripts/demo/demo.sh demo-pc
 
 ```bash
 scripts/demo/demo.sh server-start
-scripts/demo/demo.sh demo-pc             # exchanged with demo-pi:cc-cost
+scripts/demo/demo.sh demo-pc             # syncs again
 ```
 
 **A new server.** Remove the container and start a new one: it is empty and has a new host key. Each
@@ -172,9 +175,10 @@ it is saved at once. `config --json` prints the settings instead.
 ## The browser on Windows
 
 Opening the dashboard from the demo starts the browser with the demo machine's AppData, so it creates a
-fresh browser profile in the demo folder. Answer No to "Open the dashboard?"; `scripts/demo/demo.sh
-demo-pc report` prints the address it serves the dashboard at, so paste that into your own browser and
-close the one it opened; the server stops by itself once no page is open.
+fresh browser profile in the demo folder. Answer No to "Open the dashboard?" and run
+`scripts/demo/demo.sh demo-pc report --no-open`: it prints the address without starting a browser, so
+paste that into your own. With an SSH server the page is served while it is open: once its tab is closed,
+a reload needs another `report`.
 
 ## Port
 
