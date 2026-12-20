@@ -11,12 +11,11 @@ import { listenLocal, type After, type Listen } from '../../src/cli/serve.ts';
 import { loadConfig } from '../../src/cli/config.ts';
 import { en } from '../../src/i18n/en.ts';
 import { fill } from '../../src/i18n/index.ts';
-import { shQuote } from '../../src/store/remote.ts';
-import { spawnRunner, type Runner } from '../../src/store/ssh.ts';
 import type { Store } from '../../src/store/store.ts';
 import { call, claudeDir } from '../scan/transcripts.ts';
 import { tempDir } from '../tmp.ts';
 import { cli, snapshot, world, type CliOptions, type World } from './harness.ts';
+import { remoteSide } from './server.ts';
 
 // A built page as the build writes it: its version, the 3.0 mark (none on a 2.0 page) and two hashed assets
 const html = (version: string, page3 = true) =>
@@ -201,13 +200,9 @@ async function fetchAll(s: Serving, files: string[], from: string) {
     }
 }
 
-// The server's side of ssh run by the local shell, in `home` as the remote home folder
-const shell = (home: string): Runner => (args, input) => spawnRunner('sh')(['-c', `cd ${shQuote(home)} && ${args.at(-1)}`], input);
-const POSIX = { skip: process.platform === 'win32' ? 'the server side needs a POSIX shell' : false };
-
-test('report in SSH mode (Review Focus #4): the current page and the data served once from memory, nothing written here', POSIX, async () => {
+test('report in SSH mode (Review Focus #4): the current page and the data served once from memory, nothing written here', async () => {
     const server = tempDir();
-    const runner = shell(server);
+    const runner = remoteSide(server);
     const w = world({ claude: [transcripts()], config: { remote: 'pi@host:data', machine: "Uğur's Mac #1 %20" } });
     w.env.CC_COST_DIR = ''; // a data folder would take the server's place
     const deps = { runner };

@@ -403,15 +403,18 @@ async function owners() {
 test('doctor on the owner\'s data folder: the approved layout, in English and Turkish', async () => {
     const { w, opts } = await owners();
     const { lines, json } = await doctor(w, opts);
+    // shown with this system's separator
+    const pkg = path.join('~', '.nvm', 'versions', 'node', 'v25.9.0', 'lib', 'node_modules', '@ugurcandede', 'cc-cost');
+    const hook = path.join('~', '.claude', 'settings.json');
     assert.deepEqual(lines, [
         'cc-cost doctor · 2 problems, 4 notes',
         '',
         'This Mac',
         '  ✗ The daily schedule runs cc-cost 2.0.0',
-        '      ~/.nvm/versions/node/v25.9.0/lib/node_modules/@ugurcandede/cc-cost',
+        `      ${pkg}`,
         '      → cc-cost setup, then with Node v25.9.0 active: npm uninstall -g @ugurcandede/cc-cost (the 2.0 copy)',
         '  ✗ The SessionEnd hook runs cc-cost 2.0.0',
-        '      ~/.claude/settings.json',
+        `      ${hook}`,
         '      → cc-cost setup (fixes both)',
         '',
         'Machines',
@@ -445,10 +448,10 @@ test('doctor on the owner\'s data folder: the approved layout, in English and Tu
         '',
         'Bu Mac',
         '  ✗ Günlük zamanlama cc-cost 2.0.0 çalıştırıyor',
-        '      ~/.nvm/versions/node/v25.9.0/lib/node_modules/@ugurcandede/cc-cost',
+        `      ${pkg}`,
         '      → cc-cost setup, ardından Node v25.9.0 etkinken: npm uninstall -g @ugurcandede/cc-cost (2.0 kopyası)',
         '  ✗ SessionEnd hook\'u cc-cost 2.0.0 çalıştırıyor',
-        '      ~/.claude/settings.json',
+        `      ${hook}`,
         '      → cc-cost setup (ikisini de düzeltir)',
         '',
         'Makineler',

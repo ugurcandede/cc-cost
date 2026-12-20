@@ -11,12 +11,12 @@ import { moveStore } from '../../src/cli/move.ts';
 import { decode } from '../../src/core/files.ts';
 import { en } from '../../src/i18n/en.ts';
 import { fill } from '../../src/i18n/index.ts';
-import { shQuote } from '../../src/store/remote.ts';
-import { spawnRunner, type Runner, type RunResult } from '../../src/store/ssh.ts';
+import type { Runner, RunResult } from '../../src/store/ssh.ts';
 import { folderStore } from '../../src/store/folder.ts';
 import { call, claudeDir } from '../scan/transcripts.ts';
 import { tempDir } from '../tmp.ts';
 import { cli, data20, NOW, snapshot, world, type World } from './harness.ts';
+import { remoteSide } from './server.ts';
 
 // A machine's data moving with `config set syncDir|remote`: copied, read back, merged with what the new place holds of
 // it, refused when the old place cannot be read; the old place keeps its copy.
@@ -25,9 +25,6 @@ const posix = (files: Record<string, string>) => Object.fromEntries(Object.entri
 const own = (files: Record<string, string>) => Object.keys(files).filter((f) => f.startsWith('machines/pc')).sort();
 const rowsOf = async (dir: string) => whole(loadOwn(await folderStore(dir).read({ own: 'pc' }), 'pc'))!.rows.map((r) => `${r.d} ${r.s} ${r.t[5]}`).sort();
 const indexOf = (dir: string) => decode(INDEX, fs.readFileSync(path.join(dir, ...INDEX.split('/')), 'utf8')) as Index;
-// The server's side of ssh run by the local shell, in `home` as the remote home folder
-const shell = (home: string): Runner => (args, input) => spawnRunner('sh')(['-c', `cd ${shQuote(home)} && ${args.at(-1)}`], input);
-const POSIX = { skip: process.platform === 'win32' ? 'the server side needs a POSIX shell' : false };
 const refused = 'ssh: connect to host host port 22: Connection refused';
 const down = async (): Promise<RunResult> => ({ status: 255, stdout: Buffer.alloc(0), stderr: refused });
 
@@ -160,9 +157,9 @@ test('a rename cut off is finished first, in the old place; the data moves under
     assert.deepEqual(Object.keys(posix(snapshot(b))).filter((f) => f.startsWith('machines/')).sort(), [INDEX, headerPath('desk'), monthPath('desk', '2026-09')].sort());
 });
 
-test('folder to SSH, SSH to SSH and SSH to folder, through the server\'s shell', POSIX, async () => {
+test('folder to SSH, SSH to SSH and SSH to folder, through the server\'s shell', async () => {
     const server = tempDir();
-    const runner = shell(server);
+    const runner = remoteSide(server);
     const a = tempDir();
     const w = await synced({ syncDir: a }, ['2026-09-10'], runner);
     const r = await set(w, 'remote', 'pi@host:data', [], runner);
@@ -181,9 +178,9 @@ test('folder to SSH, SSH to SSH and SSH to folder, through the server\'s shell',
     assert.deepEqual(own(posix(snapshot(a))), [headerPath('pc'), monthPath('pc', '2026-09')]);
 });
 
-test('a file that reads back otherwise on the server: refused, the config unchanged', POSIX, async () => {
+test('a file that reads back otherwise on the server: refused, the config unchanged', async () => {
     const server = tempDir();
-    const inner = shell(server);
+    const inner = remoteSide(server);
     // every write is followed by another writer's change to the month
     const runner: Runner = async (args, input) => {
         const r = await inner(args, input);

@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { stripVTControlCharacters } from 'node:util';
 import { headerPath, monthPath } from '../../src/archive/files.ts';
-import { loadConfig, saveConfig, type Config } from '../../src/cli/config.ts';
+import { configFile, loadConfig, saveConfig, type Config } from '../../src/cli/config.ts';
 import { createContext, type Io } from '../../src/cli/context.ts';
 import { en } from '../../src/i18n/en.ts';
 import { fill } from '../../src/i18n/index.ts';
@@ -613,7 +613,7 @@ test('setup spawned in a terminal: drawn and answered through the process\'s own
         p.on('exit', (code) => { clearTimeout(timer); clearTimeout(kill); resolve({ code, out: stripVTControlCharacters(out) }); });
         next();
     });
-    const file = path.join(h, '.config', 'cc-cost', 'config.json');
+    const file = configFile(env, process.platform);
     const r = await spawned(['setup', '--no-schedule', '--no-hook'], ['\r', '\r', 'Work\r', '\r']);
     assert.equal(r.code, 0, r.out);
     assert.match(r.out, /Language {2}✓ English/);

@@ -9,7 +9,7 @@ import { encode, INDEX } from '../../src/archive/files.ts';
 import {
     afterCommand, analyticsFile, analyticsState, batch, ENDPOINT, endpoint, flush, hashMachine, honourDnt, machineId, record, recordSetup, uuid7, where, type Event,
 } from '../../src/cli/analytics.ts';
-import { loadConfig, saveConfig, type Config } from '../../src/cli/config.ts';
+import { configDir, loadConfig, saveConfig, type Config } from '../../src/cli/config.ts';
 import { createContext, type Io } from '../../src/cli/context.ts';
 import { en } from '../../src/i18n/en.ts';
 import { fill } from '../../src/i18n/index.ts';
@@ -608,13 +608,13 @@ test('the batches of a full fixture hold no path, name, id of the archive, cost 
 
 test('a spawned cc-cost with no statistics settings of its own sends nothing: DO_NOT_TRACK reaches it from test/isolate.mjs', async () => {
     const home = tempDir('cc-cost-e2e-home-');
-    const config = path.join(home, '.config', 'cc-cost');
+    const base = { HOME: home, USERPROFILE: home, XDG_CONFIG_HOME: path.join(home, '.config'), APPDATA: path.join(home, 'AppData') };
+    const config = configDir(base, process.platform);
     fs.mkdirSync(config, { recursive: true });
     const bin = path.join(import.meta.dirname, '..', '..', 'src', 'cli', 'bin.ts');
     // status fetches nothing else: the child has no preload limiting its network
     const spawned = (env: Record<string, string>) => {
         fs.writeFileSync(path.join(config, 'analytics.json'), JSON.stringify({ v: 1, installId: 'i', shown: true, counts: {}, queue: [] }));
-        const base = { HOME: home, USERPROFILE: home, XDG_CONFIG_HOME: path.join(home, '.config'), APPDATA: path.join(home, 'AppData') };
         return execFileAsync(process.execPath, [bin, 'status'], { env: { ...base, CC_COST_ANALYTICS_URL: url, CI: '', ...env }, timeout: 30_000 });
     };
     const off = await spawned({});

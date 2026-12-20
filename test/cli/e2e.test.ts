@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 import path from 'node:path';
 import { test } from 'node:test';
+import { pathToFileURL } from 'node:url';
 import { configDir } from '../../src/cli/config.ts';
 import { shortDate } from '../../src/cli/format.ts';
 import { en } from '../../src/i18n/en.ts';
@@ -300,7 +301,7 @@ test('e2e: an installed copy without a terminal never heals a broken hook; in a 
     assert.equal(fs.readFileSync(settings, 'utf8'), text, 'the hook left as it was');
 
     // the control: stdin and stdout posing as a terminal (test/fake-tty.mjs), the same copy heals it
-    const tty = run('--import', path.join(ROOT, 'test', 'fake-tty.mjs'));
+    const tty = run('--import', pathToFileURL(path.join(ROOT, 'test', 'fake-tty.mjs')).href);
     assert.equal(tty.status, 0, tty.stderr);
     assert.equal(hookRunner(settings)!.script, fs.realpathSync(bin).replace(/\\/g, '/'));
 });
