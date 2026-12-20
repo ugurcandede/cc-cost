@@ -16,7 +16,7 @@
     "dashboard",
     "analytics"
   ],
-  "homepage": "https://github.com/ugurcandede/cc-cost#readme",
+  "homepage": "https://ugurcandede.github.io/apps/tools/cc-cost/",
   "bugs": {
     "url": "https://github.com/ugurcandede/cc-cost/issues"
   },
@@ -42,20 +42,33 @@
     "cc-cost": "dist/cli.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "!dist/.*.tmp"
   ],
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc",
-    "dev": "node src/cli.ts",
-    "test": "node --test \"test/**/*.test.ts\"",
-    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --page && node src/cli/bin.ts",
+    "test": "node --max-old-space-size=4096 --import ./test/isolate.mjs --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-exclude=\"src/cli/bin.ts\" --test-coverage-exclude=\"src/dashboard/entry.ts\" --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 \"test/!(build).test.ts\" \"test/core/**/*.test.ts\" \"test/store/**/*.test.ts\" \"test/archive/**/*.test.ts\" \"test/scan/**/*.test.ts\" \"test/cli/**/*.test.ts\" \"test/reports/**/*.test.ts\" \"test/setup/**/*.test.ts\" \"test/i18n/**/*.test.ts\" \"test/dashboard/**/*.test.ts\" \"test/browser/guard.test.ts\"",
+    "test:build": "yarn build && node --max-old-space-size=4096 --import ./test/isolate.mjs --test test/build.test.ts",
+    "test:browser": "node --max-old-space-size=4096 --import ./test/isolate.mjs --test \"test/browser/**/*.test.ts\"",
+    "test:browser:docker": "yarn build && docker run --rm --ipc=host -v \"$PWD\":/work -w /work -e CC_COST_BROWSERS -e CC_COST_PROOF_DIR mcr.microsoft.com/playwright:v1.66.1-noble node --max-old-space-size=4096 --import ./test/isolate.mjs --test \"test/browser/**/*.test.ts\"",
+    "test:ssh": "node --max-old-space-size=4096 --import ./test/isolate.mjs --test \"test/store-ssh/*.test.ts\"",
+    "test:ssh:docker": "bash scripts/sshd/run.sh",
+    "e2e:docker": "bash scripts/e2e/run.sh",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.dom.json",
     "prepack": "yarn typecheck && yarn test && yarn build"
   },
   "devDependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/schibsted-grotesk": "^5.3.1",
     "@types/node": "^22.20.3",
+    "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.4",
+    "playwright": "1.66.1",
+    "preact": "^11.3.0",
     "typescript": "^6.0.3"
   },
   "engines": {

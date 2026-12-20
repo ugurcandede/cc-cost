@@ -43,8 +43,8 @@ Yarn 2 and later have no global installs: install with npm, or try a report once
 `yarn dlx @ugurcandede/cc-cost` (or `npx @ugurcandede/cc-cost`). `setup` needs a permanent install,
 since the schedule and hook point at it.
 
-Coming from cc-cost 1.x: update every machine; what changes is in
-[moving from 1.x](docs/maintenance.md#moving-from-cc-cost-1x).
+Coming from cc-cost 2 or 1.x: update every machine, then run `cc-cost` once on each; what changes is in
+[upgrading to cc-cost 3](docs/maintenance.md#upgrading-to-cc-cost-3).
 
 ## Prerequisites
 
@@ -64,6 +64,7 @@ cc-cost insights             # context size, cache efficiency, what drives the c
 cc-cost plan                 # API equivalent vs your plans (Pro, Max, Team), per account and together
 cc-cost blocks               # usage in Claude's 5-hour windows
 cc-cost status               # settings, machines, schedule, hook
+cc-cost doctor               # what is wrong with the schedule, the hook or the data folder, and what to do
 cc-cost update               # update to the latest version
 ```
 
@@ -97,8 +98,10 @@ cc-cost insights --lang tr        # interface language: en (default) or tr
   service in between.
 - **Several Claude accounts**: a Max account and a Team seat, each against its own plan, together or apart.
 - **History that stays**: numbers are kept after Claude Code deletes old transcripts.
-- **A dashboard with nothing to run**: one page beside the data, served by `cc-cost report` or by any web
-  server on your own server; date, machine, account, project and model filters.
+- **A dashboard with nothing to run**: one page beside the data, opened by `cc-cost report` straight from
+  the folder, or by any web server on your own server. Periods or a range of days of your own; machine,
+  account, project and model filters; the daily chart split by model, account, project or machine; light,
+  dark or the system's theme; the choices kept in the browser until "Reset view".
 - **Insights, not just totals**: context size per call, cache hit ratio, subagents, skills, MCP servers,
   the costliest sessions.
 - **Current prices**: read from Anthropic's pricing page daily, with a bundled fallback.
@@ -107,19 +110,19 @@ cc-cost insights --lang tr        # interface language: en (default) or tr
 
 <table>
   <tr>
-    <td><img src="docs/assets/accounts.png" alt="Two Claude accounts: buttons to pick one, and a card per account with its cost, share and plan multiple"></td>
-    <td><img src="docs/assets/chart-by-account.png" alt="Daily cost stacked by account"></td>
+    <td><img src="docs/assets/accounts.png" alt="Two Claude accounts in the sidebar, each with its plan and plan multiple, one picked"></td>
+    <td><img src="docs/assets/limits.png" alt="Month by month against every plan, today's 5-hour blocks, rate-limit hits, busiest hours"></td>
   </tr>
   <tr>
     <td><sub>Accounts: each against its own plan, together or apart</sub></td>
-    <td><sub>Daily cost, stacked by account, project, machine or model</sub></td>
+    <td><sub>Limits and plans: every plan per month, 5-hour blocks, limit hits</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/assets/cost-and-context.png" alt="Cost by token type and calls by context size"></td>
+    <td><img src="docs/assets/sessions.png" alt="The most expensive sessions and calls by context size"></td>
     <td><img src="docs/assets/terminal-plan.png" alt="cc-cost plan in the terminal: API equivalent against every plan, then per account"></td>
   </tr>
   <tr>
-    <td><sub>Where the cost goes and how big the contexts are</sub></td>
+    <td><sub>The costliest sessions and how big the contexts get</sub></td>
     <td><sub><code>cc-cost plan</code>: what the same usage would cost at API prices, per plan and per account</sub></td>
   </tr>
 </table>
@@ -133,27 +136,30 @@ What cc-cost keeps in the data folder, the shared folder or the folder on your s
 ```
 <data folder>/
 ├── machines/
-│   ├── index.json          # the machines, for the dashboard
-│   ├── work-pc.json        # one per machine, written only by that machine: time zone, accounts, months
+│   ├── index.cc-cost           # the machines, for the dashboard
+│   ├── work-pc.cc-cost         # one per machine, written only by it: id, time zone, accounts, months
 │   ├── work-pc/
-│   │   ├── 2026-09.json    # that machine's usage, one file per month
-│   │   └── 2026-10.json
-│   ├── macbook.json
+│   │   ├── 2026-09.cc-cost     # that machine's usage, one file per month
+│   │   ├── 2026-10.cc-cost
+│   │   └── prices.cc-cost      # the prices that machine read from the pricing page last
+│   ├── macbook.cc-cost
 │   └── macbook/
-├── pricing.json            # prices read from the pricing page once a day, and your own under "overrides"
-└── dashboard.html          # the dashboard: one static page that reads the files above when opened
+├── pricing.cc-cost             # your own prices, if you add any
+├── dashboard.html              # the dashboard: a static page that reads the files above when opened
+├── dashboard/                  # its script and style
+└── backup/                     # the cc-cost 2 files each machine converted, kept once
 ```
 
 and on each machine:
 
 ```
-~/.config/cc-cost/          # %APPDATA%\cc-cost on Windows
-├── config.json             # cc-cost config
-└── update-check.json       # when the npm registry was last asked for a newer version
+~/.config/cc-cost/              # %APPDATA%\cc-cost on Windows
+├── config.json                 # cc-cost config
+└── update-check.json           # when the npm registry was last asked for a newer version
 ```
 
 With a server over SSH, the data folder is on the server and nothing else is kept on the machines: each
-command pulls the folder, works on it and pushes back what it changed.
+command reads and writes the files it needs over `ssh`, in memory.
 
 ## Safety
 
@@ -162,10 +168,15 @@ command pulls the folder, works on it and pushes back what it changed.
 - **The archive only grows.** A day older than Claude Code's cleanup window is never overwritten by a
   scan that may see only part of it.
 - **No sync conflicts.** Each machine writes only its own files, through write-then-rename; the dashboard
-  page is written once per cc-cost version.
+  page is written once per cc-cost version. Nothing shared is rewritten daily.
+- **Nothing removed unread.** A machine converting its cc-cost 2 files reads the new ones back before it
+  removes the old, and keeps a copy of them in `backup/`.
 - **Your Claude Code settings are backed up** to `settings.json.cc-cost.bak` before the hook is added;
   other hooks are left alone. `cc-cost setup --remove` takes the schedule and the hook away.
 - Read-only toward transcripts: cc-cost never modifies `~/.claude/projects`.
+- **Anonymous statistics, once a day**: the setup, the operating system and how often each command ran;
+  never costs, token counts, names or paths. Off with `cc-cost config set analytics false` or
+  `DO_NOT_TRACK=1`; what is sent is in [docs/configuration.md](docs/configuration.md#anonymous-statistics).
 
 ## Further reading
 
@@ -174,7 +185,8 @@ command pulls the folder, works on it and pushes back what it changed.
 - [docs/configuration.md](docs/configuration.md): settings, the shared folder, price overrides, privacy
 - [docs/how-it-works.md](docs/how-it-works.md): how costs are calculated, deduplication, the archive,
   and what cc-cost can't see
-- [docs/maintenance.md](docs/maintenance.md): automatic runs, status, moving from the original script
+- [docs/maintenance.md](docs/maintenance.md): automatic runs, status, `doctor`, upgrading to cc-cost 3,
+  development
 
 ---
 <p align="center">
