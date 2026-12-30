@@ -547,6 +547,10 @@ test('viewData: without a configured plan, rows without an account take the plan
     assert.equal(fallback([{ ...mac, plan: 'max20x' }, older]), 'max20x');
     assert.equal(fallback([{ ...mac, plan: 'max20x', updated: '2026-11-01T00:00:00Z' }, older]), 'pro');
     assert.equal(fallback([mac, older]), 'pro');
+    // a machine whose 2.0 header has no update date counts as the oldest, before or after the other
+    const undated = { ...older, updated: undefined as unknown as string };
+    assert.equal(fallback([{ ...mac, plan: 'max20x' }, undated]), 'max20x');
+    assert.equal(fallback([undated, { ...mac, plan: 'max20x' }]), 'max20x');
     // the configured plan wins
     assert.equal(viewData([{ ...mac, plan: 'max5x' }], TABLE, 'pro').plan, 'pro');
     // and it prices those rows the way the CLI's plan does

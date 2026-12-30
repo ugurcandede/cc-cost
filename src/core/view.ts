@@ -266,14 +266,15 @@ export interface Filters {
 
 // Every machine's data, priced. `plan`: the plan for rows that belong to no account (rows from before accounts were
 // told apart), as the CLI's configured plan. Without one (the page), the plan the header of the machine those rows come
-// from names; when several machines have such rows, the most recently updated one with a plan.
+// from names; when several machines have such rows, the most recently updated one with a plan (a 2.0 header without a
+// date counts as the oldest).
 export interface ViewData extends ReturnType<typeof priceRows> {
     snaps: Snapshot[];
     table: PriceTable;
     plan?: string;
 }
 const ownerlessPlan = (snaps: Snapshot[]) =>
-    snaps.filter((s) => s.plan && !s.unassigned && s.rows.some((r) => !r.ac)).sort((a, b) => b.updated.localeCompare(a.updated))[0]?.plan;
+    snaps.filter((s) => s.plan && !s.unassigned && s.rows.some((r) => !r.ac)).sort((a, b) => (b.updated ?? '').localeCompare(a.updated ?? ''))[0]?.plan;
 export const viewData = (snaps: Snapshot[], table: PriceTable, plan = ownerlessPlan(snaps)): ViewData => ({ ...priceRows(snaps, table), snaps, table, plan });
 
 // A period's first and last day; no first day for all of it
