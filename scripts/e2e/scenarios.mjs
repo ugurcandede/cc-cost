@@ -647,7 +647,9 @@ async function main() {
         // nothing of the data: no name, path, id of the archive, cost or token count
         const strings = [], numbers = [];
         JSON.parse(JSON.stringify(b ?? {}), (k, v) => (strings.push(k), typeof v === 'string' ? strings.push(v) : typeof v === 'number' && numbers.push(v), v));
-        const names = ['ssh-a', 'ssh-b', 'dir-a', 'dir-b', 'old-laptop', 'old-desktop', 'Personal', 'Work', 'e2e-', '/home', '/work', 'Dropbox', 'cc-cost-e2e', ID.P, ID.W, config(m).machineId];
+        // the login's own ids, not a prefix of them: a random id may hold "e2e-" in its hex; none of these can be in one
+        const logins = Object.values(LOGIN).flatMap((l) => [l.accountUuid, l.organizationUuid]);
+        const names = ['ssh-a', 'ssh-b', 'dir-a', 'dir-b', 'old-laptop', 'old-desktop', 'Personal', 'Work', ...logins, '/home', '/work', 'Dropbox', 'cc-cost-e2e', ID.P, ID.W, config(m).machineId];
         const leaks = strings.filter((x) => names.some((n) => x.includes(n)) || ['api', 'web'].includes(x));
         eq(S, `${m}: no name, path or id of the archive`, leaks, []);
         const report = [];

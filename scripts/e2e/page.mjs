@@ -25,7 +25,20 @@ try {
     await page.locator('[data-screen="machines"]').waitFor();
     // each row's machine, without the accounts under it
     const machines = await page.locator('.machines .list tbody th').evaluateAll((ths) => ths.map((th) => th.firstChild.textContent));
+    // the page says goodbye from pagehide (sendBeacon), which the browser sends once the page is gone: the browser
+    // stays until a served page's server has stopped (a request outside its token's path keeps nothing up), or 10 s
+    const gone = page.waitForEvent('close');
     await page.close({ runBeforeUnload: true });
+    await gone;
+    if (new URL(url).searchParams.has('serve')) {
+        for (const until = Date.now() + 10_000; Date.now() < until; await new Promise((r) => setTimeout(r, 200))) {
+            try {
+                await fetch(new URL('/', url));
+            } catch {
+                break;
+            }
+        }
+    }
     console.log(JSON.stringify({ total, notices, machines, errors }));
 } finally {
     await browser.close();
