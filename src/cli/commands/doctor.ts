@@ -100,8 +100,11 @@ export async function doctor(ctx: Context, deps: DoctorDeps): Promise<number> {
         entries.push({ group: 'mac', level: 'note', title: D.scheduleUnknown, detail: [], action: D.scheduleUnknownDo, raw: [{ check: 'scheduleUnknown' }] });
     else if (ctx.config.setup && !runs[0]!.installed) {
         const reason = schedulerMissing(sys, t);
+        // what keeps it current instead: the hook, when one of ours is there (setup --remove leaves setup set)
+        const hooked = runs.slice(1).some((r) => r.installed);
         entries.push({
-            group: 'mac', level: 'note', title: D.noSchedule, detail: [], action: reason ? fill(D.noSchedulerDo, { reason }) : D.noScheduleDo,
+            group: 'mac', level: 'note', title: hooked ? D.noSchedule : D.noScheduleNoHook, detail: [],
+            action: reason ? fill(hooked ? D.noSchedulerDo : D.noSchedulerNoHookDo, { reason }) : D.noScheduleDo,
             raw: [{ check: 'noSchedule', ...(reason && { reason }) }],
         });
     }

@@ -222,8 +222,8 @@ test('e2e: doctor finds a ghost (one machine under two names); forget --yes remo
     }]);
     const G = en.doctor.groups;
     assert.equal(ok(cc(mac!, 'doctor')).out, [
-        'cc-cost doctor · 2 notes', '', G[process.platform === 'darwin' || process.platform === 'win32' ? process.platform : 'other'], `  i ${en.doctor.noSchedule}`,
-        `      → ${['darwin', 'win32'].includes(process.platform) ? en.doctor.noScheduleDo : fill(en.doctor.noSchedulerDo, { reason: en.setup.noSystemctl })}`,
+        'cc-cost doctor · 2 notes', '', G[process.platform === 'darwin' || process.platform === 'win32' ? process.platform : 'other'], `  i ${en.doctor.noScheduleNoHook}`,
+        `      → ${['darwin', 'win32'].includes(process.platform) ? en.doctor.noScheduleDo : fill(en.doctor.noSchedulerNoHookDo, { reason: en.setup.noSystemctl })}`,
         '', 'Machines', `  ! ${title}`, '      and holds 4 sessions mac also has (counted twice)', '      → cc-cost forget 10.0.0.12',
     ].join('\n') + '\n');
 

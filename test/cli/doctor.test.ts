@@ -56,8 +56,9 @@ function shows(heading: string, groups: [string, string[]][]) {
 // The findings of --json: the checks as 2.0 gave them, with the entry each is shown in
 const found = (entry: { group: string; level: string; title: string; action?: string }, ...raw: object[]) => raw.map((r) => ({ ...r, ...entry }));
 // Once setup has run (or a config was taken over by a first sync), a computer without a schedule gets a note
-const NO_SCHEDULE = { group: 'mac', level: 'note', title: D.noSchedule, action: D.noScheduleDo };
-const noSchedule: [string, string[]] = ['This computer', [`  i ${D.noSchedule}`, `      → ${D.noScheduleDo}`]];
+// (with no hook either: these computers have none)
+const NO_SCHEDULE = { group: 'mac', level: 'note', title: D.noScheduleNoHook, action: D.noScheduleDo };
+const noSchedule: [string, string[]] = ['This computer', [`  i ${D.noScheduleNoHook}`, `      → ${D.noScheduleDo}`]];
 // A Linux with systemd's user manager running, which doctor asks before it says to run setup
 const systemd: CliOptions = { deps: { exec: () => ({ status: 0, stdout: '', stderr: '' }) } };
 
@@ -546,16 +547,24 @@ test('doctor in a terminal: ✗ red, ! yellow, i dim, the heading, groups and ac
     assert.equal((await cli(w, ['doctor', '--no-color'], { io: { ...opts.io, color: true } })).out, plain);
 });
 
-test('doctor: no schedule once setup has run is a note; where no scheduler can be used, it says why instead of setup', async () => {
-    const w = world({ config: { setup: true } });
-    const note = async (opts: CliOptions) => (await doctor(w, opts)).json.map(({ group, title, ...f }) => f);
-    assert.deepEqual(await note(systemd), [{ check: 'noSchedule', level: 'note', action: D.noScheduleDo }]);
+test('doctor: no schedule once setup has run is a note, which names the hook only when there is one; where no scheduler can be used, it says why instead of setup', async () => {
+    const claude = claudeDir({});
+    const w = world({ claude: [claude], config: { setup: true } });
+    const note = async (opts: CliOptions) => (await doctor(w, opts)).json.map(({ group, ...f }) => f);
+    // after setup --remove: setup stays set, the hook is gone too
+    assert.deepEqual(await note(systemd), [{ check: 'noSchedule', level: 'note', title: D.noScheduleNoHook, action: D.noScheduleDo }]);
+    assert.equal(D.noScheduleNoHook, 'No daily schedule and no SessionEnd hook: the numbers are current only after a cc-cost run');
+    const failing = (fails: string) => (_: string, args: string[]) => ({ status: args.includes(fails) ? 1 : 0, stdout: '', stderr: 'Failed to connect to bus' });
+    assert.deepEqual(await note({ deps: { exec: failing('--version') } }), [
+        { check: 'noSchedule', reason: en.setup.noSystemctl, level: 'note', title: D.noScheduleNoHook, action: fill(D.noSchedulerNoHookDo, { reason: en.setup.noSystemctl }) },
+    ]);
+    installHook({ node: process.execPath, script: script(JSON.stringify({ version: '3.0.0' })) }, path.join(claude, 'settings.json'));
+    assert.deepEqual(await note(systemd), [{ check: 'noSchedule', level: 'note', title: D.noSchedule, action: D.noScheduleDo }]);
     // macOS and Windows always have one: nothing is asked
     const none = { exec: () => assert.fail('nothing to ask') };
-    assert.deepEqual(await note({ io: { platform: 'darwin' }, deps: none }), [{ check: 'noSchedule', level: 'note', action: D.noScheduleDo }]);
+    assert.deepEqual(await note({ io: { platform: 'darwin' }, deps: none }), [{ check: 'noSchedule', level: 'note', title: D.noSchedule, action: D.noScheduleDo }]);
     for (const [fails, reason] of [['--version', en.setup.noSystemctl], ['show-environment', en.setup.noUserManager]]) {
-        const exec = (_: string, args: string[]) => ({ status: args.includes(fails!) ? 1 : 0, stdout: '', stderr: 'Failed to connect to bus' });
-        assert.deepEqual(await note({ deps: { exec } }), [{ check: 'noSchedule', reason, level: 'note', action: fill(D.noSchedulerDo, { reason }) }]);
+        assert.deepEqual(await note({ deps: { exec: failing(fails!) } }), [{ check: 'noSchedule', reason, level: 'note', title: D.noSchedule, action: fill(D.noSchedulerDo, { reason }) }]);
     }
     // each systemctl call waits at most 5 s; one stopped there tells nothing, and the note stays as it is
     for (const hangs of ['--version', 'show-environment']) {
@@ -564,7 +573,7 @@ test('doctor: no schedule once setup has run is a note; where no scheduler can b
             timeouts.push(opts?.timeout);
             return args.includes(hangs) ? { status: null, stdout: '', stderr: 'spawnSync systemctl ETIMEDOUT', timedOut: true as const } : { status: 0, stdout: '', stderr: '' };
         };
-        assert.deepEqual(await note({ deps: { exec } }), [{ check: 'noSchedule', level: 'note', action: D.noScheduleDo }], hangs);
+        assert.deepEqual(await note({ deps: { exec } }), [{ check: 'noSchedule', level: 'note', title: D.noSchedule, action: D.noScheduleDo }], hangs);
         assert.ok(timeouts.length && timeouts.every((ms) => ms === 5000), hangs);
     }
     // before setup, nothing

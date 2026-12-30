@@ -364,6 +364,8 @@ test('config set: 2.0\'s checks, a message and exit 1 for a bad value; the confi
     await bad('remote', 'nohost', fill(en.setup.remoteInvalid, { remote: 'nohost' }));
     await bad('machine', 'work/pc', fill(en.configCheck.machine, { value: 'work/pc' }));
     await bad('machine', 'index', fill(en.configCheck.machine, { value: 'index' }));
+    await bad('machine', 'Backup', fill(en.configCheck.machine, { value: 'Backup' }));
+    assert.ok(en.configCheck.machine.endsWith('and not "index" or "backup"'));
     await bad('machine', undefined, fill(en.configCheck.machine, { value: '' }));
     await bad('syncDir', '', en.configCheck.syncDir);
     await bad('syncDir', undefined, en.configCheck.syncDir);
