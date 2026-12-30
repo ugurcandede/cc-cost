@@ -127,7 +127,8 @@ for (const name of names) {
             cc(odd, 'report', '--no-open');
             server = await serveFolder(folder);
             browser = await launch();
-            context = await browser.newContext({ locale: 'en-US', timezoneId: 'UTC' });
+            // the totals read at rest, no count-up under way (motion.test.ts checks the motion)
+            context = await browser.newContext({ locale: 'en-US', timezoneId: 'UTC', reducedMotion: 'reduce' });
         });
         after(async () => {
             await browser?.close();

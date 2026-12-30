@@ -204,7 +204,8 @@ for (const name of names) {
             cc(home(folder, { machine: 'OFFICE-PC', claudeDirs: [c.dir, d.dir], accounts: { [c.id]: { name: 'Side projects' }, [d.id]: { name: 'Sponsored', plan: 'free' } } }), 'report', '--no-open');
             server = await serveFolder(folder);
             browser = await launch();
-            page = await browser.newPage({ locale: 'en-US', timezoneId: 'UTC' });
+            // the layout at rest: no motion (motion.test.ts checks it)
+            page = await browser.newPage({ locale: 'en-US', timezoneId: 'UTC', reducedMotion: 'reduce' });
             await page.clock.setFixedTime(NOW);
         });
         after(async () => {
