@@ -4,6 +4,7 @@
 // is pinned to the window; on a narrow window it starts as icons and opens over the page; on a phone, folded, it is a
 // strip of the logo and its button.
 import { h, type ComponentChildren } from 'preact';
+import { useEffect, useState } from 'preact/hooks';
 import { byCost, groupBy, localClock, totals } from '../core/aggregate.ts';
 import { PLAN_NAMES, isBetaPlan } from '../core/plans.ts';
 import { sourceName } from '../core/pricing.ts';
@@ -203,7 +204,18 @@ function Language({ t, lang, open, onLang }: { t: Texts; lang: Lang; open: boole
 }
 
 export function Sidebar(p: SidebarProps) {
-    const { t, lang, collapsed } = p;
+    const { t, lang } = p;
+    // The overlay as drawn: closed back to the rail or the strip, it stays open over the page while it slides out
+    // (style.css), until that animation ends or 260 ms have passed; opened, or the window wide again, it follows at once
+    const [shown, setShown] = useState(p.overlay);
+    if (p.overlay !== shown && (p.overlay || !p.collapsed)) setShown(p.overlay);
+    const closing = shown && !p.overlay;
+    useEffect(() => {
+        if (!closing) return;
+        const later = setTimeout(() => setShown(false), 260);
+        return () => clearTimeout(later);
+    }, [closing]);
+    const collapsed = p.collapsed && !closing;
     const open = !collapsed;
     const side = collapsed ? t.expand : t.collapse;
     const { about } = p;
@@ -213,7 +225,8 @@ export function Sidebar(p: SidebarProps) {
     const modes: Record<ThemePref, string> = { light: t.themeLight, dark: t.themeDark, system: t.themeSystem };
     const next = THEMES[(THEMES.indexOf(p.theme) + 1) % 3]!; // the rail's button: system, light, dark, system…
     const data = open && dataRows(t, lang, p.sel);
-    return h('aside', { class: `side${collapsed ? ' collapsed' : ''}${p.overlay ? ' overlay' : ''}` },
+    return h('aside', { class: `side${collapsed ? ' collapsed' : ''}${p.overlay || closing ? ' overlay' : ''}${closing ? ' closing' : ''}`,
+        onAnimationEnd: (e: AnimationEvent) => closing && e.target === e.currentTarget && setShown(false) },
         h('div', { class: 'side-head' },
             h('a', { class: 'brand-link', href: '#overview', 'aria-label': `cc-cost, ${t.screens.overview}`, title: t.screens.overview }, brand),
             h('button', { type: 'button', class: 'icon-btn', 'aria-label': side, title: side, 'aria-expanded': String(open), onClick: () => p.onCollapse(open) },

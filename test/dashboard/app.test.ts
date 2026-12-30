@@ -232,11 +232,26 @@ test('a narrow window: the sidebar is icons and opens over the screen; closed ag
     await click(byLabel('Expand the sidebar'));
     assert.equal($('aside')!.className, 'side overlay');
     assert.equal(text('.brand'), 'cc-cost');
+    // closed: over the page while it slides out, until its own animation ends (not one that ends inside it, nor its
+    // opening slide's)
+    const ended = async (el: Element) => {
+        el.dispatchEvent(new win.Event('animationend', { bubbles: true }) as unknown as Event);
+        await tick();
+    };
+    await ended($('aside')!);
+    assert.equal($('aside')!.className, 'side overlay');
     await click(byLabel('Collapse the sidebar'));
+    assert.equal($('aside')!.className, 'side overlay closing');
+    await ended($('.side-nav a')!);
+    assert.equal($('aside')!.className, 'side overlay closing');
+    await ended($('aside')!);
     assert.equal($('aside')!.className, 'side collapsed');
+    // a screen picked closes it too; an end that never comes: 260 ms
     await click(byLabel('Expand the sidebar'));
     draw({ route: 'models' });
     await tick();
+    assert.equal($('aside')!.className, 'side overlay closing');
+    await new Promise((r) => setTimeout(r, 300));
     assert.equal($('aside')!.className, 'side collapsed', 'a screen picked closes it');
     // back on the screen it was opened on, it stays closed
     draw({ route: 'overview' });

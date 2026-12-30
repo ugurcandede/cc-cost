@@ -393,6 +393,41 @@ for (const name of names) {
             assert.deepEqual(problems, []);
         });
 
+        test('the sidebar over the page slides back out when it closes, on a narrow window and from a phone\'s strip, then the rail or the strip; under reduced motion it fades out', async () => {
+            // closed by its button: each frame for 400 ms, the sidebar's right edge and its classes
+            const close = (page: Page) => page.evaluate(async () => {
+                const side = document.querySelector('.side')!;
+                const from = side.getBoundingClientRect().right;
+                (side.querySelector('.side-head .icon-btn') as HTMLElement).click();
+                const frames: { right: number; cls: string }[] = [];
+                const start = performance.now();
+                while (performance.now() - start < 400) {
+                    await new Promise((r) => requestAnimationFrame(r));
+                    frames.push({ right: side.getBoundingClientRect().right, cls: side.className });
+                }
+                const end = side.getBoundingClientRect();
+                return { from, frames, cls: side.className, width: Math.round(end.width), height: Math.round(end.height) };
+            });
+            for (const context of [motion, reduced])
+                for (const [width, height] of [[900, 700], [390, 844]] as const) {
+                    const page = await open(context);
+                    await page.setViewportSize({ width, height });
+                    await page.locator('.side.collapsed').waitFor();
+                    await page.locator('.side-head .icon-btn').click();
+                    await page.locator('.side.overlay').waitFor();
+                    await page.waitForTimeout(300); // its entry done
+                    const r = await close(page);
+                    const where = `${width}×${height}${context === reduced ? ', reduced motion' : ''}`;
+                    assert.ok(r.frames.some((f) => f.cls.includes('closing')), `${where}: a closing state`);
+                    const partly = r.frames.some((f) => f.cls.includes('closing') && f.right > 0 && f.right < r.from - 1);
+                    if (context === motion && name === 'chromium') assert.ok(partly, `${where}: mid-way partly off-screen: ${r.frames.map((f) => Math.round(f.right)).join(' ')}`);
+                    if (context === reduced) assert.equal(partly, false, `${where}: no slide`);
+                    assert.equal(r.cls, 'side collapsed', where);
+                    assert.deepEqual([r.width, r.height], width < 600 ? [width, 57] : [72, height], `${where}: the ${width < 600 ? 'strip' : 'rail'}`);
+                }
+            assert.deepEqual(problems, []);
+        });
+
         test('the sidebar over the page slides in; under reduced motion it only fades, and nothing anywhere moves', async () => {
             const page = await open();
             await page.setViewportSize({ width: 900, height: 700 });

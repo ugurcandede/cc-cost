@@ -559,9 +559,14 @@ code, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 .more-menu, .lang-menu, .popover, .range-form { transition: opacity .14s ease-out, translate .14s ease-out; }
 @starting-style { .more-menu, .lang-menu, .popover, .range-form { opacity: 0; translate: 0 -6px; } }
 @media (prefers-reduced-motion: reduce) { .more-menu, .lang-menu, .popover, .range-form { translate: none; } }
-/* the sidebar over the page (a narrow window, a phone) slides in from the left */
+/* the sidebar over the page (a narrow window, a phone) slides in from the left, and back out when it closes (sidebar.ts
+   keeps it over the page until then); under reduced motion it fades in and out */
 .side.overlay { animation: motion-slide .2s cubic-bezier(.2,.7,.2,1) both; }
-@media (prefers-reduced-motion: reduce) { .side.overlay { animation: motion-fade .12s ease-out both; } }
+.side.overlay.closing { animation: motion-slide-out .18s cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .side.overlay { animation: motion-fade .12s ease-out both; }
+  .side.overlay.closing { animation: motion-out .12s ease-out both; }
+}
 /* the sidebar's accounts and buttons change colour softly as the pointer or the keyboard reaches them and leaves, never
    as the result of a pick: a pick runs under <html data-motion> (motion.ts), so the chosen screen or account is marked
    at once (the owner, on the demo: a fading mark made the sidebar look redrawn) */
@@ -610,6 +615,7 @@ html[data-motion="theme"]::view-transition-old(root), html[data-motion="theme"]:
 @keyframes motion-out { to { opacity: 0; } }
 @keyframes motion-in { from { opacity: 0; translate: 0 8px; } }
 @keyframes motion-slide { from { translate: -100% 0; } }
+@keyframes motion-slide-out { to { translate: -100% 0; } }
 @keyframes motion-grow { from { transform: scaleY(0); } }
 /* A phone (under 600 px, as main.ts asks): folded, the sidebar is a strip across the top, the logo and its button
    (sidebar.ts), above the page as it scrolls; opened, it lies over the page, and the strip's 57 px stay kept. The

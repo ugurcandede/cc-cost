@@ -165,5 +165,9 @@ test('a phone: folded, the sidebar is a strip of the logo and its button; the bu
     assert.deepEqual($$('.side-foot > *').map((e) => e.className), ['data-card', 'view-row', 'rule', 'links-row']);
     ($('[aria-label="Collapse the sidebar"]') as HTMLElement).click();
     await tick();
+    // whole while it slides out, then the strip
+    assert.equal($('aside')!.className, 'side overlay closing');
+    $('aside')!.dispatchEvent(new (d.win().Event)('animationend', { bubbles: true }) as unknown as Event);
+    await tick();
     assert.deepEqual($$('aside > *').map((e) => e.className), ['side-head']);
 });
