@@ -300,10 +300,23 @@ for (const name of names) {
             await still(page);
             await motions(page);
             const before = await page.locator('.daily svg').getAttribute('width');
-            await page.locator('.side-head .icon-btn').click();
+            // the main column's old picture, caught while the transition runs: gone in 100 ms, so one layout shows at a time
+            const fade = await page.evaluate(async () => {
+                (document.querySelector('.side-head .icon-btn') as HTMLElement).click();
+                for (let i = 0; i < 30; i++) {
+                    const a = document.getAnimations().find((x) => (x.effect as KeyframeEffect | null)?.pseudoElement === '::view-transition-old(main)');
+                    if (a) {
+                        const { duration, easing, fill } = a.effect!.getTiming();
+                        return { name: (a as CSSAnimation).animationName, duration, easing, fill };
+                    }
+                    await new Promise((r) => requestAnimationFrame(r));
+                }
+                return null;
+            });
             await page.locator('.side.collapsed').waitFor();
             await still(page);
             assert.deepEqual(await motions(page), vt ? ['side'] : []);
+            assert.deepEqual(fade, vt ? { name: 'motion-out', duration: 100, easing: 'linear', fill: 'both' } : null);
             await page.waitForFunction(() => document.querySelector('.daily svg')!.getAttribute('width') === String(document.querySelector('.daily')!.clientWidth));
             const after = await page.locator('.daily svg').getAttribute('width');
             assert.notEqual(after, before);

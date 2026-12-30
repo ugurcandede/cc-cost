@@ -583,13 +583,15 @@ html[data-motion="theme"]::view-transition-old(root), html[data-motion="theme"]:
   html[data-motion="theme"]::view-transition-old(root), html[data-motion="theme"]::view-transition-new(root) { animation-duration: .12s; }
 }
 /* the docked sidebar folding or opening: it and the main column move to their new size, their pictures not stretched;
-   the sidebar's old content fades out, the new in */
+   the sidebar's old content fades out, the new in; the main column's old picture is gone in 100 ms, so its two layouts
+   are not seen on top of each other */
 html[data-motion="side"] .main { view-transition-name: main; }
 html[data-motion="side"]::view-transition-group(side), html[data-motion="side"]::view-transition-group(main) { animation-duration: .22s; animation-timing-function: cubic-bezier(.2,.7,.2,1); }
 html[data-motion="side"]::view-transition-old(side), html[data-motion="side"]::view-transition-new(side),
 html[data-motion="side"]::view-transition-old(main), html[data-motion="side"]::view-transition-new(main) { height: 100%; width: auto; object-fit: none; object-position: left top; }
 html[data-motion="side"]::view-transition-old(side) { animation: motion-out .1s linear both; }
 html[data-motion="side"]::view-transition-new(side) { animation: motion-fade .18s .04s linear both; }
+html[data-motion="side"]::view-transition-old(main) { animation: motion-out .1s linear both; }
 @keyframes motion-fade { from { opacity: 0; } }
 @keyframes motion-out { to { opacity: 0; } }
 @keyframes motion-in { from { opacity: 0; translate: 0 8px; } }
