@@ -520,7 +520,7 @@ test('every choice of the view is saved as it is made: the period, a filter, the
     assert.equal($$('.acct').find((b) => b.getAttribute('aria-pressed') === 'true')!.querySelector('.acct-name')!.textContent, 'Work');
 });
 
-test('each change goes through the page\'s transitions as its kind: the view\'s as a screen change, the theme, the docked sidebar\'s fold; the language and the narrow sidebar without one', async () => {
+test('each change goes through the page\'s transitions as its kind: the view\'s as a screen change, the theme; the docked sidebar\'s fold (a slide in style.css), the language and the narrow sidebar without one', async () => {
     const kinds: string[] = [];
     const motion: AppProps['motion'] = (kind, update) => {
         kinds.push(kind);
@@ -539,7 +539,7 @@ test('each change goes through the page\'s transitions as its kind: the view\'s 
     await click(byLabel('Collapse the sidebar'));
     await click(byLabel('Language: English'));
     await click($$('.lang-menu [role="menuitemradio"]')[1]!);
-    assert.deepEqual(kinds.splice(0), ['theme', 'side']);
+    assert.deepEqual(kinds.splice(0), ['theme']);
     assert.deepEqual([$('.cc')!.className, $('aside')!.className, $('.cc')!.getAttribute('lang')], ['cc dark', 'side collapsed', 'tr']);
     show({ motion, route: 'sessions' });
     await click($$('.sorts button')[1]!);

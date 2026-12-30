@@ -570,7 +570,7 @@ html:not([data-motion]) .side :is(.acct, .icon-btn, .icon-link) { transition: ba
    8 px, neither stretched nor moved to the other's size; the rest of the page cross-fades. The sidebar stays put: its
    new state shows at once, the old never (a newly chosen screen is simply marked). */
 html[data-motion="screen"] .screen { view-transition-name: screen; }
-html[data-motion="screen"] .side, html[data-motion="side"] .side { view-transition-name: side; }
+html[data-motion="screen"] .side { view-transition-name: side; }
 html[data-motion="screen"]::view-transition-old(root), html[data-motion="screen"]::view-transition-new(root) { animation-duration: .16s; }
 html[data-motion="screen"]::view-transition-group(screen) { animation: none; }
 html[data-motion="screen"]::view-transition-old(screen), html[data-motion="screen"]::view-transition-new(screen) { object-fit: none; object-position: left top; }
@@ -583,16 +583,18 @@ html[data-motion="theme"]::view-transition-old(root), html[data-motion="theme"]:
 @media (prefers-reduced-motion: reduce) {
   html[data-motion="theme"]::view-transition-old(root), html[data-motion="theme"]::view-transition-new(root) { animation-duration: .12s; }
 }
-/* the docked sidebar folding or opening: it and the main column move to their new size, their pictures not stretched;
-   the sidebar's old content fades out, the new in; the main column's old picture is gone in 100 ms, so its two layouts
-   are not seen on top of each other */
-html[data-motion="side"] .main { view-transition-name: main; }
-html[data-motion="side"]::view-transition-group(side), html[data-motion="side"]::view-transition-group(main) { animation-duration: .22s; animation-timing-function: cubic-bezier(.2,.7,.2,1); }
-html[data-motion="side"]::view-transition-old(side), html[data-motion="side"]::view-transition-new(side),
-html[data-motion="side"]::view-transition-old(main), html[data-motion="side"]::view-transition-new(main) { height: 100%; width: auto; object-fit: none; object-position: left top; }
-html[data-motion="side"]::view-transition-old(side) { animation: motion-out .1s linear both; }
-html[data-motion="side"]::view-transition-new(side) { animation: motion-fade .18s .04s linear both; }
-html[data-motion="side"]::view-transition-old(main) { animation: motion-out .1s linear both; }
+/* the docked sidebar folding or opening (a wide window): its width slides between 272 and 72 px and the main column
+   follows (main.ts fits the page once, at the end); its content keeps its final layout, clipped while the width moves,
+   so nothing in it reflows. Under reduced motion it changes at once. */
+@media (min-width: 1024px) {
+  .side > * { box-sizing: border-box; width: 240px; }
+  .side > .side-scroll { width: 248px; }
+  .side.collapsed > * { width: 48px; }
+  .side.collapsed > .side-scroll { width: 56px; }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .side { transition: width .22s cubic-bezier(.2,.7,.2,1), padding .22s cubic-bezier(.2,.7,.2,1); }
+}
 @keyframes motion-fade { from { opacity: 0; } }
 @keyframes motion-out { to { opacity: 0; } }
 @keyframes motion-in { from { opacity: 0; translate: 0 8px; } }

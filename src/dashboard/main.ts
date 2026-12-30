@@ -108,9 +108,24 @@ export function start(win: Window & typeof globalThis): void {
             draw();
         }
     };
+    // While the docked sidebar's width slides (style.css), the main column resizes every frame: the page is fitted once,
+    // when the slide ends (or 260 ms after it began, should its end never come), not at each frame
+    let sliding: ReturnType<typeof setTimeout> | undefined;
+    const slid = () => {
+        win.clearTimeout(sliding);
+        sliding = undefined;
+        fit();
+    };
+    const slide = (e: TransitionEvent) => (e.target as Element).matches('.side') && e.propertyName === 'width';
+    doc.addEventListener('transitionrun', (e) => {
+        if (!slide(e)) return;
+        win.clearTimeout(sliding);
+        sliding = win.setTimeout(slid, 260);
+    });
+    for (const end of ['transitionend', 'transitioncancel'] as const) doc.addEventListener(end, (e) => slide(e) && slid());
     // in the next frame: a drawing that resizes the main column inside the observer's callback is a loop the browser
     // reports as an error (WebKit: "ResizeObserver loop completed with undelivered notifications")
-    const resized = new win.ResizeObserver(() => win.requestAnimationFrame(fit));
+    const resized = new win.ResizeObserver(() => win.requestAnimationFrame(() => sliding === undefined && fit()));
     const draw = () => {
         // the first drawing of a screen has no screen to measure yet: the window less the sidebar (272 px open, 72 as
         // icons; on a phone a strip above) and the main column's padding (style.css), so the overview is laid out right

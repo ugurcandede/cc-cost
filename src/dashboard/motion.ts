@@ -1,10 +1,10 @@
 // View Transitions around the user's own changes (style.css, under <html data-motion="…">): 'screen' for the screen,
-// the period, the account, the filters, the sort and the split; 'theme' for the theme; 'side' for the docked sidebar's
-// fold. The browser captures the page, the update runs, the new page fades in. Without View Transitions, or for
-// 'screen' and 'side' under reduced motion, the update runs directly. A change made while a transition runs is applied
-// after that transition's update, without one of its own, so the last change always wins. An update waits for Preact
-// with a task, never an animation frame: none run while the browser waits for it.
-export type MotionKind = 'screen' | 'theme' | 'side';
+// the period, the account, the filters, the sort and the split; 'theme' for the theme. The browser captures the page,
+// the update runs, the new page fades in. Without View Transitions, or for 'screen' under reduced motion, the update
+// runs directly. A change made while a transition runs is applied after that transition's update, without one of its
+// own, so the last change always wins. An update waits for Preact with a task, never an animation frame: none run while
+// the browser waits for it.
+export type MotionKind = 'screen' | 'theme';
 export type Motion = (kind: MotionKind, update: () => void | Promise<void>) => void;
 
 export function makeMotion(win: Window): Motion {

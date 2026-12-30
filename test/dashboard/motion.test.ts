@@ -53,13 +53,13 @@ const motionOf = () => makeMotion(win as unknown as globalThis.Window);
 test('without View Transitions every update runs at once, and <html> is left alone', () => {
     const motion = motionOf();
     const ran: MotionKind[] = [];
-    for (const kind of ['screen', 'theme', 'side'] as const) motion(kind, () => void ran.push(kind));
-    assert.deepEqual(ran, ['screen', 'theme', 'side']);
+    for (const kind of ['screen', 'theme'] as const) motion(kind, () => void ran.push(kind));
+    assert.deepEqual(ran, ['screen', 'theme']);
     assert.equal(root().hasAttribute('data-motion'), false);
 });
 
 test('with them: <html data-motion> names the kind while the transition runs, and the update runs inside it', async () => {
-    for (const kind of ['screen', 'theme', 'side'] as const) {
+    for (const kind of ['screen', 'theme'] as const) {
         const started = transitions();
         const motion = motionOf();
         let ran = 0;
@@ -73,13 +73,12 @@ test('with them: <html data-motion> names the kind while the transition runs, an
     }
 });
 
-test('under reduced motion the screen and the sidebar change at once; the theme still cross-fades (style.css keeps it short)', async () => {
+test('under reduced motion the screen changes at once; the theme still cross-fades (style.css keeps it short)', async () => {
     const started = transitions(true);
     const motion = motionOf();
     const ran: MotionKind[] = [];
     motion('screen', () => void ran.push('screen'));
-    motion('side', () => void ran.push('side'));
-    assert.deepEqual([ran, started.length], [['screen', 'side'], 0]);
+    assert.deepEqual([ran, started.length], [['screen'], 0]);
     motion('theme', () => void ran.push('theme'));
     assert.deepEqual(started.map((s) => s.motion), ['theme']);
 });
@@ -100,13 +99,13 @@ test('changes made while a transition runs: applied in order after its update, w
     await tick();
     assert.deepEqual(ran, ['first', 'second', 'third']);
     // while it still animates, a change is applied at once
-    motion('side', () => void ran.push('fourth'));
+    motion('theme', () => void ran.push('fourth'));
     await tick();
     assert.equal(ran.at(-1), 'fourth');
     assert.equal(started.length, 1);
     await started[0]!.end();
-    motion('side', () => void ran.push('fifth'));
-    assert.deepEqual(started.map((s) => s.motion), ['screen', 'side']);
+    motion('theme', () => void ran.push('fifth'));
+    assert.deepEqual(started.map((s) => s.motion), ['screen', 'theme']);
 });
 
 test('a skipped transition, or an update that fails, leaves no rejection unhandled and <html> clean; what follows still runs', async () => {

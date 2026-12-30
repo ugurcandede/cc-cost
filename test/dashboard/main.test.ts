@@ -354,6 +354,57 @@ test('the daily chart is drawn at its box\'s width, measured after drawing and a
     assert.ok(!$(win, '.daily'));
 });
 
+test('while the docked sidebar\'s width slides the chart is not redrawn; it is fitted once at the end, or 260 ms after the start', async () => {
+    const win = page(`${SITE}dashboard.html`, { dir: dataFolder() });
+    let box = 720;
+    Object.defineProperty(win.HTMLElement.prototype, 'clientWidth', { configurable: true, get() { return this.classList.contains('daily') ? box : 0; } });
+    let resized = () => {};
+    (win as unknown as { ResizeObserver: unknown }).ResizeObserver = class {
+        constructor(cb: () => void) {
+            resized = cb;
+        }
+        observe() {}
+    };
+    go(win);
+    await until(win, () => $(win, '.daily'));
+    const width = () => $(win, '.daily svg')!.getAttribute('width');
+    const frame = () => new Promise((r) => win.requestAnimationFrame(r));
+    const fire = (type: string, el: Element, property = 'width') => {
+        const e = new win.Event(type, { bubbles: true });
+        Object.defineProperty(e, 'propertyName', { value: property });
+        el.dispatchEvent(e);
+    };
+    const side = $(win, 'aside')!;
+    // an account's colour, or the sidebar's padding: no slide, the resize is drawn
+    fire('transitionrun', $(win, '.acct')!, 'background-color');
+    fire('transitionrun', side, 'padding-left');
+    box = 600;
+    resized();
+    await frame();
+    assert.equal(width(), '600');
+    // the width slides: the frames draw nothing, its end fits once
+    fire('transitionrun', side);
+    box = 500;
+    resized();
+    await frame();
+    assert.equal(width(), '600');
+    fire('transitionend', side);
+    assert.equal(width(), '500');
+    // an end that never comes: fitted 260 ms after the start
+    fire('transitionrun', side);
+    box = 400;
+    resized();
+    await frame();
+    assert.equal(width(), '500');
+    await new Promise((r) => setTimeout(r, 300));
+    assert.equal(width(), '400');
+    // a slide cancelled ends too
+    fire('transitionrun', side);
+    box = 300;
+    fire('transitioncancel', side);
+    assert.equal(width(), '300');
+});
+
 test('served by report (?serve=1): "alive" every 5 s while open, "bye" as the page goes; a fetch that fails is let go; not otherwise', async () => {
     for (const served of [true, false]) {
         const win = page(`${SITE}dashboard.html${served ? '?serve=1' : ''}`, { dir: dataFolder() });

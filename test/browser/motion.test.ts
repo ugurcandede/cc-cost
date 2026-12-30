@@ -295,33 +295,45 @@ for (const name of names) {
             steady(stats);
         });
 
-        test('the docked sidebar\'s fold: a transition where the engine has them; afterwards the chart fits its new width', async (t) => {
+        test('the docked sidebar\'s fold: its width slides, no transition pictures the page; the chart fits once, at the end; under reduced motion it folds at once', async (t) => {
+            // the button pressed, then each frame for 400 ms: the sidebar's width, the chart's, and any picture of the page
+            const fold = (page: Page) => page.evaluate(async () => {
+                const side = document.querySelector('.side')!;
+                const chart = () => document.querySelector('.daily svg')!.getAttribute('width');
+                const widths: number[] = [];
+                const charts = [chart()];
+                let pictured = false;
+                (document.querySelector('.side-head .icon-btn') as HTMLElement).click();
+                const start = performance.now();
+                while (performance.now() - start < 400) {
+                    await new Promise((r) => requestAnimationFrame(r));
+                    widths.push(side.getBoundingClientRect().width);
+                    if (chart() !== charts.at(-1)) charts.push(chart());
+                    pictured ||= document.getAnimations().some((a) => ((a.effect as KeyframeEffect | null)?.pseudoElement ?? '').startsWith('::view-transition'));
+                }
+                return { widths, charts, pictured };
+            });
             const page = await open();
             await still(page);
             await motions(page);
-            const before = await page.locator('.daily svg').getAttribute('width');
-            // the main column's old picture, caught while the transition runs: gone in 100 ms, so one layout shows at a time
-            const fade = await page.evaluate(async () => {
-                (document.querySelector('.side-head .icon-btn') as HTMLElement).click();
-                for (let i = 0; i < 30; i++) {
-                    const a = document.getAnimations().find((x) => (x.effect as KeyframeEffect | null)?.pseudoElement === '::view-transition-old(main)');
-                    if (a) {
-                        const { duration, easing, fill } = a.effect!.getTiming();
-                        return { name: (a as CSSAnimation).animationName, duration, easing, fill };
-                    }
-                    await new Promise((r) => requestAnimationFrame(r));
-                }
-                return null;
-            });
-            await page.locator('.side.collapsed').waitFor();
-            await still(page);
-            assert.deepEqual(await motions(page), vt ? ['side'] : []);
-            assert.deepEqual(fade, vt ? { name: 'motion-out', duration: 100, easing: 'linear', fill: 'both' } : null);
-            await page.waitForFunction(() => document.querySelector('.daily svg')!.getAttribute('width') === String(document.querySelector('.daily')!.clientWidth));
-            const after = await page.locator('.daily svg').getAttribute('width');
-            assert.notEqual(after, before);
+            const folded = await fold(page);
+            const opened = await fold(page);
+            assert.deepEqual(await motions(page), [], 'no View Transition');
+            for (const [r, end] of [[folded, 72], [opened, 272]] as const) {
+                assert.equal(r.pictured, false, 'no picture of the page over it');
+                assert.equal(r.widths.at(-1), end);
+                assert.equal(r.charts.length, 2, `the chart drawn once, at the end: ${r.charts.join(' → ')}`);
+                if (name === 'chromium') assert.ok(r.widths.some((w) => w > 72 && w < 272), `mid-way: ${r.widths.join(', ')}`);
+            }
+            assert.equal(opened.charts.at(-1), folded.charts[0], 'back to its width');
+            const calm = await open(reduced);
+            await still(calm);
+            const instant = await fold(calm);
+            assert.deepEqual(instant.widths.filter((w) => w !== 72), [], 'at once under reduced motion');
+            // opened again, at once: this context keeps the choice for the tests after this one
+            assert.deepEqual((await fold(calm)).widths.filter((w) => w !== 272), []);
             assert.deepEqual(problems, []);
-            t.diagnostic(`${name}: fold ${vt ? 'with a transition' : 'without a transition'}; the chart ${before} → ${after} px`);
+            t.diagnostic(`${name}: fold in ${folded.widths.findIndex((w) => w === 72) + 1} frames; the chart ${folded.charts.join(' → ')} px`);
         });
 
         test('a resize, a reload and Retry never start a transition', async () => {

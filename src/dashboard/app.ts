@@ -138,11 +138,9 @@ export function App(p: AppProps) {
             // on a narrow window the sidebar slides over the page (style.css)
             onCollapse: (c) => {
                 if (p.narrow) return setOpenOn(c ? undefined : p.route);
-                p.motion('side', async () => {
-                    setCollapsed(c);
-                    p.save('side', c ? 'collapsed' : 'open');
-                    await drawn();
-                });
+                // the docked sidebar slides to its new width (style.css; main.ts fits the page once it has)
+                setCollapsed(c);
+                p.save('side', c ? 'collapsed' : 'open');
             },
             onAccount: (id) => change((now) => ({ filters: { ...now.filters, account: now.filters.account === id ? undefined : id } })),
             onTheme: (next) => p.motion('theme', async () => {
