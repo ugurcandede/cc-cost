@@ -52,11 +52,14 @@ Coming from cc-cost 2 or 1.x: update every machine, then run `cc-cost` once on e
 - Claude Code, which keeps its transcripts in `~/.claude/projects`; several accounts in separate folders
   (`CLAUDE_CONFIG_DIR`) are read together and told apart
 - For several machines: a folder they all sync. Without one, cc-cost counts this machine only
+- On Windows, if PowerShell refuses `cc-cost` ("running scripts is disabled", npm's `.ps1` shim and the
+  default script policy), run `cc-cost.cmd` instead, or use the Command Prompt
 
 ## Everyday commands
 
 ```bash
-cc-cost                      # sync, summary, dashboard
+cc-cost                      # sync this machine, print a summary
+cc-cost report               # the dashboard; --keep serves it until stopped, at an address you can bookmark
 cc-cost daily --last 7       # also weekly, monthly; --breakdown adds per-model rows
 cc-cost projects             # also models, machines, accounts, sessions
 cc-cost agents               # main thread vs subagents; also skills, mcp
@@ -94,6 +97,8 @@ cc-cost insights --lang tr        # interface language: en (default) or tr
 
 ## How it differs from other tools
 
+- **On a computer or a phone**: the dashboard is one static page that fits any width, from a wide screen
+  down to a phone
 - **Several machines, one total**: through a folder you already sync, or your own server over SSH; no
   service in between.
 - **Several Claude accounts**: a Max account and a Team seat, each against its own plan, together or apart.
