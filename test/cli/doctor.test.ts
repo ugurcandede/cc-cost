@@ -230,15 +230,22 @@ test('doctor: a machine converted whose cc-cost 2 still writes its old files, by
     // the sync above wrote the new header at NOW, 12:00
     write('2026-09-12T12:30:00.000Z');
     const entry = { group: 'machines', level: 'warning', title: 'mac — cc-cost 2 still writes its old files after the conversion (last today 12:30)', action: D.stillWritesDo };
-    assert.deepEqual(ours(await doctor(w, systemd)), {
+    const stale = await doctor(w, systemd);
+    assert.deepEqual(ours(stale), {
         lines: [`  ! ${entry.title}`],
         json: found(entry, { check: 'oldStillWrites', machine: 'mac', updated: NOW.toISOString(), oldUpdated: '2026-09-12T12:30:00.000Z' }),
     });
+    // 2.0's list of machines is still in use there: not named as a leftover
+    const leftover = (r: Awaited<ReturnType<typeof doctor>>) => r.json.filter((f) => f.check === 'leftover').map((f) => f.file);
+    assert.ok(fs.existsSync(path.join(w.data, 'machines', 'index.json')));
+    assert.deepEqual(leftover(stale), []);
     assert.equal(D.stillWritesDo, 'update or remove that cc-cost 2 copy; the next cc-cost 3 sync there reads its transcripts again');
 
     for (const updated of ['2026-09-12T11:00:00.000Z', undefined]) {
         write(updated);
-        assert.deepEqual(ours(await doctor(w, systemd)), { lines: [], json: [] }, String(updated));
+        const r = await doctor(w, systemd);
+        assert.deepEqual(ours(r), { lines: [], json: [] }, String(updated));
+        assert.deepEqual(leftover(r), ['machines/index.json'], String(updated));
     }
     fs.writeFileSync(header, '{"cut');
     const r = ours(await doctor(w, systemd));

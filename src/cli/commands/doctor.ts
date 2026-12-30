@@ -225,9 +225,9 @@ export async function doctor(ctx: Context, deps: DoctorDeps): Promise<number> {
             });
         }
 
-        // 2.0's list of machines and pricing.json, once no machine is in the 2.0 form; pricing.json once a sync has
-        // nothing left to copy from it (its prices in pricing.cc-cost, its table in a newer one)
-        const leftovers = old.length ? [] : ['machines/index.json', ...(carry ? [] : [OLD_PRICING])].filter((f) => files.has(f));
+        // 2.0's list of machines and pricing.json, once no machine is in the 2.0 form or still written by a cc-cost 2;
+        // pricing.json once a sync has nothing left to copy from it (its prices in pricing.cc-cost, its table in a newer one)
+        const leftovers = old.length || [...machines.values()].some((m) => m.stale) ? [] : ['machines/index.json', ...(carry ? [] : [OLD_PRICING])].filter((f) => files.has(f));
         if (leftovers.length) {
             entries.push({
                 group: 'data', level: 'note', title: fill(D.leftovers, { n: leftovers.length, files: leftovers.join(', ') }),
