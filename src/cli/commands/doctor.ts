@@ -1,7 +1,7 @@
 // `cc-cost doctor`: what is wrong with this machine's schedule and hook and with the data folder, grouped, each
 // finding with what to do. It changes nothing (main.ts does not heal before it) and exits 0 whatever it finds, an
 // unreachable server or one whose address does not parse included.
-import { OLD_PRICING, copyOf, validMachine } from '../../archive/files.ts';
+import { OLD_PRICING, copyOf, headerPath, oldHeaderPath, validMachine } from '../../archive/files.ts';
 import { loadArchive, type Problem } from '../../archive/load.ts';
 import { loadPrices } from '../../archive/prices.ts';
 import { priceRows } from '../../core/aggregate.ts';
@@ -122,7 +122,7 @@ export async function doctor(ctx: Context, deps: DoctorDeps): Promise<number> {
         const { snaps, old, problems } = loadArchive(files);
 
         // 3, 4, 5: one entry per machine: not converted yet, holding another's sessions, a file of it that does not load
-        const machines = new Map<string, { old?: boolean; shared: string[]; problems: Problem[]; raw: Raw[] }>();
+        const machines = new Map<string, { old?: boolean; stale?: string; shared: string[]; problems: Problem[]; raw: Raw[] }>();
         const of = (name: string) => machines.get(name) ?? machines.set(name, { shared: [], problems: [], raw: [] }).get(name)!;
         // One machine counted under two names (a ghost) holds the other's sessions; cc-cost.mjs totals (UNKNOWN) and a
         // call without a session id have none. The one updated last is still syncing and is kept; a header without a
@@ -143,6 +143,21 @@ export async function doctor(ctx: Context, deps: DoctorDeps): Promise<number> {
             m.old = true;
             m.raw.push({ check: 'oldForm', machine });
         }
+        // converted, then a cc-cost 2 copy there kept writing its old files: their header newer than the new one
+        for (const s of snaps) {
+            const text = files.get(oldHeaderPath(s.machine));
+            if (text === undefined || !files.has(headerPath(s.machine))) continue;
+            let written: unknown;
+            try {
+                written = JSON.parse(text)?.updated;
+            } catch {
+                continue; // a problem of its own, named below
+            }
+            if (typeof written !== 'string' || written <= (s.updated ?? '')) continue;
+            const m = of(s.machine);
+            m.stale = written;
+            m.raw.push({ check: 'oldStillWrites', machine: s.machine, updated: s.updated, oldUpdated: written });
+        }
         const loose: Problem[] = [];
         for (const p of problems) {
             const name = machineOf(p.file);
@@ -156,13 +171,14 @@ export async function doctor(ctx: Context, deps: DoctorDeps): Promise<number> {
         for (const machine of [...machines.keys()].sort()) {
             const m = machines.get(machine)!;
             const updated = snaps.find((s) => s.machine === machine)?.updated;
-            const head = [m.old && D.oldForm, updated && fill(D.lastUpdate, { when: shortDate(updated, now, t, settings.timezone) })].filter((s) => !!s);
+            const head = m.stale ? [fill(D.stillWrites, { when: shortDate(m.stale, now, t, settings.timezone) })]
+                : [m.old && D.oldForm, updated && fill(D.lastUpdate, { when: shortDate(updated, now, t, settings.timezone) })].filter((s) => !!s);
             const facts = [...(head.length ? [head.join(', ')] : []), ...m.shared, ...m.problems.map(fact)];
             const last = facts.length - 1;
             const detail = facts.slice(1).map((f, i) => (i + 1 === last ? fill(D.and, { fact: f }) : f + ','));
-            const levels: Level[] = [...(m.old || m.shared.length ? ['warning' as const] : []), ...m.problems.map(problemLevel)];
+            const levels: Level[] = [...(m.old || m.stale || m.shared.length ? ['warning' as const] : []), ...m.problems.map(problemLevel)];
             const level = RANK[Math.max(...levels.map((l) => RANK.indexOf(l)))]!;
-            const action = m.shared.length ? fill(D.forget, { machine }) : m.problems.length ? fix(m.problems[0]!) : fill(D.oldFormDo, { machine });
+            const action = m.shared.length ? fill(D.forget, { machine }) : m.problems.length ? fix(m.problems[0]!) : m.stale ? D.stillWritesDo : fill(D.oldFormDo, { machine });
             entries.push({ group: 'machines', level, title: `${machine} — ${facts[0]}` + (last ? ',' : ''), detail, action, raw: m.raw });
         }
 

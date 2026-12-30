@@ -178,6 +178,8 @@ Docs and issues: {url}`,
         and: 'and {fact}',
         forget: 'cc-cost forget {machine}',
         oldFormDo: 'run cc-cost 3 on {machine} once, or if it will never sync again: cc-cost forget {machine}',
+        stillWrites: 'cc-cost 2 still writes its old files after the conversion (last {when})',
+        stillWritesDo: 'update or remove that cc-cost 2 copy; the next cc-cost 3 sync there reads its transcripts again',
         problem: {
             damaged: 'damaged or cut off',
             path: 'holds the data of another file (copied or renamed by hand)',

@@ -84,7 +84,7 @@ of saying there is none, and `setup --remove` still deletes the task.
 `doctor` changes nothing. It checks that the schedule and the hook start a Node and a cc-cost that exist and
 are cc-cost 3, and notes a computer with no schedule once setup has run (declined, or no scheduler); that no
 two machines hold the same sessions (one machine counted under two names); that every machine is in the
-cc-cost 3 form; that no file is damaged or a copy, such as a sync service's conflicted copy (see
+cc-cost 3 form, and that no cc-cost 2 copy still writes a converted machine's old files; that no file is damaged or a copy, such as a sync service's conflicted copy (see
 [configuration.md](configuration.md#the-shared-folder)); that every model has a price; and whether
 `backup/`, and 2.0's `machines/index.json` and `pricing.json`, can go. The findings are grouped (this
 computer, machines, data folder, prices), one entry per machine, each with what to do after the arrow; ✗ is

@@ -214,6 +214,37 @@ test('doctor: machines still in the old form, one entry each with its last updat
     assert.equal(old.action, 'run cc-cost 3 on old-pc once, or if it will never sync again: cc-cost forget old-pc');
 });
 
+test('doctor: a machine converted whose cc-cost 2 still writes its old files, by their header newer than its own; an older, undated or damaged one is not that', async () => {
+    const claude = claudeDir({ 'a.jsonl': [call('1')] });
+    const w = world({ claude: [claude], config: { ...UTC, machine: 'mac' }, data: await data20('mac', claude) });
+    assert.equal((await cli(w, ['sync', '--offline'])).code, 0);
+    fs.rmSync(path.join(w.data, 'backup'), { recursive: true });
+    const header = path.join(w.data, 'machines', 'mac.json');
+    assert.equal(fs.existsSync(header), false, 'converted');
+    // the cc-cost 2 copy writes again: the header 2.0 writes, with the day of its last write
+    await data20('mac', claude, w.data);
+    const write = (updated?: string) => fs.writeFileSync(header, JSON.stringify({ ...JSON.parse(text(header)), updated }));
+    const ours = (r: Awaited<ReturnType<typeof doctor>>) => ({ lines: r.lines.filter((l) => l.includes('mac —')), json: r.json.filter((f) => f.machine === 'mac' || f.check === 'problem') });
+
+    // the sync above wrote the new header at NOW, 12:00
+    write('2026-09-12T12:30:00.000Z');
+    const entry = { group: 'machines', level: 'warning', title: 'mac — cc-cost 2 still writes its old files after the conversion (last today 12:30)', action: D.stillWritesDo };
+    assert.deepEqual(ours(await doctor(w, systemd)), {
+        lines: [`  ! ${entry.title}`],
+        json: found(entry, { check: 'oldStillWrites', machine: 'mac', updated: NOW.toISOString(), oldUpdated: '2026-09-12T12:30:00.000Z' }),
+    });
+    assert.equal(D.stillWritesDo, 'update or remove that cc-cost 2 copy; the next cc-cost 3 sync there reads its transcripts again');
+
+    for (const updated of ['2026-09-12T11:00:00.000Z', undefined]) {
+        write(updated);
+        assert.deepEqual(ours(await doctor(w, systemd)), { lines: [], json: [] }, String(updated));
+    }
+    fs.writeFileSync(header, '{"cut');
+    const r = ours(await doctor(w, systemd));
+    assert.deepEqual(r.json.map((f) => f.check), ['problem']);
+    assert.equal(r.lines.some((l) => l.includes(D.stillWrites.split(' (')[0]!)), false);
+});
+
 test('doctor with an unreachable server: the local checks, and ssh\'s message with the hint as one entry of the data folder; exit 0', async () => {
     const w = world({ config: { remote: 'pi@host:data' }, data: '' });
     const noNode = path.join(w.home, 'nvm', 'v20', 'node');

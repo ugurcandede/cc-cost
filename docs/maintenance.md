@@ -100,7 +100,8 @@ cc-cost doctor
 checks what `status` cannot see and says what to do about each finding (the layout is in
 [cli.md](cli.md#commands)): a schedule or hook
 that starts a missing Node or script, or cc-cost 2; two machines that hold the same sessions, so one
-machine counts twice (keep the one still syncing, `forget` the other); machines in the cc-cost 2 form;
+machine counts twice (keep the one still syncing, `forget` the other); machines in the cc-cost 2 form, and
+converted machines whose cc-cost 2 copy still writes its old files;
 damaged files, which leave their machine out; copies a sync service (or a hand) made; models without a
 price; the size of `backup/`; and 2.0's `machines/index.json` and `pricing.json` left once no machine is
 in the cc-cost 2 form. It changes nothing and exits 0 whatever it finds; `--json` lists the

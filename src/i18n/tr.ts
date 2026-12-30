@@ -179,6 +179,8 @@ Dokümantasyon ve hata bildirimi: {url}`,
         and: 've {fact}',
         forget: 'cc-cost forget {machine}',
         oldFormDo: '{machine} makinesinde cc-cost 3\'ü bir kez çalıştır, ya da bir daha senkron etmeyecekse: cc-cost forget {machine}',
+        stillWrites: 'dönüşümden sonra cc-cost 2 eski dosyalarını yazmaya devam ediyor (son {when})',
+        stillWritesDo: 'oradaki cc-cost 2 kopyasını güncelle ya da kaldır; oradaki bir sonraki cc-cost 3 senkronu transkriptleri yeniden okur',
         problem: {
             damaged: 'bozuk ya da yarım kalmış',
             path: 'başka bir dosyanın verisini tutuyor (elle kopyalanmış ya da yeniden adlandırılmış)',
