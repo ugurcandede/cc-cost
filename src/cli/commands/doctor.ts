@@ -150,12 +150,8 @@ export async function doctor(ctx: Context, deps: DoctorDeps): Promise<number> {
         for (const s of snaps) {
             const text = files.get(oldHeaderPath(s.machine));
             if (text === undefined || !files.has(headerPath(s.machine))) continue;
-            let written: unknown;
-            try {
-                written = JSON.parse(text)?.updated;
-            } catch {
-                continue; // a problem of its own, named below
-            }
+            // loadArchive read this header to load the machine, so it parses (a damaged one leaves the machine out)
+            const written: unknown = JSON.parse(text)?.updated;
             if (typeof written !== 'string' || written <= (s.updated ?? '')) continue;
             const m = of(s.machine);
             m.stale = written;

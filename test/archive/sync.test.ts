@@ -467,17 +467,23 @@ test('syncArchive: limit events of both forms are joined, each once, the earlies
 
 test('syncArchive: a session both forms hold keeps the earliest first, with its project, and the latest last', async () => {
     const converted = snapshotFiles({
-        ...snapOf('pc', [s('2026-08-01', 1, 's1')], { sessions: { s1: { p: 'new', first: '2026-08-01T05:00:00Z', last: '2026-08-01T06:00:00Z' } } }),
+        ...snapOf('pc', [s('2026-08-01', 1, 's1'), s('2026-08-03', 1, 's3')], { sessions: {
+            s1: { p: 'new', first: '2026-08-01T05:00:00Z', last: '2026-08-01T06:00:00Z' },
+            s3: { p: 'new', first: '2026-08-03T01:00:00Z', last: '2026-08-03T02:00:00Z' },
+        } }),
         id: 'id-1',
     }, new Map());
-    const old = oldForm(snapOf('pc', [s('2026-08-01', 1, 's1'), s('2026-08-02', 1, 's2')], { sessions: {
+    // s1 started earlier in the old form, s3 ended later there
+    const old = oldForm(snapOf('pc', [s('2026-08-01', 1, 's1'), s('2026-08-02', 1, 's2'), s('2026-08-03', 1, 's3')], { sessions: {
         s1: { p: 'old', first: '2026-08-01T01:00:00Z', last: '2026-08-01T03:00:00Z' },
         s2: { p: 'app', first: '2026-08-02T01:00:00Z', last: '2026-08-02T02:00:00Z' },
+        s3: { p: 'old', first: '2026-08-03T01:30:00Z', last: '2026-08-03T04:00:00Z' },
     } }));
     const out = await syncArchive(folderStore(folder(filesOf(converted, old))), input('pc', EMPTY));
     assert.deepEqual(out.snap.sessions, {
         s1: { p: 'old', first: '2026-08-01T01:00:00Z', last: '2026-08-01T06:00:00Z' },
         s2: { p: 'app', first: '2026-08-02T01:00:00Z', last: '2026-08-02T02:00:00Z' },
+        s3: { p: 'new', first: '2026-08-03T01:00:00Z', last: '2026-08-03T04:00:00Z' },
     });
 });
 
