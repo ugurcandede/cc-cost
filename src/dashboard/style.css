@@ -551,9 +551,10 @@ code, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 /* the sidebar over the page (a narrow window, a phone) slides in from the left */
 .side.overlay { animation: motion-slide .2s cubic-bezier(.2,.7,.2,1) both; }
 @media (prefers-reduced-motion: reduce) { .side.overlay { animation: motion-fade .12s ease-out both; } }
-/* the sidebar's accounts and buttons change colour softly; the chosen screen's mark switches at once (the owner, on the
-   demo: a fading mark made the sidebar look redrawn) */
-.side .acct, .side .icon-btn, .side .icon-link { transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+/* the sidebar's accounts and buttons change colour softly as the pointer or the keyboard reaches them, never as the
+   result of a pick: the chosen screen or account is marked at once (the owner, on the demo: a fading mark made the
+   sidebar look redrawn) */
+html:not([data-motion]) .side :is(.acct, .icon-btn, .icon-link):is(:hover, :focus-visible) { transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
 /* the daily chart's tip fades in; while a day is hovered or focused, the other days step back */
 .daily .tip { animation: motion-fade .1s ease-out both; }
 .daily .day path { transition: opacity .12s ease-out; }

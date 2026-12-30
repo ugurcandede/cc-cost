@@ -119,6 +119,7 @@ export function App(p: AppProps) {
     // inside the transition, from the view as it is by then: a change made while another waits builds on it
     const change = (over: Partial<View> | ((now: View) => Partial<View>)) => p.motion('screen', async () => {
         setSaved((prev: unknown) => {
+            // saved from inside the updater, which Preact calls once, when it is set: the view saved is the one returned
             const now = viewOf(prev, data);
             const next = { ...now, ...(typeof over === 'function' ? over(now) : over) };
             p.saveView(next);
@@ -143,7 +144,7 @@ export function App(p: AppProps) {
                     await drawn();
                 });
             },
-            onAccount: (id) => change((now) => ({ filters: { ...now.filters, account: id } })),
+            onAccount: (id) => change((now) => ({ filters: { ...now.filters, account: now.filters.account === id ? undefined : id } })),
             onTheme: (next) => p.motion('theme', async () => {
                 setThemePref(next);
                 p.save('theme', next);
@@ -158,7 +159,7 @@ export function App(p: AppProps) {
             h(Header, {
                 t, lang, title: t.screens[p.route], scope: scopeText(t, lang, sel, account),
                 period: view.period, since: sel.since, until: sel.until, today: sel.today, bounds: coverage(data), compact: p.room < COMPACT, phone: p.phone, onPeriod: (period) => change({ period }),
-                filters, options: optionsOf(data), onFilters: (next) => change({ filters: next }),
+                filters, options: optionsOf(data), onFilters: (update) => change((now) => ({ filters: update(now.filters) })),
                 onReset: () => p.motion('screen', async () => {
                     setSaved(undefined);
                     p.saveView(undefined);

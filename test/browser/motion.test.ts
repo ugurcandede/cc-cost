@@ -207,35 +207,32 @@ for (const name of names) {
             assert.deepEqual(problems, []);
         });
 
-        test('a long screen left from its bottom: the next screen starts at the top, and the page never darkens on the way', async (t) => {
-            const page = await open(motion, `${url}#limits`);
-            await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-            const from = await page.evaluate(() => window.scrollY);
-            assert.ok(from > 0, 'Limits and plans scrolls');
-            // Chromium: the animations slowed tenfold, the transition pictured on the way
+        // Chromium with View Transitions: the animations slowed tenfold and the page pictured before `act`, six times on
+        // the way, and once `done` says it ended. Per picture: the colour of the main column's left padding (the page's
+        // own), its mean brightness, and the share of the sidebar's pixels unlike the first picture's and the last's.
+        // Elsewhere `act` and `done` only.
+        const pictured = async (page: Page, act: () => Promise<unknown>, done: () => Promise<unknown>) => {
             const cdp = name === 'chromium' && vt ? await page.context().newCDPSession(page) : undefined;
-            await cdp?.send('Animation.enable');
-            await cdp?.send('Animation.setPlaybackRate', { playbackRate: 0.1 });
+            if (!cdp) {
+                await act();
+                await done();
+                return undefined;
+            }
+            await cdp.send('Animation.enable');
+            await cdp.send('Animation.setPlaybackRate', { playbackRate: 0.1 });
             const shots: Buffer[] = [await page.screenshot()];
-            await page.locator('.side-nav a[href="#machines"]').click();
-            if (cdp) for (let i = 0; i < 6; i++) {
+            await act();
+            for (let i = 0; i < 6; i++) {
                 shots.push(await page.screenshot());
                 await page.waitForTimeout(250);
             }
-            await screen(page, 'machines');
-            await still(page);
-            await cdp?.send('Animation.setPlaybackRate', { playbackRate: 1 });
-            assert.equal(await page.evaluate(() => window.scrollY), 0);
-            assert.equal(await page.locator('h1').textContent(), 'Machines');
-            assert.deepEqual(problems, []);
-            if (!cdp) return t.diagnostic(`${name}: ends at the top; frames not pictured (${vt ? 'Chromium only' : 'no View Transitions'})`);
+            await done();
+            await cdp.send('Animation.setPlaybackRate', { playbackRate: 1 });
             shots.push(await page.screenshot());
-            // each picture's main column: the colour of its left padding (the page's own) and its mean brightness; and its
-            // sidebar: the share of its pixels unlike the first picture's, and unlike the last's
             const side = await page.locator('.side').evaluate((s) => Math.round(s.getBoundingClientRect().right));
             const reader = await motion.newPage();
             pages.push(reader);
-            const stats = await reader.evaluate(async ({ pngs, x }) => {
+            return reader.evaluate(async ({ pngs, x }) => {
                 const out: { pad: number[]; mean: number; side: Uint8ClampedArray }[] = [];
                 for (const b64 of pngs) {
                     const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
@@ -254,16 +251,48 @@ for (const name of names) {
                     return n / (a.length / 4);
                 };
                 return out.map((o) => ({ pad: o.pad, mean: o.mean, first: unlike(o.side, out[0]!.side), last: unlike(o.side, out.at(-1)!.side) }));
-            }, { pngs: shots.map((s) => s.toString('base64')), x: side });
+            }, { pngs: shots.map((b) => b.toString('base64')), x: side });
+        };
+        // the sidebar as it was or as it ends in every picture, never between: no fade, no blink, the mark switched
+        const steady = (stats: { first: number; last: number }[]) => {
+            for (const [i, s] of stats.entries())
+                assert.ok(Math.min(s.first, s.last) < 0.001, `picture ${i}: the sidebar ${(s.first * 100).toFixed(2)}% unlike the first, ${(s.last * 100).toFixed(2)}% unlike the last`);
+        };
+
+        test('a long screen left from its bottom: the next screen starts at the top, the page never darkens on the way, the sidebar stays still', async (t) => {
+            const page = await open(motion, `${url}#limits`);
+            await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+            assert.ok(await page.evaluate(() => window.scrollY) > 0, 'Limits and plans scrolls');
+            const stats = await pictured(page, () => page.locator('.side-nav a[href="#machines"]').click(), async () => {
+                await screen(page, 'machines');
+                await still(page);
+            });
+            assert.equal(await page.evaluate(() => window.scrollY), 0);
+            assert.equal(await page.locator('h1').textContent(), 'Machines');
+            assert.deepEqual(problems, []);
+            if (!stats) return t.diagnostic(`${name}: ends at the top; frames not pictured (${vt ? 'Chromium only' : 'no View Transitions'})`);
             const ends = Math.min(stats[0]!.mean, stats.at(-1)!.mean);
             t.diagnostic(`${name}: main column brightness ${stats.map((s) => s.mean.toFixed(0)).join(' ')}`);
             for (const [i, s] of stats.entries()) {
                 // #F2F3F5, the light page's background
                 assert.ok(Math.abs(s.pad[0]! - 0xf2) <= 6 && Math.abs(s.pad[1]! - 0xf3) <= 6 && Math.abs(s.pad[2]! - 0xf5) <= 6, `picture ${i}: padding ${s.pad}`);
                 assert.ok(s.mean >= ends - 12, `picture ${i}: brightness ${s.mean.toFixed(0)}, the ends ${ends.toFixed(0)}`);
-                // the sidebar as it was or as it ends, never between: no fade, no blink, the chosen screen's mark switched
-                assert.ok(Math.min(s.first, s.last) < 0.001, `picture ${i}: the sidebar ${(s.first * 100).toFixed(2)}% unlike the first, ${(s.last * 100).toFixed(2)}% unlike the last`);
             }
+            steady(stats);
+        });
+
+        test('an account picked: its mark switches at once, the sidebar stays still through the transition', async (t) => {
+            const page = await open();
+            await still(page);
+            const account = page.locator('.side .acct').nth(1);
+            const stats = await pictured(page, () => account.click(), async () => {
+                await page.waitForFunction(() => document.querySelectorAll('.side .acct')[1]?.getAttribute('aria-pressed') === 'true');
+                await still(page);
+            });
+            assert.equal(await account.getAttribute('aria-pressed'), 'true');
+            assert.deepEqual(problems, []);
+            if (!stats) return t.diagnostic(`${name}: frames not pictured (${vt ? 'Chromium only' : 'no View Transitions'})`);
+            steady(stats);
         });
 
         test('the docked sidebar\'s fold: a transition where the engine has them; afterwards the chart fits its new width', async (t) => {

@@ -23,7 +23,8 @@ export interface FilterProps {
     t: Texts;
     value: Filters;
     options: Record<Dim, string[]>;
-    onChange(value: Filters): void;
+    // the change, made to the filters as they are when it is applied (a transition may apply it after the next click)
+    onChange(change: (now: Filters) => Filters): void;
     onReset(): void; // the whole view back to its defaults, and forgotten
 }
 
@@ -40,10 +41,10 @@ export function FilterButton({ t, value, options, onChange, onReset }: FilterPro
     }, [open]);
     const chosen = DIMS.flatMap((dim) => (value[dim] ?? []).map((v) => ({ dim, v })));
     const title = chosen.length ? fill(t.filtersOn, { list: chosen.map((c) => `${t[c.dim]} ${c.v}`).join(', ') }) : t.filterAdd;
-    const toggle = (dim: Dim, v: string) => {
-        const list = value[dim] ?? [];
-        onChange({ ...value, [dim]: list.includes(v) ? list.filter((x) => x !== v) : [...list, v] });
-    };
+    const toggle = (dim: Dim, v: string) => onChange((now) => {
+        const list = now[dim] ?? [];
+        return { ...now, [dim]: list.includes(v) ? list.filter((x) => x !== v) : [...list, v] };
+    });
     const check = h('svg', { viewBox: '0 0 24 24', width: 12, height: 12, fill: 'none', stroke: 'currentColor', 'stroke-width': 3, 'stroke-linecap': 'round', 'aria-hidden': 'true' },
         h('path', { d: 'M5 12.5l4.5 4.5L19 7.5' }));
     return h('div', { class: 'filter', ref: box, onKeyDown: (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false) },
@@ -60,7 +61,7 @@ export function FilterButton({ t, value, options, onChange, onReset }: FilterPro
                             h('svg', { viewBox: '0 0 24 24', width: 12, height: 12, fill: 'none', stroke: 'currentColor', 'stroke-width': 2.6, 'stroke-linecap': 'round', 'aria-hidden': 'true' },
                                 h('path', { d: 'M6 6l12 12M18 6L6 18' }))));
                 }),
-                h('button', { type: 'button', class: 'clear', 'aria-label': t.filterClear, title: t.filterClear, onClick: () => onChange({ account: value.account }) },
+                h('button', { type: 'button', class: 'clear', 'aria-label': t.filterClear, title: t.filterClear, onClick: () => onChange((now) => ({ account: now.account })) },
                     h('svg', { viewBox: '0 0 24 24', width: 16, height: 16, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' },
                         h('path', { d: 'M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3' })))),
             h('div', { role: 'menu', 'aria-label': t.filters, class: 'groups' },

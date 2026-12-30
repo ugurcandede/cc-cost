@@ -86,7 +86,8 @@ function Total({ total, run }: { total: number; run: boolean }) {
         const begin = win.performance.now();
         let frame = 0;
         const step = (now: number) => {
-            const p = Math.min(1, (now - begin) / COUNT);
+            // a frame's time may precede the start
+            const p = Math.min(1, Math.max(0, (now - begin) / COUNT));
             if (p === 1) return setCounting(false);
             show(p);
             frame = win.requestAnimationFrame(step);

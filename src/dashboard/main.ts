@@ -6,7 +6,7 @@ import { App, screenOf, type Pref, type View } from './app.ts';
 import { pickLang } from './i18n.ts';
 import { failedLoad, loadData, type Loaded } from './load.ts';
 import { makeMotion } from './motion.ts';
-import { THEMES, type ThemePref } from './sidebar.ts';
+import { THEMES, type Screen, type ThemePref } from './sidebar.ts';
 
 // 2.0's keys for theme and language, so a choice made on the old page stays
 const KEYS: Record<Pref, string> = { theme: 'cc-cost-theme', lang: 'cc-cost-lang', side: 'cc-cost-side', view: 'cc-cost-view' };
@@ -91,6 +91,7 @@ export function start(win: Window & typeof globalThis): void {
     // after the overview is first drawn with its chart's width (both animations start on that drawing); never again.
     let intro = !win.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let ending = false;
+    let route: Screen | undefined; // the screen last drawn
     let now = new Date();
     let loaded: Loaded | undefined;
     let error: string | undefined;
@@ -117,7 +118,7 @@ export function start(win: Window & typeof globalThis): void {
         const isNarrow = win.matchMedia(NARROW).matches;
         const phone = win.matchMedia(PHONE).matches;
         if (!doc.querySelector('.screen')) room = Math.max(0, doc.documentElement.clientWidth - (phone ? 32 : (isNarrow || prefs.collapsed ? 72 : 272) + 72));
-        const route = screenOf(win.location.hash);
+        route = screenOf(win.location.hash);
         render(h(App, { ...prefs, narrow: isNarrow, phone, systemDark: dark.matches, now, loaded, error, width, room, route, intro, motion }), doc.body);
         if (intro && loaded && (loaded.failed || route !== 'overview')) intro = false;
         else if (intro && loaded && width && !ending) {
@@ -169,8 +170,9 @@ export function start(win: Window & typeof globalThis): void {
         win.setInterval(() => void win.fetch('alive', { cache: 'no-store' }).catch(() => {}), 5_000);
         win.addEventListener('pagehide', () => win.navigator.sendBeacon('bye'));
     }
-    // another screen: from the top of the page, set inside the transition so the old page is captured where it was
-    win.addEventListener('hashchange', () => motion('screen', () => {
+    // another screen: from the top of the page, set inside the transition so the old page is captured where it was; an
+    // address that names the same screen (# and #overview) is drawn as it is
+    win.addEventListener('hashchange', () => screenOf(win.location.hash) === route ? draw() : motion('screen', () => {
         win.scrollTo(0, 0);
         draw();
     }));

@@ -455,6 +455,9 @@ test('the first opening: once the chart has its width the bars rise and the tota
     const digits = () => $('.receipt .total [aria-hidden="true"]');
     assert.equal(digits()!.textContent, '$0.00');
     assert.equal(text('.receipt .total .vh'), amount);
+    // a frame stamped before the count began: still from 0, never below
+    await frame(-16);
+    assert.equal(digits()!.textContent, '$0.00');
     await frame(350);
     const half = overview(s).total * (1 - 0.5 ** 3);
     assert.equal(digits()!.textContent, usd(half));

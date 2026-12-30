@@ -17,7 +17,7 @@ const $ = (sel: string) => win.document.querySelector(sel) as unknown as HTMLEle
 test('the popover closes on a click outside it, not on one inside it', async () => {
     const changes: Filters[] = [];
     win.document.body.innerHTML = '<p id="outside">elsewhere</p><div id="root"></div>';
-    render(h(FilterButton, { t: textsOf('en'), value: {}, options: { machine: ['mac'], project: [], model: [] }, onChange: (f) => changes.push(f), onReset: () => {} }),
+    render(h(FilterButton, { t: textsOf('en'), value: {}, options: { machine: ['mac'], project: [], model: [] }, onChange: (f) => changes.push(f({})), onReset: () => {} }),
         $('#root') as unknown as Element);
     $('.filter-btn')!.click();
     await tick();

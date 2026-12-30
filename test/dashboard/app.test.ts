@@ -566,3 +566,17 @@ test('changes made before a transition\'s update runs build on each other in ord
     assert.equal(text('.periods [aria-checked="true"]'), '7 days');
     assert.equal(text('.splits [aria-checked="true"]'), 'Project');
 });
+
+test('filter and account picks made before a transition\'s update runs each apply to the filters as they are by then: none lost, a second pick of an account undoes the first', async () => {
+    const queued: (() => void | Promise<void>)[] = [];
+    show({ motion: (_, update) => void queued.push(update) });
+    await click($('.filter-btn'));
+    await click(button('api'));
+    await click(button('web'));
+    await click($$('.acct')[4]!);
+    await click($$('.acct')[4]!);
+    await click($$('.acct')[5]!);
+    for (const update of queued.splice(0)) await update();
+    assert.deepEqual(views.at(-1)!.filters, { project: ['api', 'web'], account: 'acc-f' });
+    assert.deepEqual(views.map((v) => v!.filters.account), [undefined, undefined, 'acc-p', undefined, 'acc-f']);
+});

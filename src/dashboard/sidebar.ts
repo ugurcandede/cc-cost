@@ -184,7 +184,7 @@ export interface SidebarProps {
     overlay: boolean; // open over the page, on a narrow window
     phone: boolean; // folded, a strip: the logo and the button that opens it
     onCollapse(collapsed: boolean): void;
-    onAccount(id?: string): void;
+    onAccount(id?: string): void; // picked: this account (none: all of them), or all of them if it already was
     onTheme(theme: ThemePref): void;
     onLang(lang: Lang): void;
 }
@@ -230,7 +230,7 @@ export function Sidebar(p: SidebarProps) {
                     const label = `${c.name}, ${c.plan}, ${c.multiple}, ${c.cost}`;
                     const on = p.account === c.id;
                     return h('button', { type: 'button', class: 'acct', 'aria-pressed': String(on), 'aria-label': label, title: label,
-                        onClick: () => p.onAccount(on ? undefined : c.id) },
+                        onClick: () => p.onAccount(c.id) },
                     open ? [
                         h('span', { class: 'acct-row' }, h('span', { class: 'acct-name', title: c.folder }, c.name), h('span', { class: 'acct-mult' }, c.multiple)),
                         h('span', { class: 'acct-plan' }, c.plan, c.beta && h('span', { class: 'beta', title: t.betaTitle }, t.beta)),

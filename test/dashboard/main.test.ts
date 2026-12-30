@@ -425,6 +425,10 @@ test('another screen is a transition from the top of the page; a load, a redraw 
     change(true);
     await until(win, () => $(win, '.cc')!.className === 'cc dark');
     assert.deepEqual([seen, scrolled], [[], []]);
+    // an address naming the screen shown: drawn as it is, no transition, no scroll
+    win.location.hash = '#overview';
+    await new Promise((r) => setTimeout(r, 10));
+    assert.deepEqual([seen, scrolled], [[], []]);
     win.location.hash = '#models';
     await until(win, () => $(win, 'h1')!.textContent === 'Models');
     assert.deepEqual([seen, scrolled], [['screen'], [[0, 0]]]);

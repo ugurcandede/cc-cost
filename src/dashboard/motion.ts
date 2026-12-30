@@ -16,7 +16,10 @@ export function makeMotion(win: Window): Motion {
             chain = chain.then(update).catch(() => {});
             return;
         }
-        if (!('startViewTransition' in doc) || (kind !== 'theme' && win.matchMedia('(prefers-reduced-motion: reduce)').matches)) return void update();
+        if (!('startViewTransition' in doc) || (kind !== 'theme' && win.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+            Promise.resolve(update()).catch(() => {});
+            return;
+        }
         const root = doc.documentElement;
         root.dataset.motion = kind;
         const vt = doc.startViewTransition(update);

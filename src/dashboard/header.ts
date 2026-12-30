@@ -47,7 +47,7 @@ export interface HeaderProps {
     onPeriod(period: Period): void;
     filters: Filters;
     options: Record<Dim, string[]>;
-    onFilters(filters: Filters): void;
+    onFilters(change: (now: Filters) => Filters): void;
     onReset(): void;
 }
 
