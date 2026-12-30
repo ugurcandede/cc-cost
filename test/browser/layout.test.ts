@@ -66,7 +66,8 @@ const cc = (env: Env, ...args: string[]) => {
 };
 
 // One account's Claude Code folder, logged in: calls on 40 days before NOW over three projects (in a Windows folder, on
-// no git repository here, so each keeps its own name) and four models, some by an agent, a skill or an MCP server; a rate-limit hit on every `hits`th day; calls `open` hours before NOW
+// no git repository here, so each keeps its own name) and four models, some by an agent, a skill or an MCP server; a rate-limit hit on every `hits`th day; calls `open` hours before NOW.
+// Their output is large, so the overview's total has five digits before the decimal point, as a heavy month's has
 function account(uuid: string, organizationType: string, seed: number, open: number[] = [], hits = 0) {
     const lines: object[] = [];
     const at = (ms: number) => new Date(ms).toISOString();
@@ -76,7 +77,7 @@ function account(uuid: string, organizationType: string, seed: number, open: num
             ...(i % 4 === 1 && { isSidechain: true, attributionAgent: 'general-purpose' }),
             ...(i % 5 === 2 && { attributionSkill: 'review' }),
             ...(i % 7 === 3 && { attributionMcpServer: 'github' }),
-        }, { output_tokens: 5_000 + ((seed * 7919 + i * 104_729) % 40_000), cache_read_input_tokens: 20_000 + ((seed + i) % 9) * 30_000 });
+        }, { output_tokens: 150 * (5_000 + ((seed * 7919 + i * 104_729) % 40_000)), cache_read_input_tokens: 20_000 + ((seed + i) % 9) * 30_000 });
         lines.push({ ...c, message: { ...c.message, model: MODELS[(seed + i) % MODELS.length] } });
     };
     let i = 0;
@@ -225,8 +226,10 @@ for (const name of names) {
                 }
             });
             await page.goto(`${server.url}/dashboard.html#overview`);
-            // the fixture shows what it is meant to: both blocks open, the long account name, the 2.0 machine named
+            // the fixture shows what it is meant to: both blocks open, the long account name, the 2.0 machine named, a
+            // total with five digits before the decimal point
             await page.locator('[data-screen]').waitFor();
+            assert.match(await page.locator('.receipt .total').innerText(), /\$\d{2},\d{3}\.\d\d/);
             assert.equal(await page.locator('.now .block').count(), 2);
             assert.equal(await page.locator('.side .acct-name', { hasText: LONG.account }).count(), 1);
             assert.equal(await page.locator('.notices li', { hasText: 'old pc' }).count(), 1);

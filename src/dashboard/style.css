@@ -544,9 +544,11 @@ code, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
   .more-menu, .range-form { left: 0; right: auto; }
   .range-form { width: min(320px, 100vw - 32px); }
   .now .block .left { white-space: normal; flex-wrap: wrap; }
+  /* the hero amount whole: with the width, so a five-digit total fits at 320 px; 54 px from 450 px up */
+  .receipt .total { font-size: min(54px, 12vw); }
   /* the cards' room goes to their tables: a tighter edge, columns and name, so the key columns fit at 320 px */
   .card, .projects > .card { padding: var(--s4); }
-  .nm { min-width: 88px; }
+  .nm { min-width: 72px; }
   .tbl th, .tbl td, .projects .tbl :is(th, td) { padding-right: var(--s2); }
   .tables :is(th, td) + :is(th, td) { padding-left: var(--s2); }
   .chart-head .splits { flex: 1 1 100%; overflow-x: auto; }
