@@ -424,7 +424,10 @@ export async function setup(w: Wizard, flags: SetupFlags): Promise<'saved' | 'ca
                 const r = installSchedule(w.sys, w.self, w.t);
                 out(w, r.ok ? paint(w, 'green', '✓ ') + fill(S.scheduled, { what: r.what }) : paint(w, 'red', '✗ ') + fill(S.scheduleFailed, { reason: r.what }));
             }
-            if (wantHook) for (const file of hookFiles) out(w, paint(w, 'green', '✓ ') + fill(installHook(w.self, file) ? S.hookAdded : S.hookKept, { file }));
+            if (wantHook) for (const file of hookFiles) {
+                const had = hookInstalled(file);
+                out(w, paint(w, 'green', '✓ ') + fill(installHook(w.self, file) ? (had ? S.hookUpdated : S.hookAdded) : S.hookKept, { file }));
+            }
         }
         return 'saved';
     } catch (e) {

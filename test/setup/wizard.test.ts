@@ -319,6 +319,20 @@ test('setup twice from a checkout in a folder not named cc-cost: the hook is fou
     assert.equal(JSON.parse(fs.readFileSync(settingsOf(w), 'utf8')).hooks.SessionEnd.length, 1);
 });
 
+test("setup over 2.0's hook: the hook is updated in place, and said so", async () => {
+    const w = home();
+    const old = `"/usr/bin/node" "${path.join(w.home, 'gone', 'cc-cost', 'dist', 'cli.js').replaceAll('\\', '/')}" sync --quiet`;
+    fs.mkdirSync(path.dirname(settingsOf(w)), { recursive: true });
+    fs.writeFileSync(settingsOf(w), JSON.stringify({ hooks: { SessionEnd: [{ hooks: [{ type: 'command', command: old, timeout: 60 }] }] } }));
+    const r = await cli(w, ['setup', '--yes', '--offline', '--no-schedule'], { deps: { self } });
+    assert.equal(r.code, 0, r.err);
+    assert.ok(r.out.includes('✓ ' + fill(en.setup.hookUpdated, { file: settingsOf(w) })), r.out);
+    assert.equal(r.out.includes(fill(en.setup.hookAdded, { file: settingsOf(w) })), false);
+    const hooks = JSON.parse(fs.readFileSync(settingsOf(w), 'utf8')).hooks.SessionEnd.flatMap((e: { hooks: { command: string }[] }) => e.hooks);
+    assert.equal(hooks.length, 1);
+    assert.notEqual(hooks[0].command, old);
+});
+
 test('setup without a terminal (--yes, a pipe): nothing asked; the first synced folder, every Claude folder, the schedule and the hook', async () => {
     const w = home({ '.claude': 'claude_max', '.claude-work': null });
     fs.mkdirSync(dir(w, 'Dropbox'));
