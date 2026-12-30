@@ -212,7 +212,7 @@ export function Sidebar(p: SidebarProps) {
     const data = open && dataRows(t, lang, p.sel);
     return h('aside', { class: `side${collapsed ? ' collapsed' : ''}${p.overlay ? ' overlay' : ''}` },
         h('div', { class: 'side-head' },
-            about ? h('a', { class: 'brand-link', ...away(about.repo), 'aria-label': `cc-cost v${about.version}, ${t.github}`, title: t.github }, brand) : brand,
+            h('a', { class: 'brand-link', href: '#overview', 'aria-label': `cc-cost, ${t.screens.overview}`, title: t.screens.overview }, brand),
             h('button', { type: 'button', class: 'icon-btn', 'aria-label': side, title: side, 'aria-expanded': String(open), onClick: () => p.onCollapse(open) },
                 svg(18, 'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', 'M9 4v16', open ? 'M16 10l-2 2 2 2' : 'M14 10l2 2-2 2'))),
         // the screens and the accounts scroll when the window is too short for them; the foot stays in view

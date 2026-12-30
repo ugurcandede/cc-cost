@@ -124,7 +124,6 @@ test('the foot: the theme and the language in one row, then a rule and the links
         [ABOUT.npm, 'cc-cost on npm', '_blank', 'noopener noreferrer'],
         [ABOUT.home, 'Website', '_blank', 'noopener noreferrer'],
     ]);
-    assert.equal($('.brand-link')!.getAttribute('href'), ABOUT.repo);
     d.page({ about: ABOUT, lang: 'tr' });
     assert.equal(text('.links-row > span'), 'Bağlantılar');
     assert.deepEqual($$('.links-row a').map((a) => a.getAttribute('aria-label')), ['GitHub\'da cc-cost', 'npm\'de cc-cost', 'Web sitesi']);
@@ -132,12 +131,24 @@ test('the foot: the theme and the language in one row, then a rule and the links
     d.page({ about: ABOUT, collapsed: true });
     assert.deepEqual($$('.side-foot > *').map((e) => e.className), ['view-row']);
     assert.deepEqual($$('.view-row > *').map((e) => e.className), ['icon-btn', 'lang']);
-    assert.deepEqual($$('aside a[target]').map((a) => a.className), ['brand-link']);
+    assert.equal($$('aside a[target]').length, 0);
     // a page built without the links: no rule, no links, the logo alone
     d.page();
     assert.deepEqual($$('.side-foot > *').map((e) => e.className), ['data-card', 'view-row']);
     assert.equal($$('aside a[target]').length, 0);
     assert.equal(text('.brand'), 'cc-cost');
+});
+
+test('the logo opens the overview, in the page: open, on the rail, on a phone\'s strip, with or without the build\'s links; in both languages', () => {
+    const brand = () => { const a = $('.side-head .brand-link')!; return [a.getAttribute('href'), a.getAttribute('aria-label'), a.getAttribute('title'), a.hasAttribute('target')]; };
+    for (const props of [{ about: ABOUT }, { about: ABOUT, collapsed: true }, { about: ABOUT, phone: true, narrow: true }, {}]) {
+        d.page({ ...props, route: 'models' });
+        assert.deepEqual(brand(), ['#overview', 'cc-cost, Overview', 'Overview', false], JSON.stringify(props));
+        assert.equal(!!$('.side-head .brand-link svg'), true);
+    }
+    d.page({ about: ABOUT, lang: 'tr' });
+    assert.deepEqual(brand(), ['#overview', 'cc-cost, Genel bakış', 'Genel bakış', false]);
+    assert.equal(text('.brand-link'), 'cc-costv3.0.0');
 });
 
 test('a phone: folded, the sidebar is a strip of the logo and its button; the button opens the whole sidebar over the page and closes it', async () => {

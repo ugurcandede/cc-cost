@@ -203,7 +203,7 @@ test('the links and version the build wrote are read once and taken out of the p
     assert.equal(!!win.document.getElementById('about'), false);
     await until(win, () => $(win, 'aside'));
     assert.equal($(win, 'aside')!.className, 'side collapsed');
-    assert.equal($(win, '.brand-link')!.getAttribute('href'), 'https://github.com/o/cc-cost');
+    assert.equal($(win, '.brand-link')!.getAttribute('href'), '#overview');
     $(win, '[aria-label="Expand the sidebar"]')!.click();
     await until(win, () => $(win, 'aside')!.className === 'side overlay');
     assert.deepEqual([...win.document.querySelectorAll('.icon-link')].map((a) => a.getAttribute('href')),
@@ -244,7 +244,7 @@ test('a page without the build\'s version: the links still read, the version emp
     win.document.body.insertAdjacentHTML('beforeend', '<div id="about" hidden><a data-k="repo" href="r">GitHub</a></div>');
     go(win);
     await until(win, () => $(win, 'aside'));
-    assert.equal($(win, '.brand-link')!.getAttribute('aria-label'), 'cc-cost v, cc-cost on GitHub');
+    assert.equal($(win, '.side-head .version')!.textContent, 'v');
     assert.equal($(win, 'aside')!.querySelectorAll('.icon-link')[1]!.getAttribute('href'), '');
 });
 
