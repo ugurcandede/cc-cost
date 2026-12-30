@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
@@ -57,7 +58,7 @@ test('hook: a moved install updates the command instead of adding a second hook'
     assert.equal(installHook({ ...runner, script: 'D:\\tools\\cc-cost\\dist\\cli.js' }, file), true);
     const hooks = read(file).hooks.SessionEnd;
     assert.equal(hooks.length, 1);
-    assert.equal(hooks[0].hooks[0].command, '"C:/Program Files/nodejs/node.exe" "D:/tools/cc-cost/dist/cli.js" sync --quiet --from-hook');
+    assert.equal(hooks[0].hooks[0].command, "'C:/Program Files/nodejs/node.exe' 'D:/tools/cc-cost/dist/cli.js' sync --quiet --from-hook");
 });
 
 test('hook: a checkout or install in a folder not named cc-cost is ours too; installing twice leaves one', () => {
@@ -110,7 +111,7 @@ test('hook: a script of our shape that is there is ours only when its nearest pa
         assert.equal(hookRunner(file), undefined, String(pkg));
         assert.equal(installHook({ node: '/usr/bin/node', script: '/repo/dist/cli.js' }, file), true, String(pkg));
         assert.deepEqual(read(file).hooks.SessionEnd.map((e: { hooks: { command: string }[] }) => e.hooks[0]!.command),
-            [foreign, '"/usr/bin/node" "/repo/dist/cli.js" sync --quiet --from-hook'], String(pkg));
+            [foreign, "'/usr/bin/node' '/repo/dist/cli.js' sync --quiet --from-hook"], String(pkg));
         assert.equal(removeHook(file), true);
         assert.deepEqual(read(file).hooks.SessionEnd.map((e: { hooks: { command: string }[] }) => e.hooks[0]!.command), [foreign], String(pkg));
     }
@@ -131,11 +132,12 @@ test('hook: duplicates an older setup left become one, other hooks kept', () => 
     assert.equal(installHook(r, file), false);
     // a moved copy: the one left is pointed at it
     assert.equal(installHook({ ...r, script: '/elsewhere/dist/cli.js' }, file), true);
-    assert.equal(read(file).hooks.SessionEnd[0].hooks[0].command, '"/usr/bin/node" "/elsewhere/dist/cli.js" sync --quiet --from-hook');
+    assert.equal(read(file).hooks.SessionEnd[0].hooks[0].command, "'/usr/bin/node' '/elsewhere/dist/cli.js' sync --quiet --from-hook");
 });
 
-test('hook command: quoted, forward slashes, --from-hook last', () => {
-    assert.equal(hookCommand(runner), `"C:/Program Files/nodejs/node.exe" "C:/Users/o'brien/cc-cost/dist/cli.js" sync --quiet --from-hook`);
+test('hook command: single-quoted, forward slashes, --from-hook last', () => {
+    assert.equal(hookCommand(runner), `'C:/Program Files/nodejs/node.exe' 'C:/Users/o'\\''brien/cc-cost/dist/cli.js' sync --quiet --from-hook`);
+    assert.equal(hookCommand(runner, 'powershell'), `& 'C:/Program Files/nodejs/node.exe' 'C:/Users/o''brien/cc-cost/dist/cli.js' sync --quiet --from-hook`);
 });
 
 test('hook: the command written before --from-hook and the one with it are both ours, in a checkout not named cc-cost too', () => {
@@ -220,7 +222,7 @@ test("hook: PowerShell's form, a call with its shell said; ours in either form, 
     const file = settingsFile();
     const other = { hooks: [{ type: 'command', command: 'echo bye' }] };
     fs.writeFileSync(file, JSON.stringify({ hooks: { SessionEnd: [other] } }));
-    const powershell = { type: 'command', command: '& "C:/Program Files/nodejs/node.exe" "C:/Users/o\'brien/cc-cost/dist/cli.js" sync --quiet --from-hook', shell: 'powershell', timeout: 60 };
+    const powershell = { type: 'command', command: "& 'C:/Program Files/nodejs/node.exe' 'C:/Users/o''brien/cc-cost/dist/cli.js' sync --quiet --from-hook", shell: 'powershell', timeout: 60 };
     assert.equal(installHook(runner, file, 'powershell'), true);
     assert.deepEqual(read(file).hooks.SessionEnd, [other, { hooks: [powershell] }]);
     assert.equal(installHook(runner, file, 'powershell'), false, 'already current');
@@ -241,4 +243,53 @@ test("hook: PowerShell's form, a call with its shell said; ours in either form, 
     fs.writeFileSync(file, JSON.stringify({ hooks: { SessionEnd: [other, { hooks: [powershell] }] } }));
     assert.equal(removeHook(file), true);
     assert.deepEqual(read(file), { hooks: { SessionEnd: [other] } });
+});
+
+// $ and ` expand inside double quotes in sh and PowerShell, " and \ end or escape there; single quotes keep them all
+const ODD = { node: "C:\\Users\\$x `y\\o'b \"q\" \\ $(id)\\node.exe", script: "D:\\a $HOME\\`date`\\it's\\cc-cost\\dist\\cli.js" };
+
+test('hook: paths with $, `, \', " and spaces, in both forms: written whole, read back the same, replaced and never doubled', () => {
+    const slashed = { node: ODD.node.replace(/\\/g, '/'), script: ODD.script.replace(/\\/g, '/') };
+    assert.equal(hookCommand(ODD), `'C:/Users/$x \`y/o'\\''b "q" / $(id)/node.exe' 'D:/a $HOME/\`date\`/it'\\''s/cc-cost/dist/cli.js' sync --quiet --from-hook`);
+    assert.equal(hookCommand(ODD, 'powershell'), `& 'C:/Users/$x \`y/o''b "q" / $(id)/node.exe' 'D:/a $HOME/\`date\`/it''s/cc-cost/dist/cli.js' sync --quiet --from-hook`);
+    for (const [first, second] of [['bash', 'powershell'], ['powershell', 'bash']] as const) {
+        const file = settingsFile();
+        assert.equal(installHook(ODD, file, first), true);
+        assert.ok(hookInstalled(file));
+        assert.deepEqual(hookRunner(file), slashed, first);
+        assert.equal(installHook(ODD, file, first), false, first);
+        assert.equal(installHook(ODD, file, second), true, second);
+        assert.deepEqual(hookRunner(file), slashed, second);
+        assert.equal(read(file).hooks.SessionEnd.length, 1);
+        assert.equal(read(file).hooks.SessionEnd[0].hooks[0].command, hookCommand(ODD, second));
+    }
+});
+
+test('hook: the double-quoted forms written before (2.0, and 3.0 for sh and PowerShell) are still ours, and replaced', () => {
+    for (const script of ['/home/me/cc-cost/dist/cli.js', '/home/me/work/tool/src/cli/bin.ts']) {
+        const r = { node: '/usr/bin/node', script };
+        for (const [command, shell] of [
+            [`"/usr/bin/node" "${script}" sync --quiet`, 'bash'],
+            [`"/usr/bin/node" "${script}" sync --quiet --from-hook`, 'bash'],
+            [`& "/usr/bin/node" "${script}" sync --quiet --from-hook`, 'powershell'],
+        ] as const) {
+            const file = settingsWith(command);
+            assert.ok(hookInstalled(file), command);
+            assert.deepEqual(hookRunner(file), r, command);
+            assert.equal(installHook(r, file, shell), true, command);
+            assert.deepEqual(read(file).hooks.SessionEnd.map((e: { hooks: object[] }) => e.hooks.length), [1], command);
+            assert.equal(read(file).hooks.SessionEnd[0].hooks[0].command, hookCommand(r, shell), command);
+        }
+    }
+});
+
+test('hook: sh runs the command written with the paths as they are', { skip: process.platform === 'win32' && 'no sh' }, () => {
+    // (no backslash: written as / for Windows' paths)
+    const dir = path.join(tempDir('cc-cost-odd-'), "a $HOME `date` it's \"q\" $(id)", 'cc-cost', 'dist');
+    fs.mkdirSync(dir, { recursive: true });
+    const script = path.join(dir, 'cli.js');
+    fs.writeFileSync(script, 'process.stdout.write(JSON.stringify([process.argv[1], ...process.argv.slice(2)]))');
+    const r = spawnSync('sh', ['-c', hookCommand({ node: process.execPath, script })], { encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stderr);
+    assert.deepEqual(JSON.parse(r.stdout), [script, 'sync', '--quiet', '--from-hook']);
 });

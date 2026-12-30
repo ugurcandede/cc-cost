@@ -36,17 +36,38 @@ export function hookShell(platform: string, env: Env): Shell {
         env.ProgramFiles && path.join(env.ProgramFiles, 'Git', 'bin', 'bash.exe')];
     return bash.some((f) => f && fs.existsSync(f)) ? 'bash' : 'powershell';
 }
-// Forward slashes work in every shell Claude Code may run hooks with. --from-hook tells this sync from the scheduled
-// one: it never sends the statistics.
+// Forward slashes work in every shell Claude Code may run hooks with. Each path is single-quoted, so nothing in it ($, `,
+// ", \) is expanded: a ' in it is '\'' for sh, '' for PowerShell. --from-hook tells this sync from the scheduled one:
+// it never sends the statistics.
+const quote = (p: string, shell: Shell) => `'${p.replace(/\\/g, '/').replaceAll("'", shell === 'powershell' ? "''" : "'\\''")}'`;
 export const hookCommand = (r: Runner, shell: Shell = 'bash') =>
-    (shell === 'powershell' ? '& ' : '') + [r.node, r.script].map((p) => `"${p.replace(/\\/g, '/')}"`).join(' ') + ' sync --quiet --from-hook';
+    (shell === 'powershell' ? '& ' : '') + [r.node, r.script].map((p) => quote(p, shell)).join(' ') + ' sync --quiet --from-hook';
+// The node and script of a command in any form cc-cost has written: double-quoted (2.0, and 3.0 before single quotes)
+// or single-quoted, for sh or, after "& ", for PowerShell; then what follows them
+const WORD = { bash: `"[^"]*"|'(?:[^']|'\\\\'')*'`, powershell: `"[^"]*"|'(?:[^']|'')*'` };
+const FORMS = (['bash', 'powershell'] as const).map((shell) => {
+    const w = WORD[shell];
+    return { shell, re: new RegExp(`^${shell === 'powershell' ? '& ' : ''}(${w}) (${w}) (sync --quiet.*)$`) };
+});
+const unquote = (word: string, shell: Shell) =>
+    word.startsWith('"') ? word.slice(1, -1) : word.slice(1, -1).replaceAll(shell === 'powershell' ? "''" : "'\\''", "'");
+function parse(command: string): { node: string; script: string; rest: string } | undefined {
+    for (const { shell, re } of FORMS) {
+        const m = re.exec(command);
+        if (m) return { node: unquote(m[1]!, shell), script: unquote(m[2]!, shell), rest: m[3]! };
+    }
+    return undefined;
+}
 // Ours: a sync naming cc-cost (2.0's, or an install under a cc-cost folder), or the command hookCommand writes for this
 // package's script wherever it lives, a checkout in a folder of any name included. A script of that shape that is
 // there belongs to another tool unless the package.json nearest to it is ours; one that is gone is ours, so a moved
 // install is healed. A hook whose script is gone fails with node's missing-module error at every session end;
 // taking it as ours replaces that broken entry with a working one, and lets `setup --remove` clean up after a deleted
 // checkout. 2.0 wrote the command without --from-hook, and only in sh's form.
-const SHAPE = /^(?:& )?"[^"]*" "([^"]*\/(?:dist\/cli\.js|src\/cli\/bin\.ts))" sync --quiet(?: --from-hook)?$/;
+const shaped = (command: string) => {
+    const c = parse(command);
+    return c && /\/(?:dist\/cli\.js|src\/cli\/bin\.ts)$/.test(c.script) && /^sync --quiet(?: --from-hook)?$/.test(c.rest) ? c.script : undefined;
+};
 const NAME = '@ugurcandede/cc-cost';
 function packageName(script: string): unknown {
     let dir = path.dirname(script);
@@ -64,8 +85,8 @@ const ourScript = (script: string) => !fs.existsSync(script) || packageName(scri
 const isOurs = ({ command = '' }: HookCommand) => {
     if (!/\bsync --quiet\b/.test(command)) return false;
     if (/cc-cost/.test(command)) return true;
-    const m = SHAPE.exec(command);
-    return !!m && ourScript(m[1]!);
+    const script = shaped(command);
+    return !!script && ourScript(script);
 };
 
 function readSettings(file: string): ClaudeSettings {
@@ -126,8 +147,8 @@ export function removeHook(file: string): boolean {
 // heal runs it before every command in a terminal, so it never throws.
 export function hookRunner(file: string): Runner | undefined {
     try {
-        const m = ourHook(readSettings(file))?.command!.match(/^(?:& )?"([^"]*)" "([^"]*)"/);
-        return m ? { node: m[1]!, script: m[2]! } : undefined;
+        const c = parse(ourHook(readSettings(file))?.command ?? '');
+        return c && { node: c.node, script: c.script };
     } catch {
         return undefined; // Claude Code reports a broken settings.json itself
     }

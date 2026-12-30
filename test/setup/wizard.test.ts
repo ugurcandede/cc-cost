@@ -326,7 +326,7 @@ test('setup on Windows: the hook in PowerShell\'s form with no Git Bash, in sh\'
     const hooks = () => JSON.parse(fs.readFileSync(settingsOf(w), 'utf8')).hooks.SessionEnd.flatMap((e: { hooks: object[] }) => e.hooks);
     const said = (r: { out: string }, line: string) => assert.ok(r.out.includes('✓ ' + fill(line, { file: settingsOf(w) })), r.out);
     said(await setup(), en.setup.hookAdded);
-    assert.deepEqual(hooks(), [{ type: 'command', command: '& "C:/nodejs/node.exe" "D:/tools/x/src/cli/bin.ts" sync --quiet --from-hook', shell: 'powershell', timeout: 60 }]);
+    assert.deepEqual(hooks(), [{ type: 'command', command: "& 'C:/nodejs/node.exe' 'D:/tools/x/src/cli/bin.ts' sync --quiet --from-hook", shell: 'powershell', timeout: 60 }]);
     said(await setup(), en.setup.hookKept);
 
     const bash = path.join(w.home, 'Git', 'bin', 'bash.exe');
@@ -334,7 +334,7 @@ test('setup on Windows: the hook in PowerShell\'s form with no Git Bash, in sh\'
     fs.writeFileSync(bash, '');
     w.env.CLAUDE_CODE_GIT_BASH_PATH = bash;
     said(await setup(), en.setup.hookUpdated);
-    assert.deepEqual(hooks(), [{ type: 'command', command: '"C:/nodejs/node.exe" "D:/tools/x/src/cli/bin.ts" sync --quiet --from-hook', timeout: 60 }]);
+    assert.deepEqual(hooks(), [{ type: 'command', command: "'C:/nodejs/node.exe' 'D:/tools/x/src/cli/bin.ts' sync --quiet --from-hook", timeout: 60 }]);
     said(await setup(), en.setup.hookKept);
 });
 
