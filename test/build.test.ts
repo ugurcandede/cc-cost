@@ -55,6 +55,7 @@ test('dist/dashboard.html names its version and loads only its own hashed files,
     const anchors = [...html.matchAll(/<a [^>]*href="([^"]*)"[^>]*>([^<]*)<\/a>/g)].map((m) => [m[1], m[2]]);
     assert.deepEqual(anchors, [
         ['https://github.com/ugurcandede/cc-cost', 'GitHub'], [`https://www.npmjs.com/package/${name}`, 'npm'], [homepage, 'cc-cost'], [author.url, author.name],
+        ['https://github.com/ugurcandede', '@ugurcandede'],
     ]);
     assert.equal(repository.url, 'git+https://github.com/ugurcandede/cc-cost.git');
     const rest = html.replace(/<a [^>]*href="[^"]*"/g, '<a');

@@ -7,10 +7,9 @@ import { accountLabel } from '../core/aggregate.ts';
 import { coverage, PERIODS, select, SPLITS, viewData, type Filters, type Named, type Period, type SessionSort, type Split, type ViewData } from '../core/view.ts';
 import { DIMS, optionsOf } from './filters.ts';
 import { COMPACT, Header, scopeText } from './header.ts';
-import { textsOf, fill, type Lang } from './i18n.ts';
+import { textsOf, fill, type Lang, type Texts } from './i18n.ts';
 import type { Loaded } from './load.ts';
 import { Notices } from './notices.ts';
-import { withNode } from './parts.ts';
 import { Attribution } from './screens/attribution.ts';
 import { Limits } from './screens/limits.ts';
 import { Machines } from './screens/machines.ts';
@@ -18,7 +17,7 @@ import { Models } from './screens/models.ts';
 import { Overview } from './screens/overview.ts';
 import { Projects } from './screens/projects.ts';
 import { Sessions, SORTS } from './screens/sessions.ts';
-import { SCREENS, Sidebar, away, type About, type Screen, type ThemePref } from './sidebar.ts';
+import { GITHUB, NPM, SCREENS, Sidebar, WEBSITE, away, logo, type About, type Screen, type ThemePref } from './sidebar.ts';
 
 export type Pref = 'theme' | 'lang' | 'side' | 'view';
 
@@ -158,6 +157,21 @@ export function App(p: AppProps) {
                 p.route === 'attribution' && h(Attribution, { t, sel }),
                 p.route === 'machines' && h(Machines, { t, lang, sel, status: loaded, http: p.http, folder: p.folder }),
                 p.route === 'limits' && h(Limits, { t, lang, sel })),
-            about && h('footer', { class: 'credit' }, fill(t.footer, { version: about.version }), ' · ',
-                withNode(t.by, 'author', h('a', away(about.author), about.authorName)))));
+            h(Credit, { t, about })));
+}
+
+// The credit, at the bottom of every screen: the logo, the name (to the website) and the version; the repository, the
+// package, the author's website and GitHub profile; a line of thanks; that the page is not Anthropic's. A page built
+// without the links has the last two lines only.
+function Credit({ t, about }: { t: Texts; about?: About }) {
+    return h('footer', { class: 'credit' },
+        about && [
+            h('p', { class: 'ft-name' }, logo(24), h('span', null, h('a', away(about.home), 'cc-cost'), ' ', about.version)),
+            h('p', { class: 'ft-links' },
+                [[about.repo, t.github, GITHUB], [about.npm, t.npm, NPM], [about.author, fill(t.authorSite, { name: about.authorName }), WEBSITE]].map(([href, label, icon]) =>
+                    h('a', { ...away(href as string), class: 'ft-icon', 'aria-label': label, title: label }, icon)),
+                h('a', { ...away(about.profile), class: 'ft-handle' }, about.handle)),
+        ],
+        h('p', { class: 'ft-love' }, t.love),
+        h('p', { class: 'ft-legal' }, t.legal));
 }

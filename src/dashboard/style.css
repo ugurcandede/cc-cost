@@ -154,9 +154,22 @@ code, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
   .data-card dl { gap: var(--s1) var(--s3); line-height: 1.35; }
   .cc .icon-link { height: 26px; }
 }
-/* The credit, at the bottom of every screen */
-.main > .credit { margin-top: 40px; font-size: 12px; color: var(--muted); }
-.cc .credit a { color: var(--ink2); text-underline-offset: 2px; }
+/* The credit, at the bottom of every screen, centred (the owner's mock EF2): the name and version, the links, the thanks,
+   the trademark note. Its classes start with ft-, apart from the sidebar's. */
+.main > .credit { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--rule); display: flex; flex-direction: column;
+  align-items: center; gap: 10px; text-align: center; font-size: 13px; color: var(--muted); }
+.cc .credit a { color: var(--ink2); text-decoration: none; text-underline-offset: 2px; }
+.cc .credit a:hover { text-decoration: underline; }
+.credit .ft-name { display: flex; align-items: center; gap: 10px; }
+.credit .ft-name svg { flex: none; }
+.cc .credit .ft-name a { font-weight: 700; color: var(--ink); }
+.credit .ft-links { display: flex; align-items: center; gap: 4px; }
+.cc .credit .ft-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; }
+.cc .credit .ft-icon:hover { background: var(--soft); }
+.credit .ft-icon svg { width: 18px; height: 18px; }
+.cc .credit .ft-handle { margin-left: 6px; font-weight: 600; }
+.cc .credit .ft-love { color: var(--ink2); }
+.cc .credit .ft-legal { margin-top: 6px; font-size: 11.5px; }
 
 /* Main column and the one-line header */
 .main { flex: 999 1 560px; min-width: 0; padding: 22px 36px 48px; box-sizing: border-box; }

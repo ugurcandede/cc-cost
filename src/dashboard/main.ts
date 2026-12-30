@@ -56,6 +56,7 @@ export function start(win: Window & typeof globalThis): void {
     const about = box ? {
         version: doc.querySelector('meta[name="cc-cost-version"]')?.getAttribute('content') ?? '',
         repo: href('repo'), npm: href('npm'), home: href('home'), author: href('author'), authorName: link('author')?.textContent ?? '',
+        profile: href('profile'), handle: link('profile')?.textContent ?? '',
     } : undefined;
     box?.remove();
     // below this the open sidebar would leave the screen too little room. Asked anew at each drawing, a workaround for

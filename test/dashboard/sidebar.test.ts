@@ -19,6 +19,7 @@ const { $, $$, text, texts } = d;
 const ABOUT = {
     version: '3.0.0', repo: 'https://github.com/ugurcandede/cc-cost', npm: 'https://www.npmjs.com/package/@ugurcandede/cc-cost',
     home: 'https://ugurcandede.github.io/apps/tools/cc-cost/', author: 'https://ugurcandede.github.io', authorName: 'Ugurcan Dede',
+    profile: 'https://github.com/ugurcandede', handle: '@ugurcandede',
 };
 
 test('each account\'s cost and share of the choice, as the terminal\'s accounts report; every account\'s total first', async () => {

@@ -28,12 +28,15 @@ const favicon = 'data:image/svg+xml,' + encodeURIComponent(fs.readFileSync(path.
 const png = 'data:image/png;base64,' + fs.readFileSync(path.join(src, 'dashboard', 'favicon-180.png')).toString('base64');
 // The page's links, from package.json: the only network addresses in it, and only as links
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const repo = pkg.repository.url.replace(/^git\+/, '').replace(/\.git$/, '');
 const about = {
-    repo: pkg.repository.url.replace(/^git\+/, '').replace(/\.git$/, ''),
+    repo,
     npm: `https://www.npmjs.com/package/${pkg.name}`,
     home: pkg.homepage,
     author: pkg.author.url,
     name: pkg.author.name,
+    profile: repo.replace(/\/[^/]+$/, ''), // the repository's owner, on the same site
+    owner: repo.split('/').at(-2),
 };
 // What the page says before its script runs, or when it cannot: a line in every language
 const fallback = Object.entries(LANGS)
@@ -78,7 +81,7 @@ const html = fs.readFileSync(path.join(src, 'dashboard', 'index.html'), 'utf8')
     .replace('{{icon}}', favicon)
     .replaceAll('{{png}}', png)
     .replace('{{fallback}}', () => fallback)
-    .replace(/\{\{(repo|npm|home|author|name)\}\}/g, (_, k) => esc(about[k]))
+    .replace(/\{\{(repo|npm|home|author|name|profile|owner)\}\}/g, (_, k) => esc(about[k]))
     .replace('{{style}}', name('.css'))
     .replace('{{app}}', name('.js'));
 put(path.join(dist, 'dashboard.html'), html);
