@@ -200,6 +200,9 @@ const NAMES = { [ID.P]: { name: 'Personal', plan: 'max5x' }, [ID.W]: { name: 'Wo
 const data = {}; // machine -> Map of calls
 const add = (m, files) => calls(files, (data[m] ??= new Map()));
 const workOf = new Set(); // ssh-b's calls that belong to Work; the rest of its calls are Personal's
+// the months a machine's calls fall in, and the month files a machine has in a tree: the same, whatever the date
+const monthsOf = (map) => [...new Set([...map.values()].map((c) => c.day.slice(0, 7)))].sort();
+const monthFiles = (tree, m) => [...tree.keys()].filter((f) => f.startsWith(`machines/${m}/`) && /\/\d{4}-\d\d\.cc-cost$/.test(f)).map((f) => f.slice(-15, -8)).sort();
 
 async function push(m, files) {
     writeFiles(ctr(m), CLAUDE, files);
@@ -362,7 +365,7 @@ async function main() {
     const oldA = [...before.keys()].filter((f) => /^machines\/ssh-a(\.json|\/)/.test(f));
     eq(S, 'ssh-a: its 2.0 files are gone from machines/', [...after.keys()].filter((f) => /^machines\/ssh-a(\.json|\/.*\.json)$/.test(f)), []);
     eq(S, `ssh-a: its 2.0 files are kept in backup/${today}/`, oldA.map((f) => after.get(`backup/${today}/${f}`)), oldA.map((f) => before.get(f)));
-    check(S, 'ssh-a: header and months in the 3.0 form', after.has('machines/ssh-a.cc-cost') && [...after.keys()].filter((f) => /^machines\/ssh-a\/\d{4}-\d\d\.cc-cost$/.test(f)).length >= 4, [...after.keys()].join(' '));
+    eq(S, 'ssh-a: header and months in the 3.0 form', [after.has('machines/ssh-a.cc-cost'), monthFiles(after, 'ssh-a')], [true, monthsOf(data['ssh-a'])]);
     eq(S, 'the retired 2.0 machine is left as it was', [...after].filter(([f]) => f.startsWith('machines/old-laptop')), [...before].filter(([f]) => f.startsWith('machines/old-laptop')));
     check(S, "pricing.json's overrides carried into pricing.cc-cost", /claude-opus-5-5":\[5,6.25,10,0.5,25\]/.test(readFile(ctr('server'), '/home/cc/data/pricing.cc-cost')));
     check(S, 'the page is on the server', after.has('dashboard.html'));
@@ -500,8 +503,8 @@ async function main() {
     check(S, 'config set machine exits 0', r.code === 0, r.err);
     after = serverTree();
     eq(S, "the old name's files are gone", [...after.keys()].filter((f) => /^machines\/ssh-a(\.|\/)/.test(f)), []);
-    check(S, 'the new name has the header, months and prices file', after.has('machines/ssh-a2.cc-cost') && after.has('machines/ssh-a2/prices.cc-cost') &&
-        [...after.keys()].filter((f) => /^machines\/ssh-a2\/\d{4}-\d\d\.cc-cost$/.test(f)).length >= 4);
+    eq(S, 'the new name has the header, months and prices file', [after.has('machines/ssh-a2.cc-cost'), after.has('machines/ssh-a2/prices.cc-cost'), monthFiles(after, 'ssh-a2')],
+        [true, true, monthsOf(data['ssh-a'])]);
     const conf = JSON.parse(readFile(ctr('ssh-a'), `${CONFIG}/config.json`));
     eq(S, 'the config has the new name and the same id', [conf.machine, conf.machineId, conf.renaming], ['ssh-a2', id0, undefined]);
     eq(S, 'totals unchanged by the rename', json('ssh-b', 'daily', '--offline', '--no-sync').totals, total0);
@@ -584,7 +587,6 @@ async function main() {
     check(S, 'dir-a: config set remote moves its data', r.code === 0 && r.out.includes(fill(en.move.keptFolder, { from: FOLDER, machine: 'dir-a' })), r.out + r.err);
     eq(S, 'the machine id is unchanged', JSON.parse(readFile(ctr('dir-a'), `${CONFIG}/config.json`)).machineId, idA);
     after = serverTree();
-    const monthsOf = (map) => [...new Set([...map.values()].map((c) => c.day.slice(0, 7)))].sort();
     eq(S, "dir-a's months on the server, history older than the window included", [...after.keys()].filter((f) => f.startsWith('machines/dir-a/') && f !== 'machines/dir-a/prices.cc-cost').map((f) => f.slice(15, 22)).sort(), monthsOf(data['dir-a']));
     sameTotals(S, 'no duplicate rows on the server', json('ssh-b', 'daily', '--offline', '--no-sync', '--machine', 'dir-a').totals, [data['dir-a']], RATES.ssh);
     check(S, 'the folder keeps its copy', folderTree('dir-a').has('machines/dir-a.cc-cost'));
