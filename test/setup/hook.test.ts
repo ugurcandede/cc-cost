@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
-import { claudeSettingsFiles, hookCommand, hookInstalled, hookRunner, installHook, removeHook } from '../../src/setup/hook.ts';
+import { claudeSettingsFiles, hookCommand, hookInstalled, hookRunner, hookShell, installHook, removeHook } from '../../src/setup/hook.ts';
 import { tempDir } from '../tmp.ts';
 
 const runner = { node: 'C:\\Program Files\\nodejs\\node.exe', script: "C:\\Users\\o'brien\\cc-cost\\dist\\cli.js" };
@@ -187,4 +187,58 @@ test('claudeSettingsFiles: each folder, else CLAUDE_CONFIG_DIR\'s first, else ~/
     assert.deepEqual(claudeSettingsFiles(['/a', '/b'], { CLAUDE_CONFIG_DIR: '/c' }, home), [path.join('/a', 'settings.json'), path.join('/b', 'settings.json')]);
     assert.deepEqual(claudeSettingsFiles([], { CLAUDE_CONFIG_DIR: '/c,/d' }, home), [path.join('/c', 'settings.json')]);
     assert.deepEqual(claudeSettingsFiles([], {}, home), [path.join(home, '.claude', 'settings.json')]);
+});
+
+test('hookShell: sh off Windows; on Windows Git Bash where Claude Code finds it, else PowerShell', () => {
+    const dir = tempDir('cc-cost-git-');
+    const touch = (...parts: string[]) => {
+        const p = path.join(dir, ...parts);
+        fs.mkdirSync(path.dirname(p), { recursive: true });
+        fs.writeFileSync(p, '');
+        return p;
+    };
+    const bash = touch('Git', 'bin', 'bash.exe');
+    touch('Git', 'cmd', 'git.exe');
+    touch('Git', 'bin', 'git.exe');
+    touch('System32', 'bash.exe'); // WSL's, beside no git.exe
+    touch('Other', 'git.exe'); // a git.exe with no bash.exe near it
+    for (const platform of ['darwin', 'linux']) assert.equal(hookShell(platform, {}), 'bash', platform);
+    const cases: [Record<string, string>, string][] = [
+        [{}, 'powershell'],
+        [{ CLAUDE_CODE_GIT_BASH_PATH: bash }, 'bash'],
+        [{ CLAUDE_CODE_GIT_BASH_PATH: path.join(dir, 'gone.exe') }, 'powershell'],
+        [{ PATH: path.join(dir, 'Git', 'cmd') }, 'bash'],
+        [{ Path: `;${path.join(dir, 'Other')};;${path.join(dir, 'Git', 'bin')}` }, 'bash'],
+        [{ PATH: `${path.join(dir, 'System32')};${path.join(dir, 'Other')}` }, 'powershell'],
+        [{ ProgramFiles: dir }, 'bash'],
+        [{ ProgramFiles: path.join(dir, 'System32') }, 'powershell'],
+    ];
+    for (const [env, shell] of cases) assert.equal(hookShell('win32', env), shell, JSON.stringify(env));
+});
+
+test("hook: PowerShell's form, a call with its shell said; ours in either form, replaced and never doubled when the shell changes", () => {
+    const file = settingsFile();
+    const other = { hooks: [{ type: 'command', command: 'echo bye' }] };
+    fs.writeFileSync(file, JSON.stringify({ hooks: { SessionEnd: [other] } }));
+    const powershell = { type: 'command', command: '& "C:/Program Files/nodejs/node.exe" "C:/Users/o\'brien/cc-cost/dist/cli.js" sync --quiet --from-hook', shell: 'powershell', timeout: 60 };
+    assert.equal(installHook(runner, file, 'powershell'), true);
+    assert.deepEqual(read(file).hooks.SessionEnd, [other, { hooks: [powershell] }]);
+    assert.equal(installHook(runner, file, 'powershell'), false, 'already current');
+    assert.ok(hookInstalled(file));
+    assert.deepEqual(hookRunner(file), { node: 'C:/Program Files/nodejs/node.exe', script: "C:/Users/o'brien/cc-cost/dist/cli.js" });
+
+    // Git Bash installed since: sh's form in its place
+    assert.equal(installHook(runner, file), true);
+    assert.deepEqual(read(file).hooks.SessionEnd, [other, { hooks: [{ type: 'command', command: hookCommand(runner), timeout: 60 }] }]);
+    assert.equal(installHook(runner, file), false);
+    // and back
+    assert.equal(installHook(runner, file, 'powershell'), true);
+    assert.deepEqual(read(file).hooks.SessionEnd, [other, { hooks: [powershell] }]);
+    // a shell said as bash is sh's form
+    fs.writeFileSync(file, JSON.stringify({ hooks: { SessionEnd: [{ hooks: [{ type: 'command', command: hookCommand(runner), shell: 'bash', timeout: 60 }] }] } }));
+    assert.equal(installHook(runner, file), false);
+
+    fs.writeFileSync(file, JSON.stringify({ hooks: { SessionEnd: [other, { hooks: [powershell] }] } }));
+    assert.equal(removeHook(file), true);
+    assert.deepEqual(read(file), { hooks: { SessionEnd: [other] } });
 });

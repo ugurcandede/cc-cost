@@ -319,6 +319,25 @@ test('setup twice from a checkout in a folder not named cc-cost: the hook is fou
     assert.equal(JSON.parse(fs.readFileSync(settingsOf(w), 'utf8')).hooks.SessionEnd.length, 1);
 });
 
+test('setup on Windows: the hook in PowerShell\'s form with no Git Bash, in sh\'s once there is one; ours either way, so one hook', async () => {
+    const w = home();
+    const checkout = { node: 'C:\\nodejs\\node.exe', script: 'D:\\tools\\x\\src\\cli\\bin.ts' };
+    const setup = () => cli(w, ['setup', '--yes', '--offline', '--no-schedule'], { deps: { self: checkout }, io: { platform: 'win32' } });
+    const hooks = () => JSON.parse(fs.readFileSync(settingsOf(w), 'utf8')).hooks.SessionEnd.flatMap((e: { hooks: object[] }) => e.hooks);
+    const said = (r: { out: string }, line: string) => assert.ok(r.out.includes('✓ ' + fill(line, { file: settingsOf(w) })), r.out);
+    said(await setup(), en.setup.hookAdded);
+    assert.deepEqual(hooks(), [{ type: 'command', command: '& "C:/nodejs/node.exe" "D:/tools/x/src/cli/bin.ts" sync --quiet --from-hook', shell: 'powershell', timeout: 60 }]);
+    said(await setup(), en.setup.hookKept);
+
+    const bash = path.join(w.home, 'Git', 'bin', 'bash.exe');
+    fs.mkdirSync(path.dirname(bash), { recursive: true });
+    fs.writeFileSync(bash, '');
+    w.env.CLAUDE_CODE_GIT_BASH_PATH = bash;
+    said(await setup(), en.setup.hookUpdated);
+    assert.deepEqual(hooks(), [{ type: 'command', command: '"C:/nodejs/node.exe" "D:/tools/x/src/cli/bin.ts" sync --quiet --from-hook', timeout: 60 }]);
+    said(await setup(), en.setup.hookKept);
+});
+
 test("setup over 2.0's hook: the hook is updated in place, and said so", async () => {
     const w = home();
     const old = `"/usr/bin/node" "${path.join(w.home, 'gone', 'cc-cost', 'dist', 'cli.js').replaceAll('\\', '/')}" sync --quiet`;

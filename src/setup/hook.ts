@@ -7,6 +7,7 @@ import type { Runner } from './schedule.ts';
 interface HookCommand {
     type: string;
     command?: string;
+    shell?: string;
     timeout?: number;
 }
 interface HookEntry {
@@ -22,16 +23,30 @@ interface ClaudeSettings {
 export const claudeSettingsFiles = (dirs: string[], env: Env, home: string) =>
     (dirs.length ? dirs : [env.CLAUDE_CONFIG_DIR?.split(',')[0] ?? path.join(home, '.claude')]).map((d) => path.join(d, 'settings.json'));
 
-// Forward slashes work in every shell Claude Code may run hooks with, Git Bash included. --from-hook tells this sync from
-// the scheduled one: it never sends the statistics.
-export const hookCommand = (r: Runner) => [r.node, r.script].map((p) => `"${p.replace(/\\/g, '/')}"`).join(' ') + ' sync --quiet --from-hook';
+// Claude Code runs a hook's command with sh, with Git Bash on Windows, or with PowerShell where it finds no Git Bash
+// (code.claude.com/docs/en/hooks). A quoted program followed by arguments does not parse in PowerShell, so there the
+// hook is written as a call (&) and says its shell. Git Bash is looked for where Claude Code looks: the path
+// CLAUDE_CODE_GIT_BASH_PATH gives, bash.exe beside a git.exe on the PATH (Git\bin, or Git\cmd's ..\bin), then Git for
+// Windows' own folder.
+export type Shell = 'bash' | 'powershell';
+export function hookShell(platform: string, env: Env): Shell {
+    if (platform !== 'win32') return 'bash';
+    const dirs = (env.PATH ?? env.Path ?? '').split(';').filter((d) => d && fs.existsSync(path.join(d, 'git.exe')));
+    const bash = [env.CLAUDE_CODE_GIT_BASH_PATH, ...dirs.flatMap((d) => [path.join(d, 'bash.exe'), path.join(d, '..', 'bin', 'bash.exe')]),
+        env.ProgramFiles && path.join(env.ProgramFiles, 'Git', 'bin', 'bash.exe')];
+    return bash.some((f) => f && fs.existsSync(f)) ? 'bash' : 'powershell';
+}
+// Forward slashes work in every shell Claude Code may run hooks with. --from-hook tells this sync from the scheduled
+// one: it never sends the statistics.
+export const hookCommand = (r: Runner, shell: Shell = 'bash') =>
+    (shell === 'powershell' ? '& ' : '') + [r.node, r.script].map((p) => `"${p.replace(/\\/g, '/')}"`).join(' ') + ' sync --quiet --from-hook';
 // Ours: a sync naming cc-cost (2.0's, or an install under a cc-cost folder), or the command hookCommand writes for this
 // package's script wherever it lives, a checkout in a folder of any name included. A script of that shape that is
 // there belongs to another tool unless the package.json nearest to it is ours; one that is gone is ours, so a moved
 // install is healed. A hook whose script is gone fails with node's missing-module error at every session end;
 // taking it as ours replaces that broken entry with a working one, and lets `setup --remove` clean up after a deleted
-// checkout. 2.0 wrote the command without --from-hook.
-const SHAPE = /^"[^"]*" "([^"]*\/(?:dist\/cli\.js|src\/cli\/bin\.ts))" sync --quiet(?: --from-hook)?$/;
+// checkout. 2.0 wrote the command without --from-hook, and only in sh's form.
+const SHAPE = /^(?:& )?"[^"]*" "([^"]*\/(?:dist\/cli\.js|src\/cli\/bin\.ts))" sync --quiet(?: --from-hook)?$/;
 const NAME = '@ugurcandede/cc-cost';
 function packageName(script: string): unknown {
     let dir = path.dirname(script);
@@ -68,16 +83,18 @@ export function hookInstalled(file: string): boolean {
     return !!ourHook(readSettings(file));
 }
 
-// Adds the SessionEnd hook, or updates its command if cc-cost moved; more than one of ours (an older version added
-// one on every setup) become the first. Returns false if it was already current.
-export function installHook(r: Runner, file: string): boolean {
+// Adds the SessionEnd hook, or updates its command if cc-cost moved or the shell it runs in changed; more than one of
+// ours (an older version added one on every setup) become the first. Returns false if it was already current.
+export function installHook(r: Runner, file: string, shell: Shell = 'bash'): boolean {
     const s = readSettings(file);
     const entries = ((s.hooks ??= {}).SessionEnd ??= []);
-    const command = hookCommand(r);
+    const command = hookCommand(r, shell);
     const [ours, ...extra] = entries.flatMap((e) => e.hooks ?? []).filter(isOurs);
-    if (ours?.command === command && !extra.length) return false;
+    if (ours?.command === command && (ours.shell ?? 'bash') === shell && !extra.length) return false;
     if (ours) {
         ours.command = command;
+        if (shell === 'powershell') ours.shell = shell;
+        else delete ours.shell;
         s.hooks.SessionEnd = entries.flatMap((e) => {
             if (!e.hooks?.some((h) => extra.includes(h))) return [e];
             const hooks = e.hooks.filter((h) => !extra.includes(h));
@@ -86,7 +103,7 @@ export function installHook(r: Runner, file: string): boolean {
     }
     // Synchronous with a short timeout: a sync takes about a second, and a background hook
     // may be killed when Claude Code exits.
-    else entries.push({ hooks: [{ type: 'command', command, timeout: 60 }] });
+    else entries.push({ hooks: [{ type: 'command', command, ...(shell === 'powershell' && { shell }), timeout: 60 }] });
     writeSettings(file, s);
     return true;
 }
@@ -109,7 +126,7 @@ export function removeHook(file: string): boolean {
 // heal runs it before every command in a terminal, so it never throws.
 export function hookRunner(file: string): Runner | undefined {
     try {
-        const m = ourHook(readSettings(file))?.command!.match(/^"([^"]*)" "([^"]*)"/);
+        const m = ourHook(readSettings(file))?.command!.match(/^(?:& )?"([^"]*)" "([^"]*)"/);
         return m ? { node: m[1]!, script: m[2]! } : undefined;
     } catch {
         return undefined; // Claude Code reports a broken settings.json itself

@@ -6,7 +6,7 @@ import { homeDir } from '../cli/config.ts';
 import type { Context } from '../cli/context.ts';
 import { installMethod } from '../cli/update.ts';
 import { fill } from '../i18n/index.ts';
-import { claudeSettingsFiles, hookRunner, installHook } from './hook.ts';
+import { claudeSettingsFiles, hookRunner, hookShell, installHook } from './hook.ts';
 import { gone } from './runners.ts';
 import { installSchedule, scheduledRunner, type Exec, type Runner, type System } from './schedule.ts';
 
@@ -28,16 +28,17 @@ export function heal(ctx: Context, deps: HealDeps): string[] {
         const r = installSchedule(sys, deps.runner, t);
         lines.push(r.ok ? fill(t.heal.schedule, { path: missing, what: r.what }) : fill(t.setup.scheduleFailed, { reason: r.what }));
     }
+    const shell = hookShell(io.platform, io.env);
     const slashed = (r: Runner) => [r.node, r.script].map((p) => p.replace(/\\/g, '/')).join(' ');
     for (const file of claudeSettingsFiles(ctx.settings.claudeDirs, io.env, home)) {
         const runner = hookRunner(file);
         const path = gone(runner);
-        // this installation's own hook, written before --from-hook, is brought up to date without a word
+        // this installation's own hook, written before --from-hook or for another shell, is brought up to date without a word
         if (!path) {
-            if (runner && slashed(runner) === slashed(deps.runner)) installHook(deps.runner, file);
+            if (runner && slashed(runner) === slashed(deps.runner)) installHook(deps.runner, file, shell);
             continue;
         }
-        installHook(deps.runner, file);
+        installHook(deps.runner, file, shell);
         lines.push(fill(t.heal.hook, { path, file }));
     }
     if (!ctx.flags.quiet) for (const line of lines) io.err(line);

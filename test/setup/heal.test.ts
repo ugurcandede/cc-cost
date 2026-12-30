@@ -132,7 +132,8 @@ test('this installation\'s own hook, written before --from-hook, gets the flag w
             fs.writeFileSync(w.settings[i]!, JSON.stringify({ hooks: { SessionEnd: [{ hooks: [{ type: 'command', command: before(r), timeout: 60 }] }] } }));
         assert.deepEqual(w.run(), [], platform);
         const command = (i: number) => JSON.parse(fs.readFileSync(w.settings[i]!, 'utf8')).hooks.SessionEnd[0].hooks[0].command;
-        assert.equal(command(0), hookCommand(w.current), platform);
+        // on Windows with no Git Bash (none in this environment) in PowerShell's form
+        assert.equal(command(0), hookCommand(w.current, platform === 'win32' ? 'powershell' : 'bash'), platform);
         assert.equal(command(1), before(w.foreign), platform);
         assert.deepEqual(w.err, []);
     }

@@ -24,6 +24,13 @@ synchronously with a 60-second timeout; a sync takes about a second, a few with 
 and the file is copied once to `settings.json.cc-cost.bak` before the first change. If cc-cost moves,
 running `setup` again updates the hook instead of adding a second one.
 
+On Windows, Claude Code runs a hook's command in Git Bash, or in PowerShell when it finds no Git Bash. The
+command `"C:/…/node.exe" "C:/…/cli.js" sync --quiet --from-hook` does not parse in PowerShell, so where
+`setup` finds no Git Bash (`CLAUDE_CODE_GIT_BASH_PATH`, `bash.exe` beside a `git.exe` on the `PATH`, or
+`%ProgramFiles%\Git\bin\bash.exe`) it writes PowerShell's form, `& "C:/…/node.exe" "C:/…/cli.js" sync
+--quiet --from-hook`, with `"shell": "powershell"` on the hook. Running `setup` again after Git Bash is
+installed or removed switches the form, still one hook; so does the next cc-cost run in a terminal.
+
 **Removing them**
 
 ```bash

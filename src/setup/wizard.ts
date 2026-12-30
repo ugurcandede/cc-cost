@@ -19,7 +19,7 @@ import { claudeDirs } from '../scan/folders.ts';
 import { parseRemote, remoteProblem, sshArgs } from '../store/remote.ts';
 import { spawnRunner, SshError, type Runner as SshRunner } from '../store/ssh.ts';
 import { dataFolderIn, syncFolders, type SyncFolder } from './folders.ts';
-import { claudeSettingsFiles, hookInstalled, installHook, removeHook } from './hook.ts';
+import { claudeSettingsFiles, hookInstalled, hookShell, installHook, removeHook } from './hook.ts';
 import { Cancelled, checklist, input, select, track, type Choice, type Tty } from './prompt.ts';
 import { installSchedule, removeSchedule, SCHEDULE_TIME, scheduleInstalled, type Exec, type Runner, type System } from './schedule.ts';
 
@@ -426,7 +426,7 @@ export async function setup(w: Wizard, flags: SetupFlags): Promise<'saved' | 'ca
             }
             if (wantHook) for (const file of hookFiles) {
                 const had = hookInstalled(file);
-                out(w, paint(w, 'green', '✓ ') + fill(installHook(w.self, file) ? (had ? S.hookUpdated : S.hookAdded) : S.hookKept, { file }));
+                out(w, paint(w, 'green', '✓ ') + fill(installHook(w.self, file, hookShell(w.sys.platform, w.sys.env)) ? (had ? S.hookUpdated : S.hookAdded) : S.hookKept, { file }));
             }
         }
         return 'saved';
