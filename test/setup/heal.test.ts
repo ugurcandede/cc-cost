@@ -73,14 +73,17 @@ test('a script that is gone counts too', () => {
     assert.ok(w.err[0]!.includes(`pointed at ${moved.script},`));
 });
 
-test('--quiet: heals the same, prints nothing, still returns the lines', () => {
-    const w = world('linux', { argv: ['--quiet'] });
-    installSchedule(w.sys, w.broken, en);
-    installHook(w.broken, w.settings[0]!);
-    assert.equal(w.run().length, 2);
-    assert.deepEqual(w.err, []);
-    assert.deepEqual(w.out, []);
-    assert.deepEqual(scheduledRunner(w.sys), w.current);
+test('the schedule and the hook (--quiet, --from-hook) heal nothing, though a hidden console looks like a terminal', () => {
+    for (const argv of [['sync', '--quiet'], ['sync', '--from-hook'], ['sync', '--quiet', '--from-hook']]) {
+        const w = world('win32', { argv });
+        installSchedule(w.sys, w.broken, en);
+        installHook(w.broken, w.settings[0]!);
+        const before = fs.readFileSync(w.settings[0]!, 'utf8');
+        assert.deepEqual(w.run(), [], argv.join(' '));
+        assert.deepEqual([w.err, w.out], [[], []]);
+        assert.deepEqual(scheduledRunner(w.sys), w.broken);
+        assert.equal(fs.readFileSync(w.settings[0]!, 'utf8'), before);
+    }
 });
 
 test('a Claude settings.json of an odd shape is left alone and stops nothing', () => {

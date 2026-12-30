@@ -564,7 +564,7 @@ test('doctor in a terminal does not heal a broken hook, which any other command 
     const before = text(settings);
     assert.deepEqual((await doctor(w, opts)).json.map(({ group, level, title, action, ...f }) => f), [{ check: 'missing', runs: 'hook', file: settings, path: fwd(gone) }]);
     assert.equal(text(settings), before);
-    await cli(w, ['status', '--quiet'], opts);
+    await cli(w, ['status'], opts); // not --quiet: the schedule's and the hook's runs never heal
     assert.notEqual(text(settings), before);
 });
 

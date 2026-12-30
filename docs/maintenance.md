@@ -43,7 +43,7 @@ removes the schedule and the hook, and nothing else.
 Under `npx` those point into a cache that gets cleaned, so `setup` refuses to install them there. When a
 path they point at is gone (a Node version manager such as nvm, fnm or volta switched versions, or
 cc-cost was reinstalled elsewhere), the next cc-cost you run in a terminal points the broken one at
-itself and says so; one that still works is left alone. `cc-cost doctor` names a schedule or hook that
+itself and says so (the schedule's and the hook's own runs never do); one that still works is left alone. `cc-cost doctor` names a schedule or hook that
 points at a missing path or at cc-cost 2.
 
 ## Updating

@@ -1,5 +1,6 @@
 // A schedule or hook whose node or script is gone (a Node upgrade under nvm, a reinstall elsewhere) is pointed
-// at this copy again: only in a terminal, only from an installed package, and only the one that is broken.
+// at this copy again: only in a terminal, never from the schedule or the hook (both pass --quiet; Windows' task runs
+// in a hidden console, which looks like a terminal), only from an installed package, and only the one that is broken.
 // One that still works is left alone, even when it starts another installation; a hook that starts this one gets the
 // command this version writes.
 import { homeDir } from '../cli/config.ts';
@@ -19,7 +20,7 @@ export interface HealDeps {
 // The lines it printed
 export function heal(ctx: Context, deps: HealDeps): string[] {
     const { io, t } = ctx;
-    if (!io.interactive || !['npm', 'yarn', 'pnpm'].includes(installMethod(deps.runner.script))) return [];
+    if (!io.interactive || ctx.flags.quiet || ctx.flags['from-hook'] || !['npm', 'yarn', 'pnpm'].includes(installMethod(deps.runner.script))) return [];
     const home = homeDir(io.env, io.platform);
     const sys: System = { platform: io.platform, home, env: io.env, uid: deps.uid, exec: deps.exec };
     const lines: string[] = [];
@@ -41,6 +42,6 @@ export function heal(ctx: Context, deps: HealDeps): string[] {
         installHook(deps.runner, file, shell);
         lines.push(fill(t.heal.hook, { path, file }));
     }
-    if (!ctx.flags.quiet) for (const line of lines) io.err(line);
+    for (const line of lines) io.err(line);
     return lines;
 }
