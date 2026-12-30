@@ -67,8 +67,9 @@ export async function moveStore(ctx: Context, next: Config, opts: { runner?: Run
         checkId(held, ctx.config.machineId!);
         let snap = ours;
         if (ours && held) {
-            // the newer as the scan, the older as what is stored: a day the newer has replaces the older's inside the cleanup window
-            const [older, newer] = ours.updated > held.updated ? [held, ours] : [ours, held];
+            // the newer as the scan, the older as what is stored: a day the newer has replaces the older's inside the cleanup
+            // window (a 2.0 header without a date is the older)
+            const [older, newer] = (ours.updated ?? '') > (held.updated ?? '') ? [held, ours] : [ours, held];
             // both sides' accounts, the newer's notes winning one by one; the logins of both (merge joins them)
             const accounts = Object.fromEntries([...new Set([...Object.keys(older.accounts ?? {}), ...Object.keys(newer.accounts ?? {})])]
                 .map((ac) => [ac, { ...older.accounts?.[ac], ...newer.accounts?.[ac] }]));

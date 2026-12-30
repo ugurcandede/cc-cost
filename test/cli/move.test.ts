@@ -130,6 +130,30 @@ test('2.0-only data in the old folder: written in the 3.0 form in the new one, t
     assert.deepEqual(await rowsOf(b), await rowsOf(a));
 });
 
+test('a 2.0 copy of this machine whose header has no update date counts as the older side of a move, in the old place or the new', async () => {
+    const plan = (dir: string) => (decode(headerPath('pc'), fs.readFileSync(path.join(dir, ...headerPath('pc').split('/')), 'utf8')) as { plan?: string }).plan;
+    const newForm = async (dir: string) => {
+        await synced({ syncDir: dir });
+        const file = path.join(dir, ...headerPath('pc').split('/'));
+        fs.writeFileSync(file, encode(headerPath('pc'), { ...(decode(headerPath('pc'), fs.readFileSync(file, 'utf8')) as object), plan: 'max5x' }));
+    };
+    const undated = async (dir: string) => {
+        await data20('pc', claudeDir({ 'a.jsonl': [call('1')] }), dir);
+        const file = path.join(dir, 'machines', 'pc.json');
+        const { updated: _, ...rest } = JSON.parse(fs.readFileSync(file, 'utf8'));
+        fs.writeFileSync(file, JSON.stringify({ ...rest, plan: 'pro' }));
+    };
+    for (const undatedFirst of [false, true]) {
+        const a = tempDir(), b = tempDir();
+        await (undatedFirst ? undated(a) : newForm(a));
+        await (undatedFirst ? newForm(b) : undated(b));
+        const w = world({ claude: [claudeDir({})], config: { machine: 'pc', machineId: 'id-pc', syncDir: a }, data: '' });
+        w.env.CC_COST_DIR = '';
+        assert.equal((await set(w, 'syncDir', b)).code, 0);
+        assert.equal(plan(b), 'max5x', String(undatedFirst));
+    }
+});
+
 test('a write that fails, or another run: the config unchanged', async () => {
     const a = tempDir(), b = tempDir();
     const w = await synced({ syncDir: a });
