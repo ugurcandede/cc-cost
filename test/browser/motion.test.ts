@@ -393,44 +393,66 @@ for (const name of names) {
             assert.deepEqual(problems, []);
         });
 
-        test('the sidebar over the page slides back out when it closes, on a narrow window and from a phone\'s strip, then the rail or the strip; under reduced motion it fades out', async () => {
-            // closed by its button: each frame for 400 ms, the sidebar's right edge and its classes
-            const close = (page: Page) => page.evaluate(async () => {
+        test('the sidebar over the page: on a narrow window it widens and narrows over the rail\'s place, never leaving it bare; on a phone it slides over the strip\'s place, kept painted, and the strip fades back in; under reduced motion, fades only', async () => {
+            // the button pressed, then each frame for 400 ms: the sidebar's box, classes and opacity, and whether the
+            // strip's place is painted under it (the main column's ::before, style.css)
+            const toggle = (page: Page) => page.evaluate(async () => {
                 const side = document.querySelector('.side')!;
-                const from = side.getBoundingClientRect().right;
                 (side.querySelector('.side-head .icon-btn') as HTMLElement).click();
-                const frames: { right: number; cls: string }[] = [];
+                const frames: { left: number; right: number; width: number; height: number; cls: string; opacity: number; band: boolean }[] = [];
                 const start = performance.now();
                 while (performance.now() - start < 400) {
                     await new Promise((r) => requestAnimationFrame(r));
-                    frames.push({ right: side.getBoundingClientRect().right, cls: side.className });
+                    const box = side.getBoundingClientRect();
+                    frames.push({ left: box.left, right: box.right, width: box.width, height: box.height, cls: side.className, opacity: Number(getComputedStyle(side).opacity),
+                        band: getComputedStyle(document.querySelector('.main')!, '::before').content !== 'none' });
                 }
-                const end = side.getBoundingClientRect();
-                return { from, frames, cls: side.className, width: Math.round(end.width), height: Math.round(end.height) };
+                return frames;
             });
-            for (const context of [motion, reduced])
-                for (const [width, height] of [[900, 700], [390, 844]] as const) {
-                    const page = await open(context);
-                    await page.setViewportSize({ width, height });
-                    await page.locator('.side.collapsed').waitFor();
-                    await page.locator('.side-head .icon-btn').click();
-                    await page.locator('.side.overlay').waitFor();
-                    await page.waitForTimeout(300); // its entry done
-                    const r = await close(page);
-                    const where = `${width}×${height}${context === reduced ? ', reduced motion' : ''}`;
-                    assert.ok(r.frames.some((f) => f.cls.includes('closing')), `${where}: a closing state`);
-                    const partly = r.frames.some((f) => f.cls.includes('closing') && f.right > 0 && f.right < r.from - 1);
-                    if (context === motion && name === 'chromium') assert.ok(partly, `${where}: mid-way partly off-screen: ${r.frames.map((f) => Math.round(f.right)).join(' ')}`);
-                    if (context === reduced) assert.equal(partly, false, `${where}: no slide`);
-                    assert.equal(r.cls, 'side collapsed', where);
-                    assert.deepEqual([r.width, r.height], width < 600 ? [width, 57] : [72, height], `${where}: the ${width < 600 ? 'strip' : 'rail'}`);
+            const between = (w: number) => w > 72.5 && w < 271.5;
+            for (const context of [motion, reduced]) {
+                const calm = context === reduced;
+                // a narrow window
+                const page = await open(context);
+                await page.setViewportSize({ width: 900, height: 600 });
+                await page.locator('.side.collapsed').waitFor();
+                for (const opening of [true, false]) {
+                    const frames = await toggle(page);
+                    const where = `900×600 ${opening ? 'opening' : 'closing'}${calm ? ', reduced motion' : ''}`;
+                    for (const [k, f] of frames.entries()) {
+                        assert.ok(f.left <= 0.5 && f.right >= 71.5, `${where}, frame ${k}: the rail's place covered (${f.left}–${f.right})`);
+                        assert.ok(f.width >= 71.5 && f.width <= 272.5, `${where}, frame ${k}: width ${f.width}`);
+                        if (k) assert.ok(opening ? f.width >= frames[k - 1]!.width - 0.5 : f.width <= frames[k - 1]!.width + 0.5, `${where}, frame ${k}: ${frames.map((x) => Math.round(x.width)).join(' ')}`);
+                    }
+                    assert.equal(Math.round(frames.at(-1)!.width), opening ? 272 : 72, where);
+                    assert.equal(frames.at(-1)!.cls, opening ? 'side overlay' : 'side collapsed reveal', where);
+                    if (calm) assert.equal(frames.some((f) => between(f.width)), false, `${where}: no width animation`);
+                    else if (name === 'chromium') assert.ok(frames.some((f) => between(f.width)), `${where}: mid-way ${frames.map((x) => Math.round(x.width)).join(' ')}`);
                 }
+                // a phone
+                await page.setViewportSize({ width: 390, height: 844 });
+                await page.locator('.side.collapsed').waitFor();
+                await page.waitForTimeout(200);
+                for (const opening of [true, false]) {
+                    const frames = await toggle(page);
+                    const where = `390×844 ${opening ? 'opening' : 'closing'}${calm ? ', reduced motion' : ''}`;
+                    for (const [k, f] of frames.entries())
+                        assert.ok(f.band || (f.cls.includes('collapsed')), `${where}, frame ${k}: neither the strip nor its place painted (${f.cls})`);
+                    const last = frames.at(-1)!;
+                    if (opening) assert.equal(last.cls, 'side overlay', where);
+                    else {
+                        assert.deepEqual([last.cls, Math.round(last.width), Math.round(last.height), last.opacity], ['side collapsed reveal', 390, 57, 1], where);
+                        const strip = frames.filter((f) => f.cls.includes('collapsed')).map((f) => f.opacity);
+                        assert.ok(strip[0]! < 1, `${where}: the strip fades in: ${strip.join(' ')}`);
+                    }
+                }
+            }
             assert.deepEqual(problems, []);
         });
 
-        test('the sidebar over the page slides in; under reduced motion it only fades, and nothing anywhere moves', async () => {
+        test('the sidebar over the page slides in on a phone; under reduced motion it only fades, and nothing anywhere moves', async () => {
             const page = await open();
-            await page.setViewportSize({ width: 900, height: 700 });
+            await page.setViewportSize({ width: 390, height: 844 });
             await page.locator('.side.collapsed').waitFor();
             await page.locator('.side-head .icon-btn').click();
             await page.locator('.side.overlay').waitFor();

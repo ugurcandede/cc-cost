@@ -232,8 +232,8 @@ test('a narrow window: the sidebar is icons and opens over the screen; closed ag
     await click(byLabel('Expand the sidebar'));
     assert.equal($('aside')!.className, 'side overlay');
     assert.equal(text('.brand'), 'cc-cost');
-    // closed: over the page while it slides out, until its own animation ends (not one that ends inside it, nor its
-    // opening slide's)
+    // closed: over the page while it narrows, until its own animation ends (not one that ends inside it, nor its
+    // opening's); then the rail or the strip, which fades in (reveal, style.css)
     const ended = async (el: Element) => {
         el.dispatchEvent(new win.Event('animationend', { bubbles: true }) as unknown as Event);
         await tick();
@@ -245,18 +245,18 @@ test('a narrow window: the sidebar is icons and opens over the screen; closed ag
     await ended($('.side-nav a')!);
     assert.equal($('aside')!.className, 'side overlay closing');
     await ended($('aside')!);
-    assert.equal($('aside')!.className, 'side collapsed');
+    assert.equal($('aside')!.className, 'side collapsed reveal');
     // a screen picked closes it too; an end that never comes: 260 ms
     await click(byLabel('Expand the sidebar'));
     draw({ route: 'models' });
     await tick();
     assert.equal($('aside')!.className, 'side overlay closing');
     await new Promise((r) => setTimeout(r, 300));
-    assert.equal($('aside')!.className, 'side collapsed', 'a screen picked closes it');
+    assert.equal($('aside')!.className, 'side collapsed reveal', 'a screen picked closes it');
     // back on the screen it was opened on, it stays closed
     draw({ route: 'overview' });
     await tick();
-    assert.equal($('aside')!.className, 'side collapsed', 'the screen it was opened on is forgotten');
+    assert.equal($('aside')!.className, 'side collapsed reveal', 'the screen it was opened on is forgotten');
     draw({ route: 'models' });
     await tick();
     assert.deepEqual(saved, []);
