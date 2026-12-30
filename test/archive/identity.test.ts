@@ -30,6 +30,13 @@ test('chooseMachine: of two machines holding the sessions, the latest updated (t
     assert.deepEqual(await choose(files, ['s1'], '10.0.0.12'), { machine: 'MacBook' });
 });
 
+test('chooseMachine: a 2.0 machine whose header has no update date counts as the oldest, named before the other or after it', async () => {
+    for (const ghost of ['a-old', 'z-old']) {
+        const files = filesOf(newForm(snapOf('mac', '2026-12-18T10:00:00Z', ['s1'])), oldForm(snapOf(ghost, undefined as unknown as string, ['s1'])));
+        assert.deepEqual(await choose(files, ['s1'], 'host'), { machine: 'mac' }, ghost);
+    }
+});
+
 test('chooseMachine: a machine in both forms matches once, by its new form', async () => {
     const files = filesOf(
         oldForm(snapOf('pc', '2026-12-20T10:00:00Z', ['s1'])),

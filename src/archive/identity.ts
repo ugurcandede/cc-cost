@@ -31,11 +31,11 @@ function headerless(files: Map<string, string>, wanted: Set<string>): string | u
     return found;
 }
 
-// The machine already holding this scan's sessions (a hostname that was wrong once must not make a second one):
-// the latest updated, then the first by name; else a machine whose months arrived before its header. None holds
-// them: the hostname, unless a file was left unread (a machine left out, or a listed month not here yet), which
-// might hold them. A machine found by its sessions is this one (reinstalled, or the ghost adopted): its header's id
-// comes with it. Otherwise there is none, and the caller makes one.
+// The machine already holding this scan's sessions (a hostname that was wrong once must not make a second one): the
+// latest updated (a 2.0 header without a date the oldest), then the first by name; else a machine whose months arrived
+// before its header. None holds them: the hostname, unless a file was left unread (a machine left out, or a listed
+// month not here yet), which might hold them. A machine found by its sessions is this one (reinstalled, or the ghost
+// adopted): its header's id comes with it. Otherwise there is none, and the caller makes one.
 export async function chooseMachine(store: Store, sessions: Iterable<string>, hostname: string): Promise<{ machine: string; id?: string }> {
     const files = await store.read('all');
     const wanted = new Set(sessions);
@@ -43,7 +43,7 @@ export async function chooseMachine(store: Store, sessions: Iterable<string>, ho
     const { snaps, problems } = loadArchive(files);
     let found: Snapshot | undefined;
     for (const s of snaps) // by name
-        if (s.rows.some((r) => wanted.has(r.s)) && (!found || s.updated > found.updated)) found = s;
+        if (s.rows.some((r) => wanted.has(r.s)) && (!found || (s.updated ?? '') > (found.updated ?? ''))) found = s;
     if (found) return found.id ? { machine: found.machine, id: found.id } : { machine: found.machine };
     const early = headerless(files, wanted);
     if (early !== undefined) return { machine: early };
