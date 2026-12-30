@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
-import { INDEX, encode, headerPath, monthPath } from '../../src/archive/files.ts';
+import { INDEX, OVERRIDES, encode, headerPath, monthPath } from '../../src/archive/files.ts';
 import { en } from '../../src/i18n/en.ts';
 import { fill } from '../../src/i18n/index.ts';
 import { tr } from '../../src/i18n/tr.ts';
@@ -317,13 +317,16 @@ test('doctor: copies a sync service made of a file two machines changed at once,
     for (const f of [...copies, 'notes.json', 'pricing.json', 'x.json', 'a-conflict-1.json', 'lone (1).json', 'notes (1).txt', 'v(1)']) fs.writeFileSync(path.join(w.data, f), '{"overrides":{}}');
     const one = (file: string) => ({ group: 'data', level: 'warning', title: fill(D.conflicts, { n: 1, file }), action: fill(D.conflictsDo, { n: 1, file }) });
     const notes = { group: 'data', level: 'warning', title: '2 conflicted copies of notes.json, made by the sync service', action: 'compare with notes.json, then delete them' };
+    // no machine in the 2.0 form: the original pricing.json is a leftover too
+    const left = { group: 'data', level: 'note', title: fill(D.leftovers, { n: 1, files: 'pricing.json' }), action: fill(D.leftoversDo, { n: 1 }) };
     assert.deepEqual(await doctor(w), {
-        lines: shows('cc-cost doctor · 5 notes', [['Data folder', [
+        lines: shows('cc-cost doctor · 6 notes', [['Data folder', [
             `  ! ${one(INDEX).title}`, `      ${index}`, `      → ${one(INDEX).action}`,
             `  ! ${one(monthPath('mac', '2026-12')).title}`, `      ${month}`, `      → ${one(monthPath('mac', '2026-12')).action}`,
             `  ! ${notes.title}`, '      notes (1).json  … and 1 more', `      → ${notes.action}`,
             `  ! ${one('pricing.json').title}`, `      ${copies[2]}`, '      → compare with pricing.json, then delete it',
             `  ! ${one('x.json').title}`, `      ${copies[3]}`, '      → compare with x.json, then delete it',
+            `  i ${left.title}`, `      ${D.leftoverPrices}`, `      → ${left.action}`,
         ]]]),
         json: [
             ...found(one(INDEX), { check: 'conflict', file: index }),
@@ -331,6 +334,7 @@ test('doctor: copies a sync service made of a file two machines changed at once,
             ...found(notes, { check: 'conflict', file: copies[0] }, { check: 'conflict', file: copies[1] }),
             ...found(one('pricing.json'), { check: 'conflict', file: copies[2] }),
             ...found(one('x.json'), { check: 'conflict', file: copies[3] }),
+            ...found(left, { check: 'leftover', file: 'pricing.json' }),
         ],
     });
     assert.equal(one('a.json').title, 'a conflicted copy of a.json, made by the sync service');
@@ -362,6 +366,34 @@ test('doctor: the backup folder the conversion left, with its days and size, a n
     assert.deepEqual(await doctor(w), {
         lines: shows('cc-cost doctor · 1 note', [['Data folder', [`  i ${entry.title}`, `      → ${entry.action}`]]]),
         json: found(entry, { check: 'backup', dates: ['2026-12-01', '2026-12-01-2'], bytes: 2100 }),
+    });
+});
+
+test("doctor: 2.0's list of machines and pricing.json once no machine is in the 2.0 form, a note; pricing.json only once a sync has nothing to copy from it", async () => {
+    const claude = claudeDir({ 'a.jsonl': [call('1')] });
+    const w = world({ claude: [claude], config: { ...UTC, machine: 'pc' }, data: await data20('pc', claude) });
+    const index = path.join(w.data, 'machines', 'index.json');
+    fs.writeFileSync(path.join(w.data, 'pricing.json'), JSON.stringify({ overrides: { 'claude-nova-1': [1, 1, 1, 1, 1] } }));
+    const leftovers = async () => {
+        const { lines, json } = await doctor(w, systemd);
+        const at = lines.findIndex((l) => l.startsWith('  i ') && l.includes('left from 2.0'));
+        return { lines: at < 0 ? [] : lines.slice(at, at + 3).filter((l) => !l.startsWith('  i backup/')), json: json.filter((f) => f.check === 'leftover') };
+    };
+    // pc still in the 2.0 form
+    assert.ok(fs.existsSync(index));
+    assert.deepEqual(await leftovers(), { lines: [], json: [] });
+
+    // converted, with no pricing.cc-cost yet: pricing.json's prices are not anywhere else
+    assert.equal((await cli(w, ['sync', '--offline'])).code, 0);
+    fs.rmSync(path.join(w.data, 'pricing.cc-cost'));
+    const one = { group: 'data', level: 'note', title: 'machines/index.json is left from 2.0, and every machine runs cc-cost 3', action: 'delete it' };
+    assert.deepEqual(await leftovers(), { lines: [`  i ${one.title}`, '      → delete it'], json: found(one, { check: 'leftover', file: 'machines/index.json' }) });
+
+    fs.writeFileSync(path.join(w.data, 'pricing.cc-cost'), encode(OVERRIDES, { overrides: { 'claude-nova-1': [1, 1, 1, 1, 1] } }));
+    const both = { group: 'data', level: 'note', title: 'machines/index.json, pricing.json are left from 2.0, and every machine runs cc-cost 3', action: 'delete them' };
+    assert.deepEqual(await leftovers(), {
+        lines: [`  i ${both.title}`, `      ${D.leftoverPrices}`, '      → delete them'],
+        json: found(both, { check: 'leftover', file: 'machines/index.json' }, { check: 'leftover', file: 'pricing.json' }),
     });
 });
 

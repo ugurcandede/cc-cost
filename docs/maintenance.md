@@ -95,7 +95,8 @@ checks what `status` cannot see and says what to do about each finding (the layo
 that starts a missing Node or script, or cc-cost 2; two machines that hold the same sessions, so one
 machine counts twice (keep the one still syncing, `forget` the other); machines in the cc-cost 2 form;
 damaged files, which leave their machine out; copies a sync service (or a hand) made; models without a
-price; and the size of `backup/`. It changes nothing and exits 0 whatever it finds; `--json` lists the
+price; the size of `backup/`; and 2.0's `machines/index.json` and `pricing.json` left once no machine is
+in the cc-cost 2 form. It changes nothing and exits 0 whatever it finds; `--json` lists the
 findings for a script.
 
 ## New models
@@ -134,7 +135,10 @@ What changes in the data folder:
   the dashboard prices as the terminal from the first cc-cost 3 run, and the next online sync after a day
   fetches the page as usual. `pricing.json` is left where it is for machines still on cc-cost 2; delete it
   afterwards (until then, a deleted `pricing.cc-cost` comes back from it).
-- `machines/index.cc-cost` lists the machines, and the machines not converted yet.
+- `machines/index.cc-cost` lists the machines, and the machines not converted yet. cc-cost 2's
+  `machines/index.json` stays for machines still on cc-cost 2.
+- Once every machine runs cc-cost 3, delete `pricing.json` and `machines/index.json`; `doctor` names them
+  then.
 - `dashboard.html` loads its script and style from `dashboard/`, and holds no data.
 
 What else changes:

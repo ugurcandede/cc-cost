@@ -523,7 +523,9 @@ async function main() {
     delete data['old-laptop'];
     const sshNow = () => [data['ssh-a2'], data['ssh-b']];
     sameTotals(S, "totals without the forgotten machine's", json('ssh-a', 'daily', '--offline', '--no-sync').totals, sshNow(), RATES.ssh);
-    eq(S, 'doctor: only the notes on the schedule and the backup', json('ssh-a', 'doctor', '--offline').map((d) => `${d.level} ${d.check}`), ['note noSchedule', 'note backup']);
+    // old-laptop was the last machine in the 2.0 form: 2.0's list of machines and pricing.json can go
+    eq(S, "doctor: only the notes on the schedule, the backup and 2.0's leftovers", json('ssh-a', 'doctor', '--offline').map((d) => [d.level, d.check, d.file].filter(Boolean).join(' ')),
+        ['note noSchedule', 'note backup', 'note leftover machines/index.json', 'note leftover pricing.json']);
 
     // ---------- 6. the page
     S = '6 page';

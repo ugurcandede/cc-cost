@@ -1,7 +1,7 @@
 // `cc-cost doctor`: what is wrong with this machine's schedule and hook and with the data folder, grouped, each
 // finding with what to do. It changes nothing (main.ts does not heal before it) and exits 0 whatever it finds, an
 // unreachable server or one whose address does not parse included.
-import { copyOf, validMachine } from '../../archive/files.ts';
+import { OLD_PRICING, copyOf, validMachine } from '../../archive/files.ts';
 import { loadArchive, type Problem } from '../../archive/load.ts';
 import { loadPrices } from '../../archive/prices.ts';
 import { priceRows } from '../../core/aggregate.ts';
@@ -197,12 +197,23 @@ export async function doctor(ctx: Context, deps: DoctorDeps): Promise<number> {
         }
 
         // 7: models left out of every total
-        const { table } = await loadPrices(files, { machine: settings.machine ?? '', now, offline: true });
+        const { table, carry } = await loadPrices(files, { machine: settings.machine ?? '', now, offline: true });
         const unknown = [...priceRows(snaps, table).unknown].sort();
         if (unknown.length) {
             entries.push({
                 group: 'prices', level: 'warning', title: fill(D.unpriced, { n: unknown.length, models: unknown.join(', ') }),
                 detail: [], action: fill(D.unpricedDo, { model: unknown[0]! }), raw: unknown.map((model) => ({ check: 'unpriced', model })),
+            });
+        }
+
+        // 2.0's list of machines and pricing.json, once no machine is in the 2.0 form; pricing.json once a sync has
+        // nothing left to copy from it (its prices in pricing.cc-cost, its table in a newer one)
+        const leftovers = old.length ? [] : ['machines/index.json', ...(carry ? [] : [OLD_PRICING])].filter((f) => files.has(f));
+        if (leftovers.length) {
+            entries.push({
+                group: 'data', level: 'note', title: fill(D.leftovers, { n: leftovers.length, files: leftovers.join(', ') }),
+                detail: leftovers.includes(OLD_PRICING) ? [D.leftoverPrices] : [], action: fill(D.leftoversDo, { n: leftovers.length }),
+                raw: leftovers.map((file) => ({ check: 'leftover', file })),
             });
         }
     }

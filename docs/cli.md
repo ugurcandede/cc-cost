@@ -86,9 +86,9 @@ are cc-cost 3, and notes a computer with no schedule once setup has run (decline
 two machines hold the same sessions (one machine counted under two names); that every machine is in the
 cc-cost 3 form; that no file is damaged or a copy, such as a sync service's conflicted copy (see
 [configuration.md](configuration.md#the-shared-folder)); that every model has a price; and whether
-`backup/` can go. The findings are grouped (this computer, machines, data
-folder, prices), one entry per machine, each with what to do after the arrow; ✗ is a problem, `!` and `i`
-are notes:
+`backup/`, and 2.0's `machines/index.json` and `pricing.json`, can go. The findings are grouped (this
+computer, machines, data folder, prices), one entry per machine, each with what to do after the arrow; ✗ is
+a problem, `!` and `i` are notes:
 
 ```
 cc-cost doctor · 2 problems, 4 notes
