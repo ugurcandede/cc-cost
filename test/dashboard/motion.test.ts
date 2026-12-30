@@ -83,6 +83,49 @@ test('under reduced motion the screen changes at once; the theme still cross-fad
     assert.deepEqual(started.map((s) => s.motion), ['theme']);
 });
 
+test('a change in place: no transition, the update at once, then the live screen fades up from half, <html data-motion="change"> for 160 ms; no fade under reduced motion; a failure goes no further', async () => {
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    for (const reduced of [false, true]) {
+        const started = transitions(reduced);
+        win.document.body.innerHTML = '<section class="screen"></section>';
+        const fades: unknown[] = [];
+        (win.document.querySelector('.screen') as unknown as { animate: unknown }).animate = (...args: unknown[]) => void fades.push(args);
+        const motion = motionOf();
+        let ran = 0;
+        motion('change', async () => {
+            ran++;
+            await tick();
+        });
+        assert.deepEqual([ran, root().dataset.motion], [1, 'change'], 'at once');
+        await tick();
+        await tick();
+        assert.equal(started.length, 0);
+        assert.deepEqual(fades, reduced ? [] : [[[{ opacity: 0.5 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' }]]);
+        await wait(200);
+        assert.equal(root().hasAttribute('data-motion'), false);
+        fades.length = 0;
+        motion('change', () => {
+            throw new Error('broken');
+        });
+        motion('change', () => Promise.reject(new Error('broken later')));
+        await tick();
+        assert.deepEqual([fades, root().hasAttribute('data-motion')], [[], false]);
+    }
+    // a transition begun while a change fades keeps its own <html data-motion>
+    const started = transitions();
+    win.document.body.innerHTML = '<section class="screen"></section>';
+    (win.document.querySelector('.screen') as unknown as { animate: unknown }).animate = () => {};
+    const motion = motionOf();
+    motion('change', () => {});
+    await tick();
+    motion('theme', () => {});
+    await wait(200);
+    assert.equal(root().dataset.motion, 'theme');
+    await started[0]!.run();
+    await started[0]!.end();
+    assert.equal(root().hasAttribute('data-motion'), false);
+});
+
 test('changes made while a transition runs: applied in order after its update, without one of their own; then a new one starts', async () => {
     const started = transitions();
     const motion = motionOf();

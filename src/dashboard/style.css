@@ -552,9 +552,8 @@ code, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 .side.overlay { animation: motion-slide .2s cubic-bezier(.2,.7,.2,1) both; }
 @media (prefers-reduced-motion: reduce) { .side.overlay { animation: motion-fade .12s ease-out both; } }
 /* the sidebar's accounts and buttons change colour softly as the pointer or the keyboard reaches them and leaves, never
-   as the result of a pick: a pick runs in a transition, under <html data-motion>, so the chosen screen or account is
-   marked at once (the owner, on the demo: a fading mark made the sidebar look redrawn); under reduced motion a pick
-   has no transition and its colours fade like a hover's */
+   as the result of a pick: a pick runs under <html data-motion> (motion.ts), so the chosen screen or account is marked
+   at once (the owner, on the demo: a fading mark made the sidebar look redrawn) */
 html:not([data-motion]) .side :is(.acct, .icon-btn, .icon-link) { transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
 /* the daily chart's tip fades in; while a day is hovered or focused, the other days step back */
 .daily .tip { animation: motion-fade .1s ease-out both; }
@@ -566,9 +565,10 @@ html:not([data-motion]) .side :is(.acct, .icon-btn, .icon-link) { transition: ba
   animation-delay: min(calc(var(--i, 0) * 14ms), 880ms); }
 @media (prefers-reduced-motion: reduce) { .daily.intro .day path { animation: none; } }
 /* View Transitions (motion.ts sets <html data-motion> while one runs; under reduced motion only the theme's runs).
-   A screen, period, account, filter, sort or split: the screen's old content fades out, the new fades in and rises
-   8 px, neither stretched nor moved to the other's size; the rest of the page cross-fades. The sidebar stays put: its
-   new state shows at once, the old never (a newly chosen screen is simply marked). */
+   Another screen: the screen's old content fades out, the new fades in and rises 8 px, neither stretched nor moved to
+   the other's size; the rest of the page cross-fades. The sidebar stays put: its new state shows at once, the old never
+   (a newly chosen screen is simply marked). A period, account, filter, sort or split has none: the live screen fades up
+   from half (motion.ts). */
 html[data-motion="screen"] .screen { view-transition-name: screen; }
 html[data-motion="screen"] .side { view-transition-name: side; }
 html[data-motion="screen"]::view-transition-old(root), html[data-motion="screen"]::view-transition-new(root) { animation-duration: .16s; }

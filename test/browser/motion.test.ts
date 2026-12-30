@@ -164,7 +164,7 @@ for (const name of names) {
             assert.deepEqual(problems, []);
         });
 
-        test('a screen change by mouse and by keyboard: a transition where the engine has them, the focus kept on the control used, no console error', async (t) => {
+        test('a screen change by mouse and by keyboard: a transition where the engine has them; a period in place, without one; the focus kept on the control used, no console error', async (t) => {
             const page = await open();
             await still(page);
             await motions(page);
@@ -186,7 +186,7 @@ for (const name of names) {
             await page.keyboard.press('Enter');
             await page.locator('.periods [aria-checked="true"]', { hasText: '7 days' }).waitFor();
             await still(page);
-            assert.deepEqual(await motions(page), vt ? ['screen'] : []);
+            assert.deepEqual(await motions(page), ['change']);
             assert.equal(await week.evaluate((b) => b === document.activeElement), true);
             assert.deepEqual(problems, []);
             t.diagnostic(`${name}: View Transitions ${vt ? 'ran' : 'not supported, the changes applied directly'}`);
@@ -281,7 +281,7 @@ for (const name of names) {
             steady(stats);
         });
 
-        test('an account picked: its mark switches at once, the sidebar stays still through the transition', async (t) => {
+        test('an account picked: its mark switches at once, the sidebar stays still through the fade', async (t) => {
             const page = await open();
             await still(page);
             const account = page.locator('.side .acct').nth(1);
@@ -293,6 +293,41 @@ for (const name of names) {
             assert.deepEqual(problems, []);
             if (!stats) return t.diagnostic(`${name}: frames not pictured (${vt ? 'Chromium only' : 'no View Transitions'})`);
             steady(stats);
+        });
+
+        test('scrolled to the bottom, an account or a period picked: changed in place, no View Transition, no picture of the page, the screen fades up from half; no console error', async () => {
+            const page = await open(motion, `${url}#limits`);
+            await still(page);
+            await motions(page);
+            // the button found by its selector and text, pressed, then each frame for 400 ms
+            const pick = (selector: string, text?: string) => page.evaluate(async ({ selector, text }) => {
+                let transitions = 0;
+                const start = (document as unknown as { startViewTransition?: (...a: unknown[]) => unknown }).startViewTransition;
+                if (start) (document as unknown as { startViewTransition: unknown }).startViewTransition = (...a: unknown[]) => (transitions++, start.apply(document, a));
+                window.scrollTo(0, document.documentElement.scrollHeight);
+                const at = window.scrollY;
+                const button = [...document.querySelectorAll<HTMLElement>(selector)].find((b) => text === undefined || b.textContent === text)!;
+                button.click();
+                let pictured = false;
+                const fades = new Set<string>();
+                const begun = performance.now();
+                while (performance.now() - begun < 400) {
+                    await new Promise((r) => requestAnimationFrame(r));
+                    pictured ||= document.getAnimations().some((a) => ((a.effect as KeyframeEffect | null)?.pseudoElement ?? '').startsWith('::view-transition'));
+                    for (const a of document.querySelector('.screen')!.getAnimations())
+                        fades.add(JSON.stringify((a.effect as KeyframeEffect).getKeyframes().map((k) => k.opacity)));
+                }
+                return { at, transitions, pictured, fades: [...fades] };
+            }, { selector, text });
+            for (const r of [await pick('.side .acct:nth-of-type(2)'), await pick('.periods [role="radio"]', '7 days')]) {
+                assert.ok(r.at > 0, 'scrolled');
+                assert.deepEqual([r.transitions, r.pictured], [0, false]);
+                assert.deepEqual(r.fades, ['["0.5","1"]']);
+            }
+            assert.equal(await page.locator('.side .acct').nth(1).getAttribute('aria-pressed'), 'true');
+            await page.locator('.periods [aria-checked="true"]', { hasText: '7 days' }).waitFor();
+            assert.deepEqual(await motions(page), ['change', 'change']);
+            assert.deepEqual(problems, []);
         });
 
         test('the docked sidebar\'s fold: its width slides, no transition pictures the page; the chart fits once, at the end; under reduced motion it folds at once', async (t) => {
@@ -391,7 +426,7 @@ for (const name of names) {
             await calm.locator('.themes [aria-label="Dark"]').click();
             await calm.locator('.cc.dark').waitFor();
             await still(calm);
-            assert.deepEqual(await motions(calm), vt ? ['theme'] : []);
+            assert.deepEqual(await motions(calm), vt ? ['change', 'theme'] : ['change']);
             assert.deepEqual(problems, []);
         });
     });

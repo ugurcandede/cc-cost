@@ -87,7 +87,8 @@ export interface AppProps {
     retry(): void;
 }
 
-// A task: Preact has drawn the state set before it, so a transition captures the new page
+// A task: Preact has drawn the state set before it, so a transition captures the new page, or the fade (motion.ts)
+// starts on it
 const drawn = () => new Promise<void>((resolve) => setTimeout(resolve));
 
 export function App(p: AppProps) {
@@ -116,8 +117,8 @@ export function App(p: AppProps) {
             h('button', { type: 'button', onClick: p.retry }, t.retry)));
 
     const view = viewOf(saved, data);
-    // inside the transition, from the view as it is by then: a change made while another waits builds on it
-    const change = (over: Partial<View> | ((now: View) => Partial<View>)) => p.motion('screen', async () => {
+    // in place (motion.ts), from the view as it is by then: a change made while a transition runs builds on it
+    const change = (over: Partial<View> | ((now: View) => Partial<View>)) => p.motion('change', async () => {
         setSaved((prev: unknown) => {
             // saved from inside the updater, which Preact calls once, when it is set: the view saved is the one returned
             const now = viewOf(prev, data);
@@ -158,7 +159,7 @@ export function App(p: AppProps) {
                 t, lang, title: t.screens[p.route], scope: scopeText(t, lang, sel, account),
                 period: view.period, since: sel.since, until: sel.until, today: sel.today, bounds: coverage(data), compact: p.room < COMPACT, phone: p.phone, onPeriod: (period) => change({ period }),
                 filters, options: optionsOf(data), onFilters: (update) => change((now) => ({ filters: update(now.filters) })),
-                onReset: () => p.motion('screen', async () => {
+                onReset: () => p.motion('change', async () => {
                     setSaved(undefined);
                     p.saveView(undefined);
                     await drawn();
