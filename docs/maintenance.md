@@ -24,12 +24,18 @@ synchronously with a 60-second timeout; a sync takes about a second, a few with 
 and the file is copied once to `settings.json.cc-cost.bak` before the first change. If cc-cost moves,
 running `setup` again updates the hook instead of adding a second one.
 
-On Windows, Claude Code runs a hook's command in Git Bash, or in PowerShell when it finds no Git Bash. The
-command `"C:/…/node.exe" "C:/…/cli.js" sync --quiet --from-hook` does not parse in PowerShell, so where
-`setup` finds no Git Bash (`CLAUDE_CODE_GIT_BASH_PATH`, `bash.exe` beside a `git.exe` on the `PATH`, or
-`%ProgramFiles%\Git\bin\bash.exe`) it writes PowerShell's form, `& "C:/…/node.exe" "C:/…/cli.js" sync
---quiet --from-hook`, with `"shell": "powershell"` on the hook. Running `setup` again after Git Bash is
-installed or removed switches the form, still one hook; so does the next cc-cost run in a terminal.
+The hook's command is `'…/node' '…/cli.js' sync --quiet --from-hook`, each path in single quotes so that
+nothing in it (`$`, a backtick, `"`) is interpreted by the shell.
+
+On Windows, Claude Code runs a hook's command in Git Bash, or in PowerShell when it finds no Git Bash, and
+that command does not parse in PowerShell. So `setup` looks for Git Bash when it runs
+(`CLAUDE_CODE_GIT_BASH_PATH`, `bash.exe` beside a `git.exe` on the `PATH`, or
+`%ProgramFiles%\Git\bin\bash.exe`), and where it finds none it writes PowerShell's form,
+`& 'C:/…/node.exe' 'C:/…/cli.js' sync --quiet --from-hook`, with `"shell": "powershell"` on the hook.
+Running `setup` again after Git Bash is installed or removed switches the form, still one hook; so does
+the next cc-cost you run in a terminal when it is an npm, Yarn or pnpm install (not with `--quiet`). Until
+then a hook written for Git Bash fails at every session end once Git Bash is removed, and `doctor` does
+not notice that: run `cc-cost setup`.
 
 **Removing them**
 
