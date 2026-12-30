@@ -49,10 +49,11 @@ export interface Account extends AccountMeta {
 export const accountLabel = (id: string, meta?: AccountMeta) =>
     id === UNKNOWN ? UNKNOWN : meta?.name || meta?.folder?.replace(/^\./, '') || id;
 
-// Every snapshot's account notes, the most recently updated machine winning where two disagree
+// Every snapshot's account notes, the most recently updated machine winning where two disagree (a 2.0 header without
+// a date counts as the oldest)
 export function accountsOf(snaps: Snapshot[]): Map<string, Account> {
     const out = new Map<string, Account>();
-    for (const snap of [...snaps].sort((a, b) => a.updated.localeCompare(b.updated)))
+    for (const snap of [...snaps].sort((a, b) => (a.updated ?? '').localeCompare(b.updated ?? '')))
         for (const [id, meta] of Object.entries(snap.accounts ?? {})) {
             const seen = out.get(id);
             const merged = { ...seen, ...meta };

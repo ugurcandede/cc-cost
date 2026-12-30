@@ -148,6 +148,15 @@ test('accountsOf: a shared label gets the plan, else the id; the latest machine 
     assert.equal(proto.get('a1234567890')!.label, 'x (a123456)');
 });
 
+test('accountsOf: a machine whose 2.0 header has no update date counts as the oldest, before or after the others', () => {
+    const snap = (machine: string, updated: string | undefined, name: string): Snapshot =>
+        ({ ...emptySnapshot(machine, 'UTC'), updated: updated as string, accounts: { a1: { name } } });
+    for (const snaps of [[snap('a-pc', undefined, 'undated'), snap('b-pc', '2026-12-01T10:00:00Z', 'dated')], [snap('a-pc', '2026-12-01T10:00:00Z', 'dated'), snap('b-pc', undefined, 'undated')]]) {
+        assert.equal(accountsOf(snaps).get('a1')!.label, 'dated');
+        assert.equal(accountsOf([...snaps].reverse()).get('a1')!.label, 'dated');
+    }
+});
+
 test('priceRows: rows without an account take the machine\'s choice, else unknown; hours and limits are owned too', () => {
     const t = counters(1e6, 0, 0);
     const chose: Snapshot = {
