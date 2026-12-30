@@ -8,7 +8,8 @@ const [url] = process.argv.slice(2);
 const T = en.dash;
 const browser = await chromium.launch();
 try {
-    const context = await browser.newContext({ locale: 'en-US', timezoneId: 'UTC' });
+    // without motion: the first opening's count-up would be read half-way (this checks numbers, not motion)
+    const context = await browser.newContext({ locale: 'en-US', timezoneId: 'UTC', reducedMotion: 'reduce' });
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
