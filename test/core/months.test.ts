@@ -117,3 +117,12 @@ test('onePerId: two names with one id count once, the latest updated, then the f
     ]);
     assert.deepEqual(kept.map((s) => s.machine), ['a', 'b-new', 'no-id-1', 'no-id-2']);
 });
+
+test('onePerId: a header without an update date counts as the oldest of its id, named before the other or after it', () => {
+    const snap = (machine: string, updated: string | undefined) => ({ ...emptySnapshot(machine, 'UTC'), updated: updated as string, id: 'x' });
+    for (const undated of ['a-pc', 'z-pc']) {
+        const snaps = [snap(undated, undefined), snap('m-pc', '2026-12-01T00:00:00Z')];
+        assert.deepEqual(onePerId(snaps).map((s) => s.machine), ['m-pc'], undated);
+        assert.deepEqual(onePerId([...snaps].reverse()).map((s) => s.machine), ['m-pc'], undated);
+    }
+});

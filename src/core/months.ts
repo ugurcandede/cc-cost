@@ -65,12 +65,13 @@ export function join(header: Header | Snapshot, months: MonthFile[]): Snapshot {
 
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
-// Two names with one id (a rename that stopped half-way) count once: the latest updated, then the first by name. Every
-// reader of a folder keeps machines by this rule; the result is sorted by machine name.
+// Two names with one id (a rename that stopped half-way) count once: the latest updated (a header without a date the
+// oldest), then the first by name. Every reader of a folder keeps machines by this rule; the result is sorted by
+// machine name.
 export function onePerId(snaps: Snapshot[]): Snapshot[] {
     const ids = new Set<string>();
     return [...snaps]
-        .sort((a, b) => cmp(b.updated, a.updated) || cmp(a.machine, b.machine))
+        .sort((a, b) => cmp(b.updated ?? '', a.updated ?? '') || cmp(a.machine, b.machine))
         .filter((s) => !s.id || (!ids.has(s.id) && !!ids.add(s.id)))
         .sort((a, b) => cmp(a.machine, b.machine));
 }
