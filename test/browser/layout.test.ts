@@ -181,8 +181,11 @@ function problems(phone: boolean) {
         for (const key of wrap.querySelectorAll('[data-key]')) if (out(key)) found.push(`${label}: key cell ${name(key)} is cut off`);
     }
 
-    // the sidebar the window's height, and in place, scrolled to the bottom; on a phone, folded, the strip at the top
+    // the sidebar the window's height, and in place, scrolled to the bottom; on a phone, folded, the strip at the top.
+    // The header stays at the top too (on a phone, below the strip's 57 px)
     window.scrollTo(0, doc.scrollHeight);
+    const head = document.querySelector('.head')!.getBoundingClientRect();
+    if (!short && Math.abs(head.top - (phone ? 57 : 0)) > 1) found.push(`scrolled down, the header is at ${Math.round(head.top)} px, not ${phone ? 57 : 0}`);
     const side = document.querySelector('.side')!.getBoundingClientRect();
     if (phone && document.querySelector('.side.collapsed')) {
         if (Math.abs(side.top) > 1) found.push(`scrolled down, the strip is at ${Math.round(side.top)} px, not 0`);
@@ -288,6 +291,49 @@ for (const name of names) {
             assert.ok(shorter.phone > 0 && shorter.wide > 0, 'a short page on a phone and on a wide window');
             assert.deepEqual(errors, []);
             assert.deepEqual(found, []);
+        });
+
+        test('scrolled to the bottom, the header at the top opens its menus above the content: More, the range and the filters, on a wide window and a phone', async () => {
+            const errors: string[] = [];
+            page.on('pageerror', (e) => errors.push(e.message));
+            // the menu's middle is the menu's own, not the content under it
+            const onTop = (selector: string) => page.evaluate((sel) => {
+                const box = document.querySelector(sel)!.getBoundingClientRect();
+                return !!document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)?.closest(sel);
+            }, selector);
+            for (const [width, height] of [[1280, 900], [390, 844]] as const) {
+                await page.setViewportSize({ width, height });
+                await page.goto(`${server.url}/dashboard.html#limits`);
+                // the page as it opens, whatever the test before left saved
+                await page.evaluate(() => localStorage.clear());
+                await page.reload();
+                await page.locator('[data-screen="limits"]').waitFor();
+                // its rule: none at the top, shown once scrolled, where scroll-driven animations exist
+                const rule = () => page.locator('.head').evaluate((h) => (CSS.supports('animation-timeline: scroll()') ? getComputedStyle(h).borderBottomColor : 'unsupported'));
+                await page.evaluate(() => window.scrollTo(0, 0)); // a reload keeps where the page was
+                await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+                const atTop = await rule();
+                await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+                await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+                const scrolled = await rule();
+                if (atTop !== 'unsupported') assert.deepEqual([atTop, scrolled === atTop], ['rgba(0, 0, 0, 0)', false], `${width}: the header's rule ${atTop} → ${scrolled}`);
+                assert.ok(await page.evaluate(() => window.scrollY) > 0, `${width}: Limits and plans scrolls`);
+                assert.equal(await page.locator('.head').evaluate((h) => Math.round(h.getBoundingClientRect().top)), width < PHONE ? 57 : 0, `${width}: the header`);
+                await page.locator('.more-btn').click();
+                await page.locator('.more-menu').waitFor();
+                assert.ok(await onTop('.more-menu'), `${width}: More`);
+                await page.locator('.more-menu [role="menuitemradio"]').last().click();
+                await page.locator('.range-form').waitFor();
+                assert.ok(await onTop('.range-form'), `${width}: the range`);
+                await page.keyboard.press('Escape');
+                await page.locator('.range-form').waitFor({ state: 'detached' });
+                await page.locator('.filter-btn').click();
+                await page.locator('.popover').waitFor();
+                assert.ok(await onTop('.popover'), `${width}: the filters`);
+                await page.keyboard.press('Escape');
+                await page.locator('.popover').waitFor({ state: 'detached' });
+            }
+            assert.deepEqual(errors, []);
         });
     });
 }
