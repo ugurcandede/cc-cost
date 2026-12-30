@@ -26,8 +26,10 @@ const names = (process.env.CC_COST_BROWSERS ?? 'chromium firefox webkit').split(
 const base = process.env.CC_COST_PROOF_DIR ? proofFolder(process.env.CC_COST_PROOF_DIR) : tempDir('cc-cost-layout-');
 const BIN = path.join(import.meta.dirname, '..', '..', 'src', 'cli', 'bin.ts');
 
-// 664: the window whose screen is COMPACT wide (header.ts) with the sidebar as icons; under 600, phones
-const SIZES = [[320, 700], [360, 780], [390, 844], [414, 896], [600, 900], [664, 900], [720, 900], [820, 900], [1024, 900], [1280, 900], [1440, 900], [1920, 900], [1440, 720]] as const;
+// 664: the window whose screen is COMPACT wide (header.ts) with the sidebar as icons; under 600, phones; the two tall
+// windows leave some screens shorter than the window, where the footer must sit at its bottom
+const SIZES = [[320, 700], [360, 780], [390, 844], [414, 896], [600, 900], [664, 900], [720, 900], [820, 900], [1024, 900], [1280, 900], [1440, 900], [1920, 900], [1440, 720],
+    [390, 2400], [1440, 2000]] as const;
 const SCREENS = ['overview', 'models', 'projects', 'sessions', 'attribution', 'machines', 'limits'];
 // below this the sidebar is always icons (main.ts)
 const NARROW = 1024;
@@ -98,6 +100,15 @@ function problems(phone: boolean) {
     const found: string[] = [];
     const cut: string[] = [];
     const doc = document.documentElement;
+
+    // the footer: on a page shorter than the window, at the window's bottom; on a longer one, 48 px or more after the
+    // screen's content
+    window.scrollTo(0, 0);
+    const short = doc.scrollHeight <= doc.clientHeight + 1;
+    const foot = document.querySelector('.main > .credit')!.getBoundingClientRect();
+    const content = Math.max(...[...document.querySelectorAll('.screen > *')].map((el) => el.getBoundingClientRect().bottom));
+    if (short && Math.abs(foot.bottom - doc.clientHeight) > 1) found.push(`a short page's footer ends at ${Math.round(foot.bottom)} px, not the window's bottom, ${doc.clientHeight}`);
+    if (foot.top < content + 47) found.push(`the footer starts ${Math.round(foot.top - content)} px after the content, not 48 or more`);
     if (doc.scrollWidth > doc.clientWidth + 1) found.push(`page scrolls sideways by ${doc.scrollWidth - doc.clientWidth} px`);
     const name = (el: Element) => {
         const cls = typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\s+/).join('.') : '';
@@ -177,7 +188,7 @@ function problems(phone: boolean) {
         if (Math.abs(side.top) > 1) found.push(`scrolled down, the strip is at ${Math.round(side.top)} px, not 0`);
     } else if (Math.abs(side.top) > 1 || Math.abs(side.bottom - doc.clientHeight) > 1) found.push(`scrolled down, the sidebar runs from ${Math.round(side.top)} to ${Math.round(side.bottom)} px, not 0 to ${doc.clientHeight}`);
     window.scrollTo(0, 0);
-    return { found: [...new Set(found)], cut };
+    return { found: [...new Set(found)], cut, short };
 }
 
 for (const name of names) {
@@ -218,6 +229,7 @@ for (const name of names) {
             page.on('pageerror', (e) => errors.push(e.message));
             const found: string[] = [];
             const scrolled = new Set<string>(); // the tables wider than their box, with the columns cut, listed below
+            const shorter = { phone: 0, wide: 0 }; // pages shorter than the window, whose footer was checked at its bottom
             // The page lays itself out again from what it measures (main.ts: fit): frames until the sizes hold
             const settle = () => page.evaluate(async () => {
                 const sizes = () => [...document.querySelectorAll('.side, .main, .screen, .daily')].map((el) => el.clientWidth).join() + document.documentElement.scrollWidth;
@@ -262,6 +274,7 @@ for (const name of names) {
                                     const r = await page.evaluate(problems, phone);
                                     for (const p of r.found) found.push(`${where}: ${p}`);
                                     for (const c of r.cut) scrolled.add(`${screen} ${width}×${height} ${lang} sidebar ${state}: ${c}`);
+                                    if (r.short) shorter[phone ? 'phone' : 'wide']++;
                                     if (state === 'opened') {
                                         await page.locator('.side-head .icon-btn').click();
                                         await page.locator('.side.collapsed').waitFor();
@@ -271,6 +284,8 @@ for (const name of names) {
                         }
                     }
             for (const c of scrolled) t.diagnostic(`scrolls: ${c}`);
+            t.diagnostic(`pages shorter than the window: ${shorter.phone} on a phone, ${shorter.wide} wider`);
+            assert.ok(shorter.phone > 0 && shorter.wide > 0, 'a short page on a phone and on a wide window');
             assert.deepEqual(errors, []);
             assert.deepEqual(found, []);
         });
