@@ -86,6 +86,8 @@ export interface AccountMeta {
 export interface Snapshot {
     schema: 2 | 3 | 4;
     machine: string;
+    // a schema 3 header (2.0's, or one made by hand) may lack it at run time; every comparison takes a missing one as
+    // the oldest
     updated: string;
     timezone: string;
     rows: Row[];
