@@ -424,3 +424,62 @@ test('the tables that scroll are reachable by keyboard and named', () => {
     show(sel('all'));
     assert.deepEqual($$('.table-wrap').map((w) => [w.getAttribute('tabindex'), w.getAttribute('role'), w.getAttribute('aria-label')]), [['0', 'region', 'Models'], ['0', 'region', 'Projects']]);
 });
+
+test('the first opening: once the chart has its width the bars rise and the total counts up from 0 to the exact amount; assistive tech reads the amount throughout; once only', async () => {
+    const win = d.win();
+    // the frames and the clock, the test's own
+    let clock = 0;
+    const frames: ((now: number) => void)[] = [];
+    win.requestAnimationFrame = ((fn: (now: number) => void) => frames.push(fn)) as typeof win.requestAnimationFrame;
+    const cancelled: number[] = [];
+    win.cancelAnimationFrame = ((id: number) => void cancelled.push(id)) as typeof win.cancelAnimationFrame;
+    Object.defineProperty(win.performance, 'now', { configurable: true, value: () => clock });
+    const s = sel();
+    const amount = usd(overview(s).total);
+    const draw = (over: { width?: number; intro?: boolean; split?: 'model' | 'project' } = {}) =>
+        d.show(h(Overview, { t: textsOf('en'), lang: 'en', dark: false, width: 900, room: 1280, sel: s, intro: true, split: 'model', onSplit: () => {}, ...over }));
+    const frame = async (at: number) => {
+        clock = at;
+        frames.shift()!(at);
+        await tick();
+    };
+    // the first drawing has no width yet: nothing moves
+    draw({ width: 0 });
+    await tick();
+    assert.equal(frames.length, 0);
+    assert.equal(text('.receipt .total'), amount);
+    // with its width: from 0, the digits hidden from assistive tech, the amount in a span it reads
+    draw();
+    await tick();
+    assert.equal($('.daily')!.className, 'daily intro');
+    const digits = () => $('.receipt .total [aria-hidden="true"]');
+    assert.equal(digits()!.textContent, '$0.00');
+    assert.equal(text('.receipt .total .vh'), amount);
+    await frame(350);
+    const half = overview(s).total * (1 - 0.5 ** 3);
+    assert.equal(digits()!.textContent, usd(half));
+    assert.equal(text('.receipt .total .vh'), amount);
+    // a redraw meanwhile leaves the digits to the count
+    draw({ split: 'project' });
+    await tick();
+    assert.equal(digits()!.textContent, usd(half));
+    await frame(700);
+    assert.equal(frames.length, 0);
+    assert.ok(!digits());
+    assert.equal($('.receipt .total')!.innerHTML, amount, 'the amount alone at rest');
+    // never again in this overview, nor in one drawn without the first opening
+    draw({ width: 640 });
+    await tick();
+    assert.equal(frames.length, 0);
+    d.show(null);
+    draw({ intro: false });
+    await tick();
+    assert.deepEqual([frames.length, $('.daily')!.className, text('.receipt .total')], [0, 'daily', amount]);
+    // gone before it ends: its frame is let go
+    d.show(null);
+    draw();
+    await tick();
+    const pending = cancelled.length;
+    d.show(null);
+    assert.equal(cancelled.length, pending + 1);
+});

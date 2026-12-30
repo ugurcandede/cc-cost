@@ -5,6 +5,7 @@ import { h, render } from 'preact';
 import { App, screenOf, type Pref, type View } from './app.ts';
 import { pickLang } from './i18n.ts';
 import { failedLoad, loadData, type Loaded } from './load.ts';
+import { makeMotion } from './motion.ts';
 import { THEMES, type ThemePref } from './sidebar.ts';
 
 // 2.0's keys for theme and language, so a choice made on the old page stays
@@ -83,6 +84,13 @@ export function start(win: Window & typeof globalThis): void {
         collapsed: read('side') === 'collapsed',
         about,
     };
+    // the transitions of this page's user changes; a load, a resize or a redraw never has one
+    const motion = makeMotion(win);
+    // The first opening (style.css, screens/overview.ts): the daily bars rise and the total counts up, once a page load,
+    // not under reduced motion. It ends at a failed load, at a first drawing with data on another screen, or 1400 ms
+    // after the overview is first drawn with its chart's width (both animations start on that drawing); never again.
+    let intro = !win.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let ending = false;
     let now = new Date();
     let loaded: Loaded | undefined;
     let error: string | undefined;
@@ -109,7 +117,16 @@ export function start(win: Window & typeof globalThis): void {
         const isNarrow = win.matchMedia(NARROW).matches;
         const phone = win.matchMedia(PHONE).matches;
         if (!doc.querySelector('.screen')) room = Math.max(0, doc.documentElement.clientWidth - (phone ? 32 : (isNarrow || prefs.collapsed ? 72 : 272) + 72));
-        render(h(App, { ...prefs, narrow: isNarrow, phone, systemDark: dark.matches, now, loaded, error, width, room, route: screenOf(win.location.hash) }), doc.body);
+        const route = screenOf(win.location.hash);
+        render(h(App, { ...prefs, narrow: isNarrow, phone, systemDark: dark.matches, now, loaded, error, width, room, route, intro, motion }), doc.body);
+        if (intro && loaded && (loaded.failed || route !== 'overview')) intro = false;
+        else if (intro && loaded && width && !ending) {
+            ending = true;
+            win.setTimeout(() => {
+                intro = false;
+                draw();
+            }, 1400);
+        }
         fit();
         const main = doc.querySelector('.main');
         if (main) resized.observe(main);
@@ -152,7 +169,11 @@ export function start(win: Window & typeof globalThis): void {
         win.setInterval(() => void win.fetch('alive', { cache: 'no-store' }).catch(() => {}), 5_000);
         win.addEventListener('pagehide', () => win.navigator.sendBeacon('bye'));
     }
-    win.addEventListener('hashchange', draw);
+    // another screen: from the top of the page, set inside the transition so the old page is captured where it was
+    win.addEventListener('hashchange', () => motion('screen', () => {
+        win.scrollTo(0, 0);
+        draw();
+    }));
     narrow.addEventListener('change', draw);
     dark.addEventListener('change', draw);
     load();

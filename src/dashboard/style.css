@@ -46,6 +46,9 @@
 
 body { margin: 0; font-family: 'Schibsted Grotesk', system-ui, sans-serif; background: #F2F3F5; }
 body:has(.cc.dark) { background: #0E1014; }
+/* the page's colour under everything, so a transition (motion.ts) never shows an area uncovered */
+html { background: #F2F3F5; }
+html:has(.cc.dark) { background: #0E1014; }
 code, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 #fallback { padding: 24px 36px; }
 
@@ -252,6 +255,8 @@ code, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 .receipt h2 { margin-top: var(--s2); font-size: 15px; font-weight: 600; }
 .receipt .total { margin-top: var(--s2); font-size: 54px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; }
 .receipt .note { margin-top: var(--s3); font-size: 14px; color: var(--ink2); }
+/* the real amount while the total counts up (screens/overview.ts: Total), for assistive tech only */
+.receipt .total .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .receipt .rule { margin: var(--s5) 0; border-top: 2px dashed var(--rule); }
 .receipt .saved { margin-top: var(--s2); line-height: 1.5; font-size: 13px; color: var(--muted); }
 .receipt .items { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s4); }
@@ -546,8 +551,9 @@ code, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 /* the sidebar over the page (a narrow window, a phone) slides in from the left */
 .side.overlay { animation: motion-slide .2s cubic-bezier(.2,.7,.2,1) both; }
 @media (prefers-reduced-motion: reduce) { .side.overlay { animation: motion-fade .12s ease-out both; } }
-/* the sidebar's links and buttons change colour on hover */
-.side .side-nav a, .side .acct, .side .icon-btn, .side .icon-link { transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+/* the sidebar's accounts and buttons change colour softly; the chosen screen's mark switches at once (the owner, on the
+   demo: a fading mark made the sidebar look redrawn) */
+.side .acct, .side .icon-btn, .side .icon-link { transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
 /* the daily chart's tip fades in; while a day is hovered or focused, the other days step back */
 .daily .tip { animation: motion-fade .1s ease-out both; }
 .daily .day path { transition: opacity .12s ease-out; }
@@ -557,7 +563,35 @@ code, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 .daily.intro .day path { transform-box: fill-box; transform-origin: 50% 100%; animation: motion-grow .5s cubic-bezier(.2,.7,.2,1) both;
   animation-delay: min(calc(var(--i, 0) * 14ms), 880ms); }
 @media (prefers-reduced-motion: reduce) { .daily.intro .day path { animation: none; } }
+/* View Transitions (motion.ts sets <html data-motion> while one runs; under reduced motion only the theme's runs).
+   A screen, period, account, filter, sort or split: the screen's old content fades out, the new fades in and rises
+   8 px, neither stretched nor moved to the other's size; the rest of the page cross-fades. The sidebar stays put: its
+   new state shows at once, the old never (a newly chosen screen is simply marked). */
+html[data-motion="screen"] .screen { view-transition-name: screen; }
+html[data-motion="screen"] .side, html[data-motion="side"] .side { view-transition-name: side; }
+html[data-motion="screen"]::view-transition-old(root), html[data-motion="screen"]::view-transition-new(root) { animation-duration: .16s; }
+html[data-motion="screen"]::view-transition-group(screen) { animation: none; }
+html[data-motion="screen"]::view-transition-old(screen), html[data-motion="screen"]::view-transition-new(screen) { object-fit: none; object-position: left top; }
+html[data-motion="screen"]::view-transition-old(screen) { animation: motion-out .12s ease-in both; }
+html[data-motion="screen"]::view-transition-new(screen) { animation: motion-in .22s cubic-bezier(.2,.7,.2,1) both; }
+html[data-motion="screen"]::view-transition-group(side), html[data-motion="screen"]::view-transition-new(side) { animation: none; }
+html[data-motion="screen"]::view-transition-old(side) { animation: none; opacity: 0; }
+/* the theme: the whole page cross-fades */
+html[data-motion="theme"]::view-transition-old(root), html[data-motion="theme"]::view-transition-new(root) { animation-duration: .28s; animation-timing-function: ease; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-motion="theme"]::view-transition-old(root), html[data-motion="theme"]::view-transition-new(root) { animation-duration: .12s; }
+}
+/* the docked sidebar folding or opening: it and the main column move to their new size, their pictures not stretched;
+   the sidebar's old content fades out, the new in */
+html[data-motion="side"] .main { view-transition-name: main; }
+html[data-motion="side"]::view-transition-group(side), html[data-motion="side"]::view-transition-group(main) { animation-duration: .22s; animation-timing-function: cubic-bezier(.2,.7,.2,1); }
+html[data-motion="side"]::view-transition-old(side), html[data-motion="side"]::view-transition-new(side),
+html[data-motion="side"]::view-transition-old(main), html[data-motion="side"]::view-transition-new(main) { height: 100%; width: auto; object-fit: none; object-position: left top; }
+html[data-motion="side"]::view-transition-old(side) { animation: motion-out .1s linear both; }
+html[data-motion="side"]::view-transition-new(side) { animation: motion-fade .18s .04s linear both; }
 @keyframes motion-fade { from { opacity: 0; } }
+@keyframes motion-out { to { opacity: 0; } }
+@keyframes motion-in { from { opacity: 0; translate: 0 8px; } }
 @keyframes motion-slide { from { translate: -100% 0; } }
 @keyframes motion-grow { from { transform: scaleY(0); } }
 /* A phone (under 600 px, as main.ts asks): folded, the sidebar is a strip across the top, the logo and its button

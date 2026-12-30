@@ -9,6 +9,7 @@ import { DIMS, optionsOf } from './filters.ts';
 import { COMPACT, Header, scopeText } from './header.ts';
 import { textsOf, fill, type Lang, type Texts } from './i18n.ts';
 import type { Loaded } from './load.ts';
+import type { Motion } from './motion.ts';
 import { Notices } from './notices.ts';
 import { Attribution } from './screens/attribution.ts';
 import { Limits } from './screens/limits.ts';
@@ -79,10 +80,15 @@ export interface AppProps {
     width: number; // the daily chart's, as the page measured it
     room: number; // the screen's, as the page measured it
     initial?: unknown; // the view saved in the browser, as it was read
+    intro?: boolean; // the page's first opening: the overview's bars rise and its total counts up
+    motion: Motion; // the page's transitions (motion.ts)
     save(key: Pref, value: string): void;
     saveView(view: View | undefined): void; // none: forget it
     retry(): void;
 }
+
+// A task: Preact has drawn the state set before it, so a transition captures the new page
+const drawn = () => new Promise<void>((resolve) => setTimeout(resolve));
 
 export function App(p: AppProps) {
     const [lang, setLang] = useState(p.lang);
@@ -110,11 +116,16 @@ export function App(p: AppProps) {
             h('button', { type: 'button', onClick: p.retry }, t.retry)));
 
     const view = viewOf(saved, data);
-    const change = (over: Partial<View>) => {
-        const next = { ...view, ...over };
-        setSaved(next);
-        p.saveView(next);
-    };
+    // inside the transition, from the view as it is by then: a change made while another waits builds on it
+    const change = (over: Partial<View> | ((now: View) => Partial<View>)) => p.motion('screen', async () => {
+        setSaved((prev: unknown) => {
+            const now = viewOf(prev, data);
+            const next = { ...now, ...(typeof over === 'function' ? over(now) : over) };
+            p.saveView(next);
+            return next;
+        });
+        await drawn();
+    });
     const { filters } = view;
     const sel = select(data, view.period, filters, p.now, p.timezone);
     const account = filters.account && (data.accounts.get(filters.account)?.label ?? accountLabel(filters.account));
@@ -123,16 +134,21 @@ export function App(p: AppProps) {
         h(Sidebar, {
             t, lang, route: p.route, collapsed: p.narrow ? !overlay : collapsed, overlay, phone: p.phone, theme: themePref, account: filters.account, about,
             sel: select(data, view.period, { ...filters, account: undefined }, p.now, p.timezone),
+            // on a narrow window the sidebar slides over the page (style.css)
             onCollapse: (c) => {
                 if (p.narrow) return setOpenOn(c ? undefined : p.route);
-                setCollapsed(c);
-                p.save('side', c ? 'collapsed' : 'open');
+                p.motion('side', async () => {
+                    setCollapsed(c);
+                    p.save('side', c ? 'collapsed' : 'open');
+                    await drawn();
+                });
             },
-            onAccount: (id) => change({ filters: { ...filters, account: id } }),
-            onTheme: (next) => {
+            onAccount: (id) => change((now) => ({ filters: { ...now.filters, account: id } })),
+            onTheme: (next) => p.motion('theme', async () => {
                 setThemePref(next);
                 p.save('theme', next);
-            },
+                await drawn();
+            }),
             onLang: (next) => {
                 setLang(next);
                 p.save('lang', next);
@@ -143,14 +159,15 @@ export function App(p: AppProps) {
                 t, lang, title: t.screens[p.route], scope: scopeText(t, lang, sel, account),
                 period: view.period, since: sel.since, until: sel.until, today: sel.today, bounds: coverage(data), compact: p.room < COMPACT, phone: p.phone, onPeriod: (period) => change({ period }),
                 filters, options: optionsOf(data), onFilters: (next) => change({ filters: next }),
-                onReset: () => {
+                onReset: () => p.motion('screen', async () => {
                     setSaved(undefined);
                     p.saveView(undefined);
-                },
+                    await drawn();
+                }),
             }),
             h(Notices, { t, loaded, http: p.http }),
             h('section', { class: 'screen', 'data-screen': p.route },
-                p.route === 'overview' && h(Overview, { t, lang, dark, width: p.width, room: p.room, sel, split: view.split, onSplit: (split) => change({ split }) }),
+                p.route === 'overview' && h(Overview, { t, lang, dark, width: p.width, room: p.room, sel, split: view.split, intro: p.intro, onSplit: (split) => change({ split }) }),
                 p.route === 'models' && h(Models, { t, lang, dark, sel }),
                 p.route === 'projects' && h(Projects, { t, lang, dark, sel }),
                 p.route === 'sessions' && h(Sessions, { t, lang, sel, sort: view.sessionSort, onSort: (sessionSort) => change({ sessionSort }) }),

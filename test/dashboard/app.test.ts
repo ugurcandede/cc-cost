@@ -59,12 +59,12 @@ afterEach(async () => {
 const tick = () => new Promise((r) => setTimeout(r, 0));
 const BASE = (): AppProps => ({
     loaded: LOADED, http: false, folder: '/Users/me/cc-cost/', now: NOW, timezone: IST, route: 'overview', lang: 'en', collapsed: false, narrow: false, width: 0, room: 1280, themePref: 'light', systemDark: false, saveView: (v) => views.push(v),
-    save: (k, v) => saved.push([k, v]), retry: () => retries++,
+    save: (k, v) => saved.push([k, v]), retry: () => retries++, motion: (_, update) => void update(),
 });
 const show = (over: Partial<AppProps> = {}) => {
     const props: AppProps = {
         loaded: LOADED, http: false, folder: '/Users/me/cc-cost/', now: NOW, timezone: IST, route: 'overview', lang: 'en', collapsed: false, narrow: false, width: 0, room: 1280, themePref: 'light', systemDark: false, saveView: (v) => views.push(v),
-        save: (k, v) => saved.push([k, v]), retry: () => retries++, ...over,
+        save: (k, v) => saved.push([k, v]), retry: () => retries++, motion: (_, update) => void update(), ...over,
     };
     // a fresh page each time: the saved choices are read once, as the page starts
     render(null, win.document.body as unknown as Element);
@@ -518,4 +518,51 @@ test('every choice of the view is saved as it is made: the period, a filter, the
     assert.equal(text('.periods [aria-checked="true"]'), 'All');
     assert.equal(text('.splits [aria-checked="true"]'), 'Machine');
     assert.equal($$('.acct').find((b) => b.getAttribute('aria-pressed') === 'true')!.querySelector('.acct-name')!.textContent, 'Work');
+});
+
+test('each change goes through the page\'s transitions as its kind: the view\'s as a screen change, the theme, the docked sidebar\'s fold; the language and the narrow sidebar without one', async () => {
+    const kinds: string[] = [];
+    const motion: AppProps['motion'] = (kind, update) => {
+        kinds.push(kind);
+        void update();
+    };
+    show({ motion });
+    await click(button('7 days'));
+    await click($$('.acct')[4]!);
+    await click($('.filter-btn'));
+    await click(button('api'));
+    await click($$('.splits [role="radio"]')[2]!);
+    await click($('.filter-btn'));
+    await click($('.popover-foot .reset'));
+    assert.deepEqual(kinds.splice(0), ['screen', 'screen', 'screen', 'screen', 'screen']);
+    await click($('.themes [aria-label="Dark"]'));
+    await click(byLabel('Collapse the sidebar'));
+    await click(byLabel('Language: English'));
+    await click($$('.lang-menu [role="menuitemradio"]')[1]!);
+    assert.deepEqual(kinds.splice(0), ['theme', 'side']);
+    assert.deepEqual([$('.cc')!.className, $('aside')!.className, $('.cc')!.getAttribute('lang')], ['cc dark', 'side collapsed', 'tr']);
+    show({ motion, route: 'sessions' });
+    await click($$('.sorts button')[1]!);
+    assert.deepEqual(kinds.splice(0), ['screen']);
+    show({ motion, narrow: true });
+    await click(byLabel('Expand the sidebar'));
+    assert.equal($('aside')!.className, 'side overlay');
+    assert.deepEqual(kinds, []);
+});
+
+test('changes made before a transition\'s update runs build on each other in order: the view ends as the last left it, nothing lost', async () => {
+    const queued: (() => void | Promise<void>)[] = [];
+    show({ motion: (_, update) => void queued.push(update) });
+    await click(button('7 days'));
+    await click($$('.acct')[4]!);
+    await click($$('.splits [role="radio"]')[2]!);
+    assert.deepEqual([views.length, text('.periods [aria-checked="true"]')], [0, '30 days'], 'nothing changes before the updates run');
+    for (const update of queued.splice(0)) await update();
+    assert.deepEqual(views, [
+        { period: '7d', filters: {}, split: 'model', sessionSort: 'cost' },
+        { period: '7d', filters: { account: 'acc-p' }, split: 'model', sessionSort: 'cost' },
+        { period: '7d', filters: { account: 'acc-p' }, split: 'project', sessionSort: 'cost' },
+    ]);
+    assert.equal(text('.periods [aria-checked="true"]'), '7 days');
+    assert.equal(text('.splits [aria-checked="true"]'), 'Project');
 });

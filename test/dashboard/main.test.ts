@@ -402,3 +402,90 @@ test('the first drawing with data lays the overview out for the window: wide on 
         assert.deepEqual([...seen], [want], String(windowWidth));
     }
 });
+
+// A stand-in startViewTransition (happy-dom has none) that runs the update and ends at once; what <html> said then
+function viewTransitions(win: Window) {
+    const seen: (string | undefined)[] = [];
+    (win.document as unknown as { startViewTransition: unknown }).startViewTransition = (update: () => Promise<void> | void) => {
+        seen.push(win.document.documentElement.dataset.motion);
+        const updateCallbackDone = Promise.resolve().then(update);
+        return { updateCallbackDone, ready: updateCallbackDone, finished: updateCallbackDone, skipTransition: () => {} };
+    };
+    return seen;
+}
+
+test('another screen is a transition from the top of the page; a load, a redraw or the theme\'s system change is not', async () => {
+    const win = page(`${SITE}dashboard.html`, { dir: dataFolder() });
+    const change = systemTheme(win, false);
+    const seen = viewTransitions(win);
+    const scrolled: [number, number][] = [];
+    win.scrollTo = ((x: number, y: number) => void scrolled.push([x, y])) as typeof win.scrollTo;
+    go(win);
+    await until(win, () => $(win, 'aside'));
+    change(true);
+    await until(win, () => $(win, '.cc')!.className === 'cc dark');
+    assert.deepEqual([seen, scrolled], [[], []]);
+    win.location.hash = '#models';
+    await until(win, () => $(win, 'h1')!.textContent === 'Models');
+    assert.deepEqual([seen, scrolled], [['screen'], [[0, 0]]]);
+    await until(win, () => !win.document.documentElement.hasAttribute('data-motion'));
+});
+
+// The page with its chart measured (happy-dom lays nothing out) and the 1400 ms that end the first opening held for the
+// test to run
+function measured(win: Window) {
+    Object.defineProperty(win.HTMLElement.prototype, 'clientWidth', { configurable: true, get() { return this.classList.contains('daily') ? 720 : 0; } });
+    const held: (() => void)[] = [];
+    const timeout = win.setTimeout.bind(win);
+    win.setTimeout = ((fn: () => void, ms?: number) => (ms === 1400 ? held.push(fn) : timeout(fn, ms))) as typeof win.setTimeout;
+    return held;
+}
+const intro = (win: Window) => !!$(win, '.daily.intro');
+
+test('the first opening: the bars rise and the total counts up on the overview\'s first drawing with its chart, then never again in the page\'s life', async () => {
+    const win = page(`${SITE}dashboard.html`, { dir: dataFolder() });
+    const held = measured(win);
+    go(win);
+    await until(win, () => $(win, '.daily svg'));
+    assert.equal(intro(win), true);
+    assert.ok($(win, '.receipt .total [aria-hidden="true"]'));
+    assert.equal(held.length, 1);
+    held[0]!();
+    await until(win, () => !intro(win));
+    // back to the overview from another screen: as it is
+    win.location.hash = '#models';
+    await until(win, () => $(win, 'h1')!.textContent === 'Models');
+    win.location.hash = '#overview';
+    await until(win, () => $(win, '.daily svg'));
+    assert.deepEqual([intro(win), !!$(win, '.receipt .total [aria-hidden="true"]'), held.length], [false, false, 1]);
+});
+
+test('no first opening when the page opens on another screen, after a failed load, or under reduced motion', async () => {
+    const elsewhere = page(`${SITE}dashboard.html#models`, { dir: dataFolder() });
+    measured(elsewhere);
+    go(elsewhere);
+    await until(elsewhere, () => $(elsewhere, 'h1')?.textContent === 'Models');
+    elsewhere.location.hash = '#overview';
+    await until(elsewhere, () => $(elsewhere, '.daily svg'));
+    assert.equal(intro(elsewhere), false);
+
+    // the index missing at first: the load fails; back for the retry, which loads, it is over
+    const dir = dataFolder();
+    fs.renameSync(path.join(dir, INDEX), path.join(dir, 'away'));
+    const failed = page(`${SITE}dashboard.html`, { dir });
+    measured(failed);
+    go(failed);
+    await until(failed, () => $(failed, '.failed'));
+    fs.renameSync(path.join(dir, 'away'), path.join(dir, INDEX));
+    $(failed, '.failed button')!.click();
+    await until(failed, () => $(failed, '.daily svg'));
+    assert.equal(intro(failed), false);
+
+    const reduced = page(`${SITE}dashboard.html`, { dir: dataFolder() });
+    const media = reduced.matchMedia.bind(reduced);
+    reduced.matchMedia = ((q: string) => (q === '(prefers-reduced-motion: reduce)' ? { matches: true, addEventListener: () => {} } : media(q))) as typeof reduced.matchMedia;
+    const held = measured(reduced);
+    go(reduced);
+    await until(reduced, () => $(reduced, '.daily svg'));
+    assert.deepEqual([intro(reduced), !!$(reduced, '.receipt .total [aria-hidden="true"]'), held.length], [false, false, 0]);
+});

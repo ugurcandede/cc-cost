@@ -98,7 +98,7 @@ export function dom() {
         page: (over: Partial<AppProps> = {}) => {
             const props: AppProps = {
                 loaded: LOADED, http: false, folder: '/Users/me/cc-cost/', now: NOW, timezone: IST, route: 'overview', lang: 'en', themePref: 'light', systemDark: false, collapsed: false, narrow: false, phone: false, width: 640, room: 1280,
-                save: () => {}, saveView: () => {}, retry: () => {}, ...over,
+                save: () => {}, saveView: () => {}, retry: () => {}, motion: (_, update) => void update(), ...over,
             };
             render(null, body());
             render(h(App, props), body());

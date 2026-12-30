@@ -2,6 +2,7 @@
 // the daily chart and what stands out, then the top models and projects. Everything comes from view.overview() and
 // the other view figures for the same selection, so it changes with the period, the account and the filters.
 import { h, type ComponentChildren } from 'preact';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { daysBetween, localClock } from '../../core/aggregate.ts';
 import { CTX_BOUNDS } from '../../core/types.ts';
 import { models, overview, planFigures, projects, shiftDay, type Selection, type Split } from '../../core/view.ts';
@@ -19,6 +20,7 @@ export interface OverviewProps {
     room: number; // the screen's
     sel: Selection;
     split: Split; // the daily chart's
+    intro?: boolean; // the page's first opening: the bars rise and the total counts up, once the chart has its width
     onSplit(split: Split): void;
 }
 
@@ -62,7 +64,43 @@ function NowStrip({ t, sel, o }: { t: Texts; sel: Selection; o: ReturnType<typeo
         sel.partialHours && h('span', { class: 'muted note' }, t.ov.blockProject));
 }
 
-function Receipt({ t, lang, sel, o }: { t: Texts; lang: Lang; sel: Selection; o: ReturnType<typeof overview> }) {
+// The total, counted up from 0 over 700 ms (ease-out cubic) once `run` turns true, the first time only. Meanwhile the
+// digits shown are written here, from the number, into a span Preact leaves alone and assistive tech skips; the real
+// amount stays the element's text for it. At the end, and at rest, the element holds just the amount.
+const COUNT = 700;
+function Total({ total, run }: { total: number; run: boolean }) {
+    const [counting, setCounting] = useState(false);
+    const started = useRef(false);
+    const digits = useRef<HTMLSpanElement>(null);
+    const latest = useRef(total);
+    latest.current = total;
+    useLayoutEffect(() => {
+        if (!run || started.current) return;
+        started.current = true;
+        setCounting(true);
+    }, [run]);
+    useLayoutEffect(() => {
+        if (!counting) return;
+        const win = digits.current!.ownerDocument.defaultView!;
+        const show = (p: number) => (digits.current!.textContent = usd(latest.current * (1 - (1 - p) ** 3)));
+        const begin = win.performance.now();
+        let frame = 0;
+        const step = (now: number) => {
+            const p = Math.min(1, (now - begin) / COUNT);
+            if (p === 1) return setCounting(false);
+            show(p);
+            frame = win.requestAnimationFrame(step);
+        };
+        show(0);
+        frame = win.requestAnimationFrame(step);
+        return () => win.cancelAnimationFrame(frame);
+    }, [counting]);
+    return counting
+        ? h('p', { class: 'total' }, h('span', { 'aria-hidden': 'true', ref: digits }), h('span', { class: 'vh' }, usd(total)))
+        : h('p', { class: 'total' }, usd(total));
+}
+
+function Receipt({ t, lang, sel, o, count }: { t: Texts; lang: Lang; sel: Selection; o: ReturnType<typeof overview>; count: boolean }) {
     const P = LANGS[lang]!.plan;
     const fig = planFigures(sel.rows, sel.limits, { timezone: sel.timezone, plan: sel.data.plan, accounts: sel.data.accounts });
     const paid = fig.paid.accounts;
@@ -75,7 +113,7 @@ function Receipt({ t, lang, sel, o }: { t: Texts; lang: Lang; sel: Selection; o:
             h('div', null,
                 sel.from && h('p', { class: 'muted' }, dateRange(lang, sel.from, sel.until)),
                 h('h2', null, t.ov.apiEquivalent),
-                h('p', { class: 'total' }, usd(o.total)),
+                h(Total, { total: o.total, run: count }),
                 h('p', { class: 'note' }, t.ov.receiptNote)),
             rule,
             h('div', { class: 'items' },
@@ -194,12 +232,12 @@ function periodDays(sel: Selection, days: ReturnType<typeof overview>['daily']['
     return [...Array.from({ length: daysBetween(since, from) - 1 }, (_, i) => ({ d: shiftDay(since, i), total: 0, parts: {} })), ...days];
 }
 
-export function Overview({ t, lang, dark, width, room, sel, split, onSplit }: OverviewProps) {
+export function Overview({ t, lang, dark, width, room, sel, split, intro = false, onSplit }: OverviewProps) {
     const o = overview(sel, split);
     const args = { t, lang, sel, o };
     const chart = h('div', { class: 'card' }, h(DailyChart, {
         t, lang, dark, width, daily: { ...o.daily, days: periodDays(sel, o.daily.days) }, seen: sel.seen, rows: sel.data.rows, peak: o.highlights.peak,
-        empty: noUsage(t, lang, sel), onSplit,
+        empty: noUsage(t, lang, sel), intro, onSplit,
     }));
     const layout = room >= WIDE ? 'wide' : room >= NARROW ? 'mid' : 'narrow';
     const rest = [chart, h(Highlights, args)];
@@ -208,6 +246,6 @@ export function Overview({ t, lang, dark, width, room, sel, split, onSplit }: Ov
     return h('div', { class: 'overview' },
         h(NowStrip, args),
         !wide && h('div', { class: `pace-top ${layout}` }, pace()),
-        h('div', { class: `ov-row${wide ? '' : ' ' + layout}` }, h(Receipt, args), wide ? pace(rest) : h('div', { class: 'pace-side' }, rest)),
+        h('div', { class: `ov-row${wide ? '' : ' ' + layout}` }, h(Receipt, { ...args, count: intro && width > 0 }), wide ? pace(rest) : h('div', { class: 'pace-side' }, rest)),
         h(Tables, { t, sel }));
 }
