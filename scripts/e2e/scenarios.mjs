@@ -543,12 +543,11 @@ async function main() {
     const served = await waitFor('ssh-a', '/tmp/report.out', /http:\/\/127\.0\.0\.1:\d+\/[0-9a-f]+\/\?serve=1/, 30);
     if (check(S, 'report --no-open prints its address', !!served, sh(ctr('ssh-a'), 'cat /tmp/report.out /tmp/report.err').out)) {
         shown = page(served[0], { network: ctr('ssh-a') });
-        const closed = Date.now();
         eq(S, "SSH, from memory: the total is daily --json's", shown.total, usd(json('ssh-a', 'daily', '--offline', '--no-sync').totals.cost));
         eq(S, 'SSH: the machines', shown.machines, ['ssh-a2', 'ssh-b']);
         eq(S, 'SSH: no notice, no page error', [shown.notices, shown.errors], [[], []]);
         const code = await waitFor('ssh-a', '/tmp/report.code', /^\d+/, 15);
-        check(S, 'the report exits 0 within 10 s of the page closing', code?.[0] === '0' && Date.now() - closed < 10_000, `${code?.[0]} after ${Date.now() - closed} ms`);
+        check(S, 'the report exits 0 within 10 s of the page closing', code?.[0] === '0' && shown.stopped !== null && shown.stopped < 10_000, `${code?.[0]}, stopped ${shown.stopped} ms after the close`);
         check(S, 'the server holds dashboard.html', serverTree().has('dashboard.html'));
         eq(S, 'nothing written on the machine: no dashboard.html, no file in its home or temp', sh(ctr('ssh-a'),
             `find ${HOME} /tmp -type f -newer /tmp/marker ! -path /tmp/report.out ! -path /tmp/report.err ! -path /tmp/report.code; find / -xdev -name dashboard.html ! -path '/build/*' ! -path '/usr/local/lib/node_modules/*' 2>/dev/null`).out, '');
