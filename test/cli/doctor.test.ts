@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
-import { INDEX, OVERRIDES, encode, headerPath, monthPath } from '../../src/archive/files.ts';
+import { INDEX, OVERRIDES, decode, encode, headerPath, monthPath } from '../../src/archive/files.ts';
 import { en } from '../../src/i18n/en.ts';
 import { fill } from '../../src/i18n/index.ts';
 import { tr } from '../../src/i18n/tr.ts';
@@ -177,23 +177,29 @@ test('doctor: two machines holding the same sessions (a ghost): the one updated 
     }
 });
 
-test('doctor: a ghost whose header has no update date is the one to forget; one session', async () => {
-    const claude = claudeDir({ 'a.jsonl': [call('1')] });
-    const data = await data20('mac', claude);
-    await data20('10.0.0.12', claude, data);
-    const header = path.join(data, 'machines', '10.0.0.12.json');
-    const { updated: _, ...rest } = JSON.parse(text(header));
-    fs.writeFileSync(header, JSON.stringify(rest));
-    const w = world({ data });
-    const { lines, json } = await doctor(w);
-    const at = lines.indexOf('  ! 10.0.0.12 — still in the 2.0 form,');
-    assert.deepEqual(lines.slice(at, at + 3), [
-        '  ! 10.0.0.12 — still in the 2.0 form,', '      and holds 1 session mac also has (counted twice)', '      → cc-cost forget 10.0.0.12',
-    ]);
-    const mac = (json.find((f) => f.check === 'sharedSessions')!.updated as [null, string])[1];
-    assert.deepEqual(json.filter((f) => f.check === 'sharedSessions').map(({ group, title, ...f }) => f), [
-        { check: 'sharedSessions', machines: ['10.0.0.12', 'mac'], updated: [null, mac], sessions: 1, keep: 'mac', level: 'warning', action: 'cc-cost forget 10.0.0.12' },
-    ]);
+test('doctor: a ghost whose header has no update date is the one to forget, named before mac or after it; one session', async () => {
+    for (const ghost of ['10.0.0.12', 'old-pc']) {
+        const claude = claudeDir({ 'a.jsonl': [call('1')] });
+        const data = await data20('mac', claude);
+        await data20(ghost, claude, data);
+        const header = path.join(data, 'machines', `${ghost}.json`);
+        const { updated: _, ...rest } = JSON.parse(text(header));
+        fs.writeFileSync(header, JSON.stringify(rest));
+        const w = world({ data });
+        const { lines, json } = await doctor(w);
+        const at = lines.indexOf(`  ! ${ghost} — still in the 2.0 form,`);
+        assert.deepEqual(lines.slice(at, at + 3), [
+            `  ! ${ghost} — still in the 2.0 form,`, '      and holds 1 session mac also has (counted twice)', `      → cc-cost forget ${ghost}`,
+        ]);
+        const shared = json.filter((f) => f.check === 'sharedSessions').map(({ group, title, ...f }) => f);
+        const first = ghost < 'mac';
+        const mac = (shared[0]!.updated as (string | null)[])[first ? 1 : 0];
+        assert.equal(typeof mac, 'string');
+        assert.deepEqual(shared, [{
+            check: 'sharedSessions', machines: first ? [ghost, 'mac'] : ['mac', ghost], updated: first ? [null, mac] : [mac, null],
+            sessions: 1, keep: 'mac', level: 'warning', action: `cc-cost forget ${ghost}`,
+        }]);
+    }
 });
 
 test('doctor: machines still in the old form, one entry each with its last update; cc-cost.mjs totals, which have no session, are not shared sessions', async () => {
@@ -251,6 +257,15 @@ test('doctor: a machine converted whose cc-cost 2 still writes its old files, by
     const r = ours(await doctor(w, systemd));
     assert.deepEqual(r.json.map((f) => f.check), ['problem']);
     assert.equal(r.lines.some((l) => l.includes(D.stillWrites.split(' (')[0]!)), false);
+
+    // a new header without a date (schema 3, which only 2.0 wrote, by hand) counts as older than any
+    fs.rmSync(header);
+    await data20('mac', claude, w.data);
+    write('2026-09-12T11:00:00.000Z');
+    const fresh = path.join(w.data, ...headerPath('mac').split('/'));
+    const { updated: _, ...undated } = decode(headerPath('mac'), text(fresh)) as Record<string, unknown>;
+    fs.writeFileSync(fresh, encode(headerPath('mac'), { ...undated, schema: 3 }));
+    assert.deepEqual(ours(await doctor(w, systemd)).json.map((f) => f.check), ['oldStillWrites']);
 });
 
 test('doctor with an unreachable server: the local checks, and ssh\'s message with the hint as one entry of the data folder; exit 0', async () => {

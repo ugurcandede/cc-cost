@@ -250,6 +250,21 @@ test('A to B and back to A: the two histories of logins and the accounts\' notes
     }
 });
 
+test('a move where one side names no accounts keeps the other side\'s, whichever is newer', async () => {
+    const header = (dir: string) => decode(headerPath('pc'), fs.readFileSync(path.join(dir, ...headerPath('pc').split('/')), 'utf8')) as Record<string, unknown>;
+    const edit = (dir: string, more: Record<string, unknown>) =>
+        fs.writeFileSync(path.join(dir, ...headerPath('pc').split('/')), encode(headerPath('pc'), { ...header(dir), ...more }));
+    for (const [older, newer] of [[undefined, { aA: { name: 'A' } }], [{ aB: { name: 'B' } }, undefined]]) {
+        const a = tempDir(), b = tempDir();
+        await synced({ syncDir: b }, ['2026-09-01']);
+        edit(b, { updated: '2026-09-01T00:00:00.000Z', accounts: older });
+        const w = await synced({ syncDir: a }, ['2026-09-10']);
+        edit(a, { accounts: newer });
+        assert.equal((await set(w, 'syncDir', b)).code, 0);
+        assert.deepEqual(header(b).accounts, older ?? newer);
+    }
+});
+
 test('forget: this machine\'s name is refused in the configured folder however it is written: through a link, or in another case on macOS', async () => {
     const a = tempDir();
     const w = await synced({ syncDir: a });

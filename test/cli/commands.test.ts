@@ -234,6 +234,12 @@ test('status: the schedule and the hook installed only when they run this instal
     assert.ok(turkish.includes('✗ ' + tr.status.other) && turkish.includes('✗ ' + tr.status.no), turkish);
     schedule(w, { node, script: old });
     assert.ok((await cli(w, ['status', '--lang', 'tr'])).out.includes(`✗ cc-cost 2.0.0 çalıştırıyor (${path.join('~', 'old', 'cc-cost')})`));
+    // a script with no package.json above it: its own path
+    const bare = path.join(w.home, 'bare', 'cli.js');
+    fs.mkdirSync(path.dirname(bare));
+    fs.writeFileSync(bare, '');
+    schedule(w, { node, script: bare });
+    assert.equal((await shown())[0], `✗ runs another copy (${path.join('~', 'bare', 'cli.js')})`);
 });
 
 test('status on Windows: paths under USERPROFILE with ~', async () => {

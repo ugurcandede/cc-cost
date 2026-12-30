@@ -155,6 +155,15 @@ test('a range: From and To between the first and last day recorded; Apply sets i
     assert.equal(more().textContent, 'Dec 14');
 });
 
+test('the range form opened from All starts at the first day recorded', async () => {
+    page();
+    await click($$('.periods [role="radio"]')[4]);
+    assert.equal(views.at(-1)!.period, 'all');
+    await click(more());
+    await click(items()[2]);
+    assert.deepEqual(($$('.range-form input') as HTMLInputElement[]).map((i) => i.value), ['2026-11-28', '2026-12-20']);
+});
+
 test('the range form: Cancel and Escape close it and give the focus back to More, changing nothing; More closes it too', async () => {
     page();
     for (const close of [() => click($$('.range-actions button')[0]), () => key('Escape')]) {

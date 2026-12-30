@@ -192,6 +192,23 @@ test('setup: the current folder is offered first and kept with Enter; so is the 
     assert.deepEqual(saved(s), { remote: 'pi@host:data', lang: 'en', accounts: { [idOf('u.claude')]: { name: 'claude', plan: 'max5x' } }, setup: true });
 });
 
+test('setup: the server reached but its command failing: said without a hint', async () => {
+    const tar = 'tar: data: Cannot open';
+    const broken = async (): Promise<RunResult> => ({ status: 1, stdout: Buffer.alloc(0), stderr: tar });
+    const s = home({ '.claude': 'claude_max' }, { remote: 'pi@host:data' }, '');
+    const run = await drive(s, ['setup', '--no-schedule', '--no-hook', '--offline'], ['\r', '\r', '\r', '\r'], { deps: { runner: broken } });
+    assert.equal(run.err.split('\n')[0], fill(en.remoteFailed, { remote: 'pi@host:data', reason: tar }), run.err);
+});
+
+test('setup: the usage from before accounts kept apart: an earlier choice no longer known is dropped', async () => {
+    const w = home({ '.claude': 'claude_max' }, { unassigned: 'gone' });
+    fs.writeFileSync(path.join(w.data, 'test-host.json'), JSON.stringify({ host: 'test-host', days: { '2026-08-01': { 'claude-opus-5': [1, 0, 0, 0, 1, 1] } } }));
+    const r = await drive(w, ['setup', '--no-schedule', '--no-hook', '--offline'], ['\r', '\r', '\r', '\r', '\r']);
+    assert.equal(r.code, 0, r.shown + r.err);
+    assert.ok(r.shown.includes(fill(en.setup.unassignedIntro, { n: 1 })), r.shown);
+    assert.equal(saved(w).unassigned, undefined);
+});
+
 test('setup: a server typed: not an address, a port in the wrong place, unreachable with and without a hint, again, back, save anyway', async () => {
     const w = home({}, undefined, '');
     const probes: string[][] = [];
