@@ -535,6 +535,31 @@ code, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 .cell.q4 { background: var(--q4); }
 .cell.on { outline: 2px solid var(--ink); outline-offset: 1px; }
 .load-error { font-size: 13px; overflow-wrap: anywhere; }
+
+/* Motion (the owner's demo, 2026-12-30): decoration only, the page works the same without it. Only opacity and
+   position animate, and colours on hover. Each rule's reduced-motion form comes right after it: no lift, slide or rise,
+   at most a short fade; colours change as they do without it.
+   The menus and popovers fade in and lift 6 px as they open; they close at once (they unmount). */
+.more-menu, .lang-menu, .popover, .range-form { transition: opacity .14s ease-out, translate .14s ease-out; }
+@starting-style { .more-menu, .lang-menu, .popover, .range-form { opacity: 0; translate: 0 -6px; } }
+@media (prefers-reduced-motion: reduce) { .more-menu, .lang-menu, .popover, .range-form { translate: none; } }
+/* the sidebar over the page (a narrow window, a phone) slides in from the left */
+.side.overlay { animation: motion-slide .2s cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .side.overlay { animation: motion-fade .12s ease-out both; } }
+/* the sidebar's links and buttons change colour on hover */
+.side .side-nav a, .side .acct, .side .icon-btn, .side .icon-link { transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+/* the daily chart's tip fades in; while a day is hovered or focused, the other days step back */
+.daily .tip { animation: motion-fade .1s ease-out both; }
+.daily .day path { transition: opacity .12s ease-out; }
+.daily .plot:has(.day.on) .day:not(.on) path { opacity: .55; }
+/* the first opening (main.ts: intro): the bars rise from the baseline one after the other, 14 ms apart (main.ts takes
+   the class away after 1400 ms: the last bar starts by 880 ms, so a long period ends with the rest) */
+.daily.intro .day path { transform-box: fill-box; transform-origin: 50% 100%; animation: motion-grow .5s cubic-bezier(.2,.7,.2,1) both;
+  animation-delay: min(calc(var(--i, 0) * 14ms), 880ms); }
+@media (prefers-reduced-motion: reduce) { .daily.intro .day path { animation: none; } }
+@keyframes motion-fade { from { opacity: 0; } }
+@keyframes motion-slide { from { translate: -100% 0; } }
+@keyframes motion-grow { from { transform: scaleY(0); } }
 /* A phone (under 600 px, as main.ts asks): folded, the sidebar is a strip across the top, the logo and its button
    (sidebar.ts), above the page as it scrolls; opened, it lies over the page, and the strip's 57 px stay kept. The
    screen takes the full width, the controls a row of their own, the periods one menu (header.ts). The cards, the

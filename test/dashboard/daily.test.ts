@@ -281,3 +281,13 @@ test('below the minimum width the chart keeps its minimum, so no bar has a negat
     assert.equal($('svg')!.getAttribute('width'), String(MIN_WIDTH));
     assert.ok($$('g.day rect').every((r) => Number(r.getAttribute('width')) > 0));
 });
+
+test('the first opening: each day is numbered for the bars\' stagger, and the figure is marked only when the page asks', () => {
+    show();
+    assert.deepEqual($$('g.day').map((g) => g.style.getPropertyValue('--i')), ['0', '1', '2', '3']);
+    assert.equal($('.daily')!.className, 'daily');
+    show({ intro: true });
+    assert.equal($('.daily')!.className, 'daily intro');
+    show({ intro: false });
+    assert.equal($('.daily')!.className, 'daily');
+});

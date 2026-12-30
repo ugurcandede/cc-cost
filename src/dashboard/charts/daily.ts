@@ -28,6 +28,7 @@ export interface DailyProps {
     rows: PricedRow[]; // all the data's (Selection.data.rows), which the other splits' colors are counted over
     peak?: { d: string; ratio: number };
     empty: string; // what it says without usage
+    intro?: boolean; // the page's first opening: the bars rise (style.css)
     onSplit(split: Split): void;
 }
 
@@ -98,7 +99,8 @@ export function DailyChart(p: DailyProps) {
         });
         return h('g', {
             class: `day${hover === i ? ' on' : ''}`, 'data-cost': day.total, role: 'img', 'aria-label': `${label(day.d)}: ${usd(day.total)}`,
-            ...keys.bar(i),
+            // the bars' stagger as they rise
+            style: { '--i': i }, ...keys.bar(i),
         }, h('rect', { class: 'hit', x: AXIS + i * slot, y: 0, width: slot, height: HEIGHT }), segs);
     });
 
@@ -109,7 +111,7 @@ export function DailyChart(p: DailyProps) {
         return x > W - EDGE ? { right: '0px', transform: 'none' } : x < AXIS + EDGE ? { left: `${AXIS}px`, transform: 'none' } : { left: `${x}px` };
     };
     const tip = hover !== undefined && daily.days[hover]!;
-    return h('figure', { class: 'daily' }, caption,
+    return h('figure', { class: `daily${p.intro ? ' intro' : ''}` }, caption,
         h('div', { class: 'plot', onMouseLeave: keys.onMouseLeave },
             h('svg', { width: W, height: HEIGHT + TICKS, viewBox: `0 0 ${W} ${HEIGHT + TICKS}`, role: 'group', 'aria-label': t.ov.chartLabel },
                 h('defs', null, h('pattern', { id: 'daily-hatch', width: 4, height: 4, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' },
