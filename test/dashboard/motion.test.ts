@@ -114,8 +114,14 @@ test('a skipped transition, or an update that fails, leaves no rejection unhandl
     const listen = (e: unknown) => unhandled.push(e);
     process.on('unhandledRejection', listen);
     try {
-        // without View Transitions, an update that fails later
+        // without View Transitions, an update that fails later, or at once: run there and then, its throw kept in
         motionOf()('screen', () => Promise.reject(new Error('broken')));
+        let threw = false;
+        assert.doesNotThrow(() => motionOf()('screen', () => {
+            threw = true;
+            throw new Error('broken at once');
+        }));
+        assert.equal(threw, true, 'run synchronously');
         const started = transitions();
         const motion = motionOf();
         const ran: string[] = [];

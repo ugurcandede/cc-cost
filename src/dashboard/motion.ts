@@ -17,7 +17,7 @@ export function makeMotion(win: Window): Motion {
             return;
         }
         if (!('startViewTransition' in doc) || (kind !== 'theme' && win.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-            Promise.resolve(update()).catch(() => {});
+            (async () => update())().catch(() => {}); // run now; a failure, thrown or rejected, goes no further
             return;
         }
         const root = doc.documentElement;
