@@ -148,13 +148,26 @@ export interface Block {
 
 const WINDOW = 300; // minutes
 
+// A whole count shared in proportion to `weights`, in whole parts that add up to it: each part rounded down, then the
+// ones left over to the largest remainders (the earlier on a tie)
+function whole(total: number, weights: number[]): number[] {
+    const sum = weights.reduce((a, b) => a + b, 0);
+    const exact = weights.map((w) => (total * w) / sum);
+    const parts = exact.map(Math.floor);
+    const left = total - parts.reduce((a, b) => a + b, 0);
+    const order = parts.map((_, i) => i).sort((a, b) => exact[b]! - parts[b]! - (exact[a]! - parts[a]!) || a - b);
+    for (let k = 0; k < left; k++) parts[order[k]!]!++;
+    return parts;
+}
+
 // Claude's usage limits reset in 5-hour windows: the first call opens one, it closes 5 hours later, and the first call at
 // or after its end opens the next. Calls count by their minute (HourRow.um); a row from before 3.0 has none and counts
 // at the top of its local hour. A rejected five_hour limit with its reset time fixes the window it fell in: it ends at
 // the reset and began 5 hours before (a window opened by an earlier call is cut short there). Every account has its own
 // windows, found from all its rows and limits on every machine; `shown` (default: all of them) picks the rows and limits
 // the windows add up, and a window is listed when it holds one of those rows, or a hit and no call at all. A row whose
-// minutes fall in two windows is shared between them by its minutes. Sorted by start, then name.
+// minutes fall in two windows is shared between them by its minutes: its cost as it falls, its calls and tokens in whole
+// numbers that add up to the row's. Sorted by start, then name.
 export function blocksOf(hours: PricedHour[], limits: MachineLimit[], timezone: string, shown = { hours, limits }): Block[] {
     const clock = localClock(timezone);
     const minuteOf = (ts: string) => Math.floor(Date.parse(ts) / 6e4);
@@ -196,13 +209,14 @@ export function blocksOf(hours: PricedHour[], limits: MachineLimit[], timezone: 
                 busy.add(b);
             }
             if (!kept.has(h)) continue;
-            for (const [b, n] of minutes) {
-                const part = n / at.length;
-                b.cost += h.cost * part;
-                b.calls += (h.t[T.calls] ?? 0) * part;
-                b.tokens += (contextTokens(h.t) + (h.t[T.output] ?? 0)) * part;
+            const parts = [...minutes.values()];
+            const calls = whole(h.t[T.calls] ?? 0, parts), tokens = whole(contextTokens(h.t) + (h.t[T.output] ?? 0), parts);
+            [...minutes.keys()].forEach((b, i) => {
+                b.cost += (h.cost * parts[i]!) / at.length;
+                b.calls += calls[i]!;
+                b.tokens += tokens[i]!;
                 listed.add(b);
-            }
+            });
         }
         // a hit lists a window without any call (spent elsewhere, on claude.ai say); one with calls the filters hide stays out
         for (const l of shown.limits) {

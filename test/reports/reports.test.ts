@@ -532,3 +532,14 @@ test('blocks: no hours, no windows', () => {
     assert.deepEqual(r.rows, []);
     assert.deepEqual(r.foot, [en.col.total, '', 0, 0, 0, 0, '']);
 });
+
+test('blocks: a shared hour\'s calls and tokens stay whole in the table and the JSON', () => {
+    const um: [number, string][] = [];
+    for (const t of ['2026-09-10T13:10:00Z', '2026-09-10T13:45:00Z', '2026-09-10T13:55:00Z']) addMinute(um, Date.parse(t));
+    const first: [number, string][] = [];
+    addMinute(first, Date.parse('2026-09-10T08:52:00Z'));
+    const hours = [{ ...hour('2026-09-10', 8, 1), um: first }, { ...hour('2026-09-10', 13, 1, UNKNOWN, counters(1, { input: 1000, output: 1 })), um }];
+    const r = blocksReport(en, hours, [], { timezone: 'UTC', now: new Date('2026-09-11T00:00:00Z') });
+    assert.deepEqual(r.rows.map((x) => [x[0], x[2], x[3]]), [['2026-09-10 08:52', 2, 667], ['2026-09-10 13:55', 0, 334]]);
+    assert.deepEqual(r.foot!.slice(2, 4), [2, 1001]);
+});

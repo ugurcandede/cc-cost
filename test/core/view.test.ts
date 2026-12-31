@@ -683,11 +683,16 @@ test('windows: the owner\'s case, a window from 08:52 to 13:52 and the next from
     ]);
     // a call exactly at the end opens the next window
     assert.deepEqual(spans([calls(['2026-12-20 08:52']), calls(['2026-12-20 13:52'])]).map((b) => b[1]), ['2026-12-20 08:52', '2026-12-20 13:52']);
-    // a share that is not whole stays a fraction: one minute of three
-    const split = blocksOf([calls(['2026-12-20 08:52']), calls(['2026-12-20 13:10', '2026-12-20 13:45', '2026-12-20 13:55'], { cost: 1, t: counters(1) })], [], IST);
+    // an hour shared by its minutes: the cost as it falls, the calls and tokens whole, adding up to the hour's
+    const split = blocksOf([calls(['2026-12-20 08:52'], { t: counters(1) }),
+        calls(['2026-12-20 13:10', '2026-12-20 13:45', '2026-12-20 13:55'], { cost: 1, t: counters(1, { input: 1000, output: 1 }) })], [], IST);
     close(split[1]!.cost, 1 / 3);
-    close(split[1]!.calls, 1 / 3);
     close(split[0]!.cost + split[1]!.cost, 2);
+    assert.deepEqual(split.map((b) => [b.calls, b.tokens]), [[2, 667], [0, 334]], 'one call of three minutes: to the window with two; 1001 tokens: 667 + 334');
+    // two minutes, one each side, one call: the earlier window takes it
+    const tie = blocksOf([calls(['2026-12-20 08:52'], { t: counters(0) }), calls(['2026-12-20 13:45', '2026-12-20 13:55'], { t: counters(1) })], [], IST);
+    assert.deepEqual(tie.map((b) => b.calls), [1, 0]);
+    assert.ok(blocksOf(hours, [], IST).every((b) => Number.isInteger(b.calls) && Number.isInteger(b.tokens)));
 });
 
 test('windows: one account\'s minutes on every machine are joined, never added; another account has its own', () => {
