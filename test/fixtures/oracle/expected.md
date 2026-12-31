@@ -1,0 +1,210 @@
+# Expected answers, by hand
+
+The second derivation: every figure kind worked by hand from the fixture (README.md) and rates.md, to agree with
+`derive.mjs`. Money is in dollars; a token count times a rate in $/MTok is written as "tokens × rate" and divided by
+10⁶ at the end of each line. Each section names the meaning taken for the figure and where it comes from:
+**documented** (docs/*.md or the pricing page), **label** (the wording in src/i18n/en.ts read literally) or
+**assumed** (a reading of a label that the docs do not settle; a mismatch there may be the oracle's mistake).
+
+## 1. Calls
+
+Cost of a call = input × in + write 5m × w5 + write 1h × w1 + read × rd + output × out, plus $0.01 per web search
+(documented: pricing page, how-it-works "Costs").
+
+| Call | Rates | Arithmetic (millionths of a dollar) | Cost |
+|---|---|---|---|
+| c01 | Opus 5.5 | 3×4 + 12,000×8 + 850×20 = 12 + 96,000 + 17,000 | 0.113012 |
+| c02 | Opus 5.5 | 5×4 + 1,500×8 + 12,000×0.2 + 1,240×20 = 20 + 12,000 + 2,400 + 24,800 | 0.039220 |
+| c03 | Sonnet 5.5 | 40×2 + 8,000×4 + 20,000×0.1 + 2,100×10 = 80 + 32,000 + 2,000 + 21,000 | 0.055080 |
+| c04 | Sonnet 5.5 | 12×2 + 2,000×4 + 28,000×0.1 + 1,600×10 = 24 + 8,000 + 2,800 + 16,000 | 0.026824 |
+| c05 | Haiku 5.5, prompt 12,000 | 2,000×0.1 + 6,000×0.2 + 4,000×0.01 + 700×0.5 = 200 + 1,200 + 40 + 350 | 0.001790 |
+| c06 | Haiku 5.5 | 500×0.1 + 1,000×0.2 + 9,000×0.01 + 450×0.5 = 50 + 200 + 90 + 225 | 0.000565 |
+| c07 | Opus 5.5 | 10×4 + 30,000×8 + 3,000×20 = 40 + 240,000 + 60,000 | 0.300040 |
+| c08 | Opus 5.5 | 8×4 + 2,000×8 + 30,000×0.2 + 2,500×20 = 32 + 16,000 + 6,000 + 50,000 | 0.072032 |
+| c09 | Opus 5.5 | 6×4 + 1,000×8 + 32,000×0.2 + 1,800×20 = 24 + 8,000 + 6,400 + 36,000 | 0.050424 |
+| c10 | Opus 5.5 | 4×4 + 500×8 + 33,000×0.2 + 900×20 = 16 + 4,000 + 6,600 + 18,000 | 0.028616 |
+| c11 | Opus 5.5 | 20×4 + 40,000×8 + 4,000×20 = 80 + 320,000 + 80,000 | 0.400080 |
+| c12 | Opus 5.5 | 15×4 + 5,000×8 + 40,000×0.2 + 3,500×20 = 60 + 40,000 + 8,000 + 70,000 | 0.118060 |
+| c13 | Opus 5.5 | 12×4 + 3,000×8 + 45,000×0.2 + 2,200×20 = 48 + 24,000 + 9,000 + 44,000 | 0.077048 |
+| c14 | Sonnet 5.5 | 30×2 + 50,000×4 + 2,800×10 = 60 + 200,000 + 28,000 | 0.228060 |
+| c15 | Sonnet 5.5 | 10×2 + 4,000×4 + 50,000×0.1 + 1,900×10 = 20 + 16,000 + 5,000 + 19,000 | 0.040020 |
+| c16 | Opus 5.5 **fast** | 50×8 + 10,000×16 + 20,000×0.4 + 1,500×40 = 400 + 160,000 + 8,000 + 60,000 | 0.228400 |
+| c17 | Opus 5.5, legacy counter = 5m | 25×4 + 6,000×**5** + 30,000×0.2 + 1,100×20 = 100 + 30,000 + 6,000 + 22,000 | 0.058100 |
+| c18 | Opus 5.5, the 1,350-output copy | 9×4 + 2,500×8 + 36,000×0.2 + 1,350×20 = 36 + 20,000 + 7,200 + 27,000 | 0.054236 |
+| c19 | Opus 5.5, the first copy (read 38,000) | 7×4 + 1,200×8 + 38,000×0.2 + 700×20 = 28 + 9,600 + 7,600 + 14,000 (the second copy would be 31,428) | 0.031228 |
+| c20 | Haiku 5.5 | 300×0.1 + 40×0.5 = 30 + 20 | 0.000050 |
+| c21 | Opus 5.5 | 40×4 + 25,000×8 + 2,600×20 = 160 + 200,000 + 52,000 | 0.252160 |
+| c22 | Opus 5.5 | 18×4 + 3,000×8 + 25,000×0.2 + 3,130×20 = 72 + 24,000 + 5,000 + 62,600 | 0.091672 |
+| c23 | Opus 5.5, prompt 522,011 | 11×4 + 2,000×8 + 520,000×0.2 + 1,400×20 = 44 + 16,000 + 104,000 + 28,000 | 0.148044 |
+| c24 | Opus 5.5 | 9×4 + 1,500×8 + 30,000×0.2 + 2,000×20 = 36 + 12,000 + 6,000 + 40,000 | 0.058036 |
+| c25 | Haiku 5.5, prompt 4,000 + 6,000 + 90,000 = **100,000**: not over | 4,000×0.1 + 6,000×0.2 + 90,000×0.01 + 1,200×0.5 = 400 + 1,200 + 900 + 600 | 0.003100 |
+| c26 | Haiku 5.5, prompt **100,001**: long-prompt rates | 1×0.5 + 10,000×1 + 90,000×0.05 + 900×2.5 = 0.5 + 10,000 + 4,500 + 2,250 | 0.0167505 |
+| c27 | Haiku 5.5, prompt 240,000: long-prompt rates | 2,000×0.5 + 8,000×1 + 230,000×0.05 + 2,500×2.5 = 1,000 + 8,000 + 11,500 + 6,250 | 0.026750 |
+| c28 | Sonnet 5.5 | 20×2 + 20,000×4 + 1,800×10 = 40 + 80,000 + 18,000 | 0.098040 |
+| c29 | Sonnet 5.5 | 25×2 + 15,000×4 + 1,300×10 = 50 + 60,000 + 13,000 | 0.073050 |
+| c30 | Sonnet 5.5 | 10×2 + 1,000×4 + 15,000×0.1 + 1,700×10 = 20 + 4,000 + 1,500 + 17,000 | 0.022520 |
+| c31 | Sonnet 5.5 | 30×2 + 12,000×4 + 1,500×10 = 60 + 48,000 + 15,000 | 0.063060 |
+| c32 | Sonnet 5.5 | 12×2 + 1,000×4 + 12,000×0.1 + 900×10 = 24 + 4,000 + 1,200 + 9,000 | 0.014224 |
+| c33 | Sonnet 5.5 | 8×2 + 700×4 + 13,000×0.1 + 650×10 = 16 + 2,800 + 1,300 + 6,500 | 0.010616 |
+| c34 | Sonnet 5.5 | 6×2 + 500×4 + 13,700×0.1 + 1,100×10 = 12 + 2,000 + 1,370 + 11,000 | 0.014382 |
+| c35 | Opus 5.5 + 3 searches | 1,200×4 + 9,000×8 + 2,200×20 = 4,800 + 72,000 + 44,000 → 0.1208 + 3 × 0.01 | 0.150800 |
+| c36 | Opus 5.5, 2 fetches unpriced | 8,000×4 + 1,000×8 + 9,000×0.2 + 900×20 = 32,000 + 8,000 + 1,800 + 18,000 | 0.059800 |
+| c37 | Haiku 5.5, 5m write | 600×0.1 + 2,000×0.125 + 300×0.5 = 60 + 250 + 150 | 0.000460 |
+| c38 | Sonnet 5.5 | 22×2 + 9,000×4 + 1,250×10 = 44 + 36,000 + 12,500 | 0.048544 |
+| c39 | Sonnet 5.5 | 9×2 + 600×4 + 9,000×0.1 + 800×10 = 18 + 2,400 + 900 + 8,000 | 0.011318 |
+
+Duplicates (documented: "keeps the copy with the most output tokens"; on a tie the first, per test/scan): desk has 28
+assistant lines with usage and keeps 24 calls (4 duplicate lines: c18's two partials, c19's second copy, the copy of
+c17 in de5c0009); laptop 15 lines, 15 calls, 0 duplicates.
+
+## 2. Accounts
+
+Documented (how-it-works "Accounts"): the transcript's owner record, a file without one takes its session's owner
+recorded elsewhere, then the folder's login history (on a first sync it starts at the folder's earliest call with the
+current login), then the stored account (none on a first sync), then the folder's current login.
+
+- c05, c06: their subagent file has no owner record; the main file of de5c0002 has Personal's → Personal.
+- c11–c13 come after Personal's owner record, c14–c15 after Work's (a call takes the owner record before it) → the
+  session splits: Personal 0.595188, Work 0.268080.
+- c16–c19: no owner record for de5c0005 anywhere → desk `claude`'s login, Work.
+- Totals: Personal = 0.152232 (Oct 10) + 0.084259 (Oct 20) + 0.300040 + 0.151072 (Oct 24–25) + 0.595188 (Nov 2) =
+  **1.282791**. Work on desk = 0.268080 + 0.371964 (Nov 9) + 0.000050 + 0.252160 + 0.091672 + 0.148044 + 0.058036 =
+  **1.190006**; Work on laptop = 0.0466005 (c25–c27) + 0.098040 + 0.073050 + 0.022520 + 0.063060 + 0.014224 +
+  0.010616 + 0.014382 = **0.3424925**; Work = **1.5324985**. Club = 0.1508 + 0.0598 + 0.00046 + 0.048544 + 0.011318 =
+  **0.270922**.
+- Grand total = 1.282791 + 1.5324985 + 0.270922 = **3.0862115**, 39 calls, 2 machines (desk 2.472797, 24 calls;
+  laptop 0.6134145, 15 calls).
+
+## 3. Days, weeks, months (documented: local midnight in the configured zone; weeks start on Monday)
+
+- Oct 24 holds only c07 (23:30 CEST) = 0.300040; Oct 25 holds c08 (00:30 CEST), c09, c10 = 0.072032 + 0.050424 +
+  0.028616 = **0.151072**, 3 calls.
+- Nov 11 holds only c29 (23:40 CET) = 0.073050; c30 (00:10 CET) is Nov 12's.
+- Nov 12 = c20…c24 (desk) + c30…c34 + c38, c39 (laptop) = 0.000050 + 0.252160 + 0.091672 + 0.148044 + 0.058036 +
+  0.022520 + 0.063060 + 0.014224 + 0.010616 + 0.014382 + 0.048544 + 0.011318 = **0.734626**, 12 calls.
+- Week of Mon Oct 19: Oct 20 + Oct 24 + Oct 25 = 0.084259 + 0.300040 + 0.151072 = **0.535371**, 8 calls.
+- October = 0.152232 + 0.535371 + 0.1446405 (Oct 30) = **0.8322435**; November = 3.0862115 − 0.8322435 = **2.253968**.
+- `--breakdown` rows are the same sums per day and model.
+
+## 4. Models (documented: fast mode shows as `<model>-fast`)
+
+- claude-opus-5-5-fast = c16 = **0.228400**, 1 call.
+- claude-haiku-5-5 = c05 + c06 + c20 + c25 + c26 + c27 + c37 = 0.001790 + 0.000565 + 0.000050 + 0.003100 + 0.0167505 +
+  0.026750 + 0.000460 = **0.0494655**, 7 calls. Share = 0.0494655 / 3.0862115 = **1.60%**.
+- Tokens per model are sums of the calls' columns (opus-5-5 input 9,402, write 5m 6,000 (c17), write 1h 140,200, read
+  880,000, output 35,370).
+
+## 5. Projects, sessions, agents, skills, MCP (documented: project = folder name; subagent type, else `main`)
+
+- `api` = de5c0001 + de5c0002 + de5c0004 + de5c0006 + de5c0007 + c1ab0002 = 0.152232 + 0.084259 + 0.863268 + 0.549912
+  + 0.000050 + 0.059862 = **1.709583**, 18 calls, across both machines.
+- Session de5c0004: 5 calls, 0.863268, first 08:40 UTC, last 12:10 UTC (210 minutes), largest prompt 54,010 (c15),
+  average prompt (40,020 + 45,015 + 48,012 + 50,030 + 54,010) / 5 = **47,417.4**. Listed by its first 8 characters.
+- Agents: `Explore` = c05 + c06 = **0.002355**, 2 calls; `main` = the other 37 (the background call c20 has no
+  subagent type, so it is `main`).
+- Skills: `code-review` = c03 = 0.055080, 1 call. MCP: `github` = c04 = 0.026824, 1 call.
+
+## 6. Insights
+
+- Calls 39; per call 3.0862115 / 39 = **0.0791336**; active days 10 of **34** calendar days (Oct 10 … Nov 12, today
+  included; *assumed*: the range runs from the first recorded day to today).
+- Prompt tokens (label "Average context", "prompt tokens came from cache"; the context of a call is its prompt, as the
+  long-prompt rule counts it): input 19,087 + write 5m 8,000 + write 1h 305,000 + read 1,483,700 = 1,815,787.
+  Average context = 1,815,787 / 39 = **46,558.6**; largest **522,011** (c23). Hit ratio = 1,483,700 / 1,815,787 =
+  **81.7%**.
+- What drives cost (label `item`): cache read 0.2171, cache write 1.82765, output 0.971245, uncached input 0.040217,
+  web search 0.03 (3 searches × $0.01). Cache reads = 0.2171 / 3.0862115 = **7.0%** of cost; writes **59.2%**; the
+  1-hour tier is 1.7974 of the 1.82765 written (*assumed*: "1-hour tier" names its cost).
+- Context buckets (label: under 50K, 50K–200K, 200K–500K, 500K and over, by prompt): 33 / 4 / 1 / 1 calls (50K–200K:
+  c15 54,010, c25 100,000, c26 100,001, c14 50,030; 200K–500K: c27; 500K+: c23).
+- Thinking = (300 + 1,200) / 62,360 output = **2.4%**.
+- Busiest weekday / hour (*assumed*: by cost, as the page's heat map): Monday; hour 09 (c11 at 08:40 UTC = 09:40 CET,
+  0.400080 alone beats every other hour).
+- Rate limits: 2 hits (a 5-hour limit, a weekly limit), the last on Nov 6 at 15:50 UTC.
+- The same tokens on another model (*assumed*: every token at that model's ordinary rates, no fast or long-prompt
+  price, web searches kept): on Sonnet 5.5 = (19,087×2 + 8,000×2.5 + 305,000×4 + 1,483,700×0.1 + 62,360×10) / 10⁶ +
+  0.03 = (38,174 + 20,000 + 1,220,000 + 148,370 + 623,600) / 10⁶ + 0.03 = **2.080144**.
+- Without the cache (label "reading the same input would have cost {cost} more"; *assumed*: cache reads at the call's
+  input rate instead of its read rate): Opus 880,000 × (4 − 0.2) = 3.344; Sonnet 160,700 × 1.9 = 0.30533; Opus fast
+  20,000 × 7.6 = 0.152; Haiku ordinary 103,000 × 0.09 = 0.00927; Haiku long-prompt 320,000 × 0.45 = 0.144 → **3.9546**.
+
+## 7. Plans (`plan`, the Limits screen)
+
+*Assumed* throughout: a month's days are its days inside the range (first recorded day … today); "per 30 days" =
+cost / days × 30; a plan multiple = that / the plan's monthly price.
+
+- October: 0.8322435 over Oct 10–31 = 22 days → per 30 days 1.134877; × Max 5x = 0.0113. November: 2.253968 over
+  12 days → **5.634919**; × Pro = 0.2817, × Max 5x = 0.0563, × Team Premium = 0.0451. Hits: October 0, November 2.
+- Per account over 34 days: Personal 1.282791 / 34 × 30 / 100 = **0.011319**; Work 1.5324985 / 34 × 30 / 125 =
+  0.010818; Club sponsored (no multiple, named under it).
+- Together: 2 paid plans, $225/month; (1.282791 + 1.5324985) / 34 × 30 / 225 = **0.011040**.
+
+## 8. 5-hour windows (the rules of Task 1, see README)
+
+UTC minutes; per account across machines; background calls count; start at the first call's minute, 300 minutes,
+the next at the first call at or after the end; a rejected five_hour hit fixes its window to resetsAt − 5 h … resetsAt.
+
+| Account | Window (local) | Calls | Cost |
+|---|---|---|---|
+| Personal | Oct 10 12:15 – 17:15 | c01 c02 | 0.152232 |
+| Personal | Oct 20 10:05 – 15:05 | c03–c06 | 0.084259 |
+| Personal | Oct 24 23:30 CEST – Oct 25 03:30 CET (5 hours across the DST change) | c07–c10 | 0.451112 |
+| Personal | Nov 2 09:00 – 14:00 (from the hit's resetsAt 13:00 UTC; the calls alone give 09:40 – 14:40) | c11–c13 | 0.595188 |
+| Work | Oct 30 10:00 – 15:00 | c25–c28 | 0.1446405 |
+| Work | Nov 2 12:45 – 17:45 | c14 c15 | 0.268080 |
+| Club | Nov 6 16:00 – 21:00 | c35–c37 | 0.211060 |
+| Work | Nov 9 14:00 – 19:00 | c16–c19 | 0.371964 |
+| Work | Nov 11 23:40 – Nov 12 04:40 | c29 c30 | 0.095570 |
+| Work | Nov 12 08:52 – 13:52 (c20 at 07:52:10 UTC opens it) | c20 c21 c22 c31 c23 c32 | 0.569210 |
+| Work | Nov 12 13:52 – 18:52, **open, 3h 32m left** (c33 at 12:52:30 UTC is the minute the last one ended) | c33 c24 c34 | 0.083034 |
+| Club | Nov 12 14:05 – 19:05, **open, 3h 45m left** | c38 c39 | 0.059862 |
+
+Work's 08:52 window = 0.000050 + 0.252160 + 0.091672 + 0.063060 + 0.148044 + 0.014224 = 0.569210. Its open window =
+0.010616 + 0.058036 + 0.014382 = 0.083034; 18:52 − 15:20 = 3 h 32 m. Without the background call the window would start
+at 08:05 UTC and c33 would not open a new one.
+
+## 9. The page (labels in src/i18n/en.ts `dash`)
+
+Periods count calendar days up to today, today included (label "7 days", "30 days", "This month"; how-it-works: "The
+dashboard counts its periods and ranges in the browser's time zone"):
+
+| Period | Days | Total | Calls | Active days |
+|---|---|---|---|---|
+| Today | Nov 12 | 0.734626 | 12 | 1 |
+| 7 days | Nov 6 – 12 | 1.390700 | 20 | 4 |
+| 30 days | Oct 14 – Nov 12 | 2.9339795 | 37 | 9 |
+| This month | Nov 1 – 12 | 2.253968 | 25 | 5 |
+| All | Oct 10 – Nov 12 (34) | 3.0862115 | 39 | 10 |
+
+30 days = all − Oct 10 = 3.0862115 − 0.152232 = 2.9339795.
+
+- Daily average (*assumed*: total / days of the period): 30 days 2.9339795 / 30 = **0.0977993**.
+- Per workday (*assumed*: total / Monday-to-Friday days in the period): Oct 14 (Wed) … Nov 12 (Thu) has 22 → **0.133363**.
+- Month-end estimate (*assumed*: this month so far + daily average × the days of the month after today): 30 days:
+  2.253968 + 0.0977993 × 18 = **4.014356**; This month: 2.253968 / 12 × 30 = **5.634919**.
+- Against the days before (label "Against the {n} days before"; *assumed*: the n days just before the period): 30 days
+  against Sep 14 – Oct 13 = 0.152232 (Oct 10) → (2.9339795 − 0.152232) / 0.152232 = **+1827.3%**; This month against
+  Oct 20 – 31 = 0.084259 + 0.300040 + 0.151072 + 0.1446405 = 0.6800115 → **+231.5%**.
+- Cost per call (label "{cost} per call"): 30 days 2.9339795 / 37 = 0.0792968.
+- Cache breakdown (label `dash`: Cache read, Cache write, Output, Uncached input, Web search): each token type's cost
+  and share of the total, as in §6, for the period.
+- Plan multiple (label "Over 30 days at this pace, the API equivalent is {x}× what you pay"; *assumed*: the paid
+  accounts' cost / days × 30 / their prices together; sponsored seats out): 30 days, Personal 1.130559 + Work
+  1.5324985 = 2.6630575 / 30 × 30 / 225 = **0.011836**.
+- Daily chart: one bar per day of the period, the day's total; split by model, account, project or machine, each
+  part the day's sum for it (§3).
+- Tables: §4, §5 restricted to the period; share = cost / the period's total.
+- Sidebar account cards (*assumed*: the account's cost in the period, its share of the period's total, its multiple as
+  above with its own price): 30 days, Personal 1.130559 (38.5%), Work 1.5324985 (52.2%), Club 0.270922 (9.2%).
+- Right now: Work 3h 32m left, 0.083034 in the block; Club 3h 45m left, 0.059862.
+- Today's blocks (*assumed*: windows that overlap today's local day): Work 23:40 (yesterday) – 04:40, 08:52 – 13:52,
+  13:52 – 18:52 (open); Club 14:05 – 19:05 (open).
+- Busiest hours (label "Cost by weekday and hour"): 30 days, the costliest cell is Monday 09 (c11, 0.400080); then
+  Monday 14 (c16 c17 c18 = 0.228400 + 0.058100 + 0.054236 = 0.340736), Saturday 23 (c07, 0.300040).
+- Limit hits: 30 days, Personal's 5-hour limit on Nov 2 at 12:30 CET on desk, Club's weekly limit on Nov 6 at 16:50
+  CET on laptop.
+- Data card: last sync today 15:00 (laptop's), desk 14:10; records cover Oct 10 – Nov 12.
+- Account Work picked, 30 days: 1.5324985, 21 calls; its multiple against Team Premium alone: 1.5324985 / 30 × 30 / 125
+  = 0.012260.
+- Model filter `opus`, 30 days: every Opus 5.5 call and the fast one minus c01 c02 (Oct 10): 2.102608 + 0.228400 −
+  0.152232 = **2.178776**, 17 calls.

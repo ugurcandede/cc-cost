@@ -1,0 +1,7 @@
+{
+  "oauthAccount": {
+    "accountUuid": "00000000-0000-4000-8000-000000000163",
+    "organizationUuid": "00000000-0000-4000-8000-000000000179",
+    "organizationType": "claude_pro"
+  }
+}

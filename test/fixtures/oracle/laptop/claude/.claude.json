@@ -1,0 +1,8 @@
+{
+  "oauthAccount": {
+    "accountUuid": "00000000-0000-4000-8000-000000000162",
+    "organizationUuid": "00000000-0000-4000-8000-000000000178",
+    "organizationType": "claude_team",
+    "userRateLimitTier": "default_claude_max_5x"
+  }
+}
