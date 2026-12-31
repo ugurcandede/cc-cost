@@ -6,7 +6,7 @@ import { scan } from '../../src/scan/scan.ts';
 import { PROJECT, call, claudeDir, route } from './transcripts.ts';
 import { anonymous } from '../../src/scan/project.ts';
 import { T } from '../../src/core/types.ts';
-import { priceRows } from '../../src/core/aggregate.ts';
+import { addMinute, minutesOf, priceRows } from '../../src/core/aggregate.ts';
 import { BUNDLED, tierThresholds } from '../../src/core/pricing.ts';
 
 const opts = { timezone: 'Europe/Istanbul', anonymize: false, thresholds: {} };
@@ -226,14 +226,14 @@ test('geography: a region is kept, global and not_available are not', async () =
     assert.ok(!('g' in rows[1]!));
 });
 
-test('two calls differing only in branch are two rows; hours never carry the new fields', async () => {
+test('two calls differing only in branch are two rows; hours never carry the new fields but their minutes', async () => {
     const dir = claudeDir({
         'a.jsonl': [route('login'), call('1', { gitBranch: 'main', attributionPlugin: 'p' }, { inference_geo: 'us' }), call('2', { gitBranch: 'dev', attributionPlugin: 'p' }, { inference_geo: 'us' })],
     });
     const r = await scan([dir], opts);
     assert.deepEqual(r.rows.map((row) => row.br), ['main', 'dev']);
     assert.equal(r.hourly.length, 1);
-    assert.deepEqual(Object.keys(r.hourly[0]!).sort(), ['d', 'h', 'm', 't']);
+    assert.deepEqual(Object.keys(r.hourly[0]!).sort(), ['d', 'h', 'm', 't', 'um']);
 });
 
 test('credential from the route record before the call', async () => {
@@ -374,4 +374,28 @@ test('tier split: hi comes from the kept copy only, in either file order', async
         assert.deepEqual(r.rows[0]!.hi, kept);
         assert.deepEqual(r.hourly[0]!.hi, kept);
     }
+});
+
+test('minutes: an hour row holds the UTC minutes of its calls, by account; two UTC hours when a local hour spans them', async () => {
+    const um = (...iso: string[]) => {
+        const set: [number, string][] = [];
+        for (const t of iso) addMinute(set, Date.parse(t));
+        return set;
+    };
+    const dir = claudeDir({
+        'a.jsonl': [
+            call('1', { timestamp: '2026-09-10T10:52:10.000Z' }), call('2', { timestamp: '2026-09-10T10:05:00.000Z' }),
+            call('3', { timestamp: '2026-09-10T10:52:50.000Z' }), call('3', { timestamp: '2026-09-10T10:53:00.000Z' }, { output_tokens: 1 }), // a partial copy
+        ],
+    });
+    const r = await scan([dir], opts);
+    assert.deepEqual(r.hourly.map((h) => [h.h, h.um]), [[13, um('2026-09-10T10:05:00Z', '2026-09-10T10:52:00Z')]]);
+    // UTC+5:30: 15:15 and 15:45 local are 09:45 and 10:15 UTC
+    const half = await scan([claudeDir({ 'a.jsonl': [call('1', { timestamp: '2026-09-10T10:15:00.000Z' }), call('2', { timestamp: '2026-09-10T09:45:00.000Z' })] })], { ...opts, timezone: 'Asia/Kolkata' });
+    assert.deepEqual(half.hourly.map((h) => [h.h, h.um]), [[15, um('2026-09-10T09:45:00Z', '2026-09-10T10:15:00Z')]]);
+    assert.equal(half.hourly[0]!.um!.length, 2);
+    // the clocks go back at 03:00 in Berlin on 25 October: 02:30 comes twice, at 00:30 and 01:30 UTC
+    const back = await scan([claudeDir({ 'a.jsonl': [call('1', { timestamp: '2026-10-25T00:30:00.000Z' }), call('2', { timestamp: '2026-10-25T01:30:00.000Z' })] })], { ...opts, timezone: 'Europe/Berlin' });
+    assert.deepEqual(back.hourly.map((h) => [h.d, h.h, h.um!.length]), [['2026-10-25', 2, 2]]);
+    assert.deepEqual(minutesOf(back.hourly[0]!.um!).map((m) => new Date(m * 6e4).toISOString()), ['2026-10-25T00:30:00.000Z', '2026-10-25T01:30:00.000Z']);
 });

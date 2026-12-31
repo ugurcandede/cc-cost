@@ -9,7 +9,7 @@ import { usd } from '../../src/dashboard/format.ts';
 import { textsOf, type Lang } from '../../src/dashboard/i18n.ts';
 import type { Loaded } from '../../src/dashboard/load.ts';
 import { NARROW, Overview, WIDE } from '../../src/dashboard/screens/overview.ts';
-import { daysBetween } from '../../src/core/aggregate.ts';
+import { addMinute, daysBetween } from '../../src/core/aggregate.ts';
 import { texts as texts_ } from '../../src/i18n/index.ts';
 import { periodJson } from '../../src/reports/reports.ts';
 import { close, dom, tick } from './fixture.ts';
@@ -104,6 +104,14 @@ test('right now: today\'s spend and each open 5-hour block, with the time left',
     // at 16:00 the window has closed
     show(sel('30d', {}, new Date('2026-12-20T13:00:00Z')));
     assert.equal(text('.now .muted:last-child'), 'No 5-hour block open');
+});
+
+test('right now: the time left to the minute, from the minute of the first call', () => {
+    const um: [number, string][] = [];
+    addMinute(um, Date.parse('2026-12-20T05:52:00Z')); // 08:52 in Istanbul
+    const data = viewData([{ ...mac, hourly: [{ ...hour('2026-12-20', 8, 'claude-opus-5-5', 'acc-w'), um }], limits: [] }], TABLE);
+    show(sel('30d', {}, new Date('2026-12-20T06:15:00Z'), data)); // 09:15
+    assert.equal(text('.block strong'), '4h 37m');
 });
 
 test('right now: a project filter leaves the 5-hour blocks whole, and says so as the terminal does', () => {

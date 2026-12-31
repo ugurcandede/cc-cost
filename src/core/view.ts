@@ -2,7 +2,7 @@
 // and the terminal compute with this same code. No node: imports.
 
 import {
-    agentOf, applyFilter, applyHourFilter, avgContext, bucketsOf, byCost, cacheHitRatio, contextTokens, costOf as priceOf, daysBetween, groupBy, localClock,
+    agentOf, applyFilter, applyHourFilter, avgContext, bucketsOf, byCost, cacheHitRatio, contextTokens, costOf as priceOf, daysBetween, groupBy, localClock, minutesOf,
     modelLabel, priceRows, repriceAs, totals, type Account, type MachineLimit, type PricedHour, type PricedRow, type Totals,
 } from './aggregate.ts';
 import { PLANS, planPrice } from './plans.ts';
@@ -112,66 +112,116 @@ export type PlanFigures = ReturnType<typeof planFigures>;
 
 // ---------- 5-hour blocks
 
+type Clock = ReturnType<typeof localClock>;
 // Hours on one count of local wall-clock hours
 export const hourIndex = (d: string, h: number) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10), h) / 36e5;
-// "YYYY-MM-DD HH:00" of an hour index
-export const hourLabel = (i: number) => new Date(i * 36e5).toISOString().slice(0, 13).replace('T', ' ') + ':00';
+// A UTC epoch minute in minutes on that count
+const wallMinute = (clock: Clock, minute: number) => {
+    const k = clock(new Date(minute * 6e4).toISOString());
+    return hourIndex(k.d, k.h) * 60 + k.min;
+};
 // Now on the same count, with the minutes
-export const nowIndex = (now: Date, timezone: string) => {
-    const k = localClock(timezone)(now.toISOString());
-    return hourIndex(k.d, k.h) + k.min / 60;
+export const nowIndex = (now: Date, timezone: string) => wallMinute(localClock(timezone), now.getTime() / 6e4) / 60;
+// Local "YYYY-MM-DD HH:MM" of a UTC epoch minute
+export const minuteLabel = (clock: Clock, minute: number) => {
+    const k = clock(new Date(minute * 6e4).toISOString());
+    return `${k.d} ${String(k.h).padStart(2, '0')}:${String(k.min).padStart(2, '0')}`;
+};
+// The UTC epoch minute at which a local hour starts (the second look settles an hour next to a clock change)
+const hourStart = (clock: Clock, d: string, h: number) => {
+    const local = hourIndex(d, h) * 60;
+    const offset = (at: number) => wallMinute(clock, at) - at;
+    const first = local - offset(local);
+    return local - offset(first);
 };
 
 export interface Block {
     account: string;
     name: string;
-    start: number; // hour index; the window lasts 5 hours
+    start: number; // UTC epoch minute (epoch ms / 60,000)
+    end: number; // start + 5 hours, or earlier when Claude's reset time shows the next window began sooner
     cost: number;
     calls: number;
     tokens: number;
     hits: number;
 }
 
-// Claude's usage limits reset in 5-hour windows that start with the first message. With hourly data a window starts at
-// the top of its first active hour, and the next activity after it closes opens a new one. Every account has its own
-// windows and its own limits, so each gets its own timeline. Sorted by start, then name.
-export function blocksOf(hours: PricedHour[], limits: MachineLimit[], timezone: string): Block[] {
+const WINDOW = 300; // minutes
+
+// Claude's usage limits reset in 5-hour windows: the first call opens one, it closes 5 hours later, and the first call at
+// or after its end opens the next. Calls count by their minute (HourRow.um); a row from before 3.0 has none and counts
+// at the top of its local hour. A rejected five_hour limit with its reset time fixes the window it fell in: it ends at
+// the reset and began 5 hours before (a window opened by an earlier call is cut short there). Every account has its own
+// windows, found from all its rows and limits on every machine; `shown` (default: all of them) picks the rows and limits
+// the windows add up, and a window is listed when it holds one of those rows, or a hit and no call at all. A row whose
+// minutes fall in two windows is shared between them by its minutes. Sorted by start, then name.
+export function blocksOf(hours: PricedHour[], limits: MachineLimit[], timezone: string, shown = { hours, limits }): Block[] {
     const clock = localClock(timezone);
+    const minuteOf = (ts: string) => Math.floor(Date.parse(ts) / 6e4);
+    const kept = new Set(shown.hours);
     const blocks: Block[] = [];
     for (const account of new Set(hours.map((h) => h.account))) {
-        const own = hours.filter((h) => h.account === account);
-        const byHour = new Map<number, { cost: number; calls: number; tokens: number }>();
-        for (const h of own) {
-            const k = hourIndex(h.d, h.h);
-            const acc = byHour.get(k) ?? { cost: 0, calls: 0, tokens: 0 };
-            acc.cost += h.cost;
-            acc.calls += h.t[T.calls] ?? 0;
-            acc.tokens += contextTokens(h.t) + (h.t[T.output] ?? 0);
-            byHour.set(k, acc);
-        }
+        const own = hours.filter((h) => h.account === account).map((h) => ({ h, at: h.um ? minutesOf(h.um) : [hourStart(clock, h.d, h.h)] }));
+        // Claude's reset times, each with the moment its limit was hit, which lies in the 5 hours before it
+        const resets = limits
+            .filter((l) => l.account === account && l.status === 'rejected' && l.type === 'five_hour' && l.resetsAt !== undefined)
+            .map((l) => ({ end: l.resetsAt! / 60, at: minuteOf(l.ts) }))
+            .filter((r) => r.at >= r.end - WINDOW && r.at < r.end);
         const mine: Block[] = [];
-        for (const k of [...byHour.keys()].sort((a, b) => a - b)) {
-            let b = mine[mine.length - 1];
-            if (!b || k >= b.start + 5) mine.push((b = { account, name: own[0]!.accountName, start: k, cost: 0, calls: 0, tokens: 0, hits: 0 }));
-            const v = byHour.get(k)!;
-            b.cost += v.cost;
-            b.calls += v.calls;
-            b.tokens += v.tokens;
+        for (const m of [...new Set([...own.flatMap((x) => x.at), ...resets.map((r) => r.at)])].sort((a, b) => a - b)) {
+            const last = mine[mine.length - 1];
+            if (last && m < last.end) continue;
+            const reset = resets.find((r) => m >= r.end - WINDOW && m < r.end);
+            const start = reset ? reset.end - WINDOW : m;
+            if (last && last.end > start) last.end = start;
+            mine.push({ account, name: own[0]!.h.accountName, start, end: start + WINDOW, cost: 0, calls: 0, tokens: 0, hits: 0 });
         }
-        for (const l of limits) {
+        // the last window starting at or before a minute: the one that holds it (by halves, for years of windows)
+        const holding = (m: number) => {
+            let lo = 0, hi = mine.length - 1;
+            while (lo < hi) {
+                const mid = (lo + hi + 1) >> 1;
+                if (mine[mid]!.start <= m) lo = mid;
+                else hi = mid - 1;
+            }
+            return mine[lo]!;
+        };
+        const busy = new Set<Block>(), listed = new Set<Block>();
+        for (const { h, at } of own) {
+            const minutes = new Map<Block, number>();
+            for (const m of at) {
+                const b = holding(m);
+                minutes.set(b, (minutes.get(b) ?? 0) + 1);
+                busy.add(b);
+            }
+            if (!kept.has(h)) continue;
+            for (const [b, n] of minutes) {
+                const part = n / at.length;
+                b.cost += h.cost * part;
+                b.calls += (h.t[T.calls] ?? 0) * part;
+                b.tokens += (contextTokens(h.t) + (h.t[T.output] ?? 0)) * part;
+                listed.add(b);
+            }
+        }
+        // a hit lists a window without any call (spent elsewhere, on claude.ai say); one with calls the filters hide stays out
+        for (const l of shown.limits) {
             if (l.status !== 'rejected' || l.account !== account) continue;
-            const k = clock(l.ts), i = hourIndex(k.d, k.h);
-            const b = mine.find((x) => i >= x.start && i < x.start + 5);
-            if (b) b.hits++;
+            const m = minuteOf(l.ts), b = mine.find((x) => m >= x.start && m < x.end);
+            if (!b) continue;
+            b.hits++;
+            if (!busy.has(b)) listed.add(b);
         }
-        blocks.push(...mine);
+        blocks.push(...mine.filter((b) => listed.has(b)));
     }
     return blocks.sort((a, b) => a.start - b.start || a.name.localeCompare(b.name));
 }
 
-// Hours left in a window at `nowAt` (a nowIndex), when it is open
+// The windows of a selection: found from every row and limit, adding up those its filters keep
+const windowsOf = (sel: Selection) => blocksOf(sel.data.hours, sel.data.limits, sel.timezone, { hours: sel.blockHours, limits: sel.blockLimits });
+
+// Hours left in a window at `nowAt` (a UTC epoch minute: now.getTime() / 60,000), when it is open
 export const hoursLeft = (b: Block, nowAt: number) => {
-    const left = b.start + 5 - nowAt;
+    const left = (b.end - nowAt) / 60;
     return nowAt >= b.start && left > 0 ? left : undefined;
 };
 
@@ -320,7 +370,7 @@ export function select(data: ViewData, period: Period, filters: Filters, now: Da
         limits: limitsInRange(keptLimits, timezone, since, end),
         previous,
         todayRows: kept.filter((r) => r.d === today), // the "right now" strip's, whatever the period
-        // 5-hour windows that opened before the period: every date
+        // the hours and limits the filters keep, every date: what the 5-hour windows add up (windowsOf)
         blockHours: keptHours,
         blockLimits: keptLimits,
         partialHours: !!filters.project?.length, // hourly data has no project: a project filter leaves it whole
@@ -398,10 +448,10 @@ export function overview(sel: Selection, split: Split = 'model') {
     const topSession = top && sessionGroups(sel.rows.filter((r) => r.d === top[0]))[0];
     const hits = sel.limits.filter((l) => l.status === 'rejected');
 
-    const nowAt = nowIndex(sel.now, sel.timezone);
-    const open = blocksOf(sel.blockHours, sel.blockLimits, sel.timezone).flatMap((b) => {
+    const nowAt = sel.now.getTime() / 6e4, clock = localClock(sel.timezone);
+    const open = windowsOf(sel).flatMap((b) => {
         const left = hoursLeft(b, nowAt);
-        return left === undefined ? [] : [{ ...b, start: hourLabel(b.start), end: hourLabel(b.start + 5), left }];
+        return left === undefined ? [] : [{ ...b, start: minuteLabel(clock, b.start), end: minuteLabel(clock, b.end), left }];
     });
 
     const dates = [...g.days].sort();
@@ -575,19 +625,20 @@ export function machines(sel: Selection, status: ArchiveStatus) {
 export function limits(sel: Selection) {
     const plan = planOf(sel); // the plan report's figures: its months, every plan's multiple, the paid plans together
 
-    // today's 5-hour windows per account, in hours from local midnight
-    const midnight = hourIndex(sel.today, 0);
-    const nowAt = nowIndex(sel.now, sel.timezone);
+    // today's 5-hour windows per account, in hours from local midnight, to the minute
+    const clock = localClock(sel.timezone);
+    const midnight = hourIndex(sel.today, 0) * 60;
+    const nowAt = sel.now.getTime() / 6e4;
     const lanes: { account: string; name: string; blocks: { from: number; to: number; cost: number; calls: number; hits: number; open: boolean }[] }[] = [];
-    for (const b of blocksOf(sel.blockHours, sel.blockLimits, sel.timezone)) {
-        if (b.start >= midnight + 24 || b.start + 5 <= midnight) continue;
+    for (const b of windowsOf(sel)) {
+        const from = (wallMinute(clock, b.start) - midnight) / 60, to = (wallMinute(clock, b.end) - midnight) / 60;
+        if (from >= 24 || to <= 0) continue;
         let lane = lanes.find((l) => l.account === b.account);
         if (!lane) lanes.push((lane = { account: b.account, name: b.name, blocks: [] }));
-        lane.blocks.push({ from: b.start - midnight, to: b.start + 5 - midnight, cost: b.cost, calls: b.calls, hits: b.hits, open: hoursLeft(b, nowAt) !== undefined });
+        lane.blocks.push({ from, to, cost: b.cost, calls: b.calls, hits: b.hits, open: hoursLeft(b, nowAt) !== undefined });
     }
     lanes.sort((a, b) => a.name.localeCompare(b.name));
 
-    const clock = localClock(sel.timezone);
     const hits = sel.limits
         .filter((l) => l.status === 'rejected')
         .sort((a, b) => b.ts.localeCompare(a.ts))

@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { painter } from '../../src/cli/format.ts';
-import { applyFilter, avgContext, localClock, totals } from '../../src/core/aggregate.ts';
+import { addMinute, applyFilter, avgContext, localClock, totals, type MachineLimit, type PricedHour } from '../../src/core/aggregate.ts';
 import { storedTable } from '../../src/core/pricing.ts';
 import { T, T_LEN, UNKNOWN, type HourRow, type LimitEvent, type Row, type Snapshot } from '../../src/core/types.ts';
 import {
-    attribution, cacheSaving, colorOf, coverage, firstOfLast, GRAY, limits, limitsInRange, machines, models, ORDER, OTHER, overview, PALETTE, PERIODS,
-    periodRange, projects, select, seriesColor, sessions, shiftDay, SPLITS, viewData, type Filters, type Period,
+    attribution, blocksOf, cacheSaving, colorOf, coverage, firstOfLast, GRAY, hoursLeft, limits, limitsInRange, machines, models, ORDER, OTHER, overview, PALETTE, PERIODS,
+    minuteLabel, periodRange, projects, select, seriesColor, sessions, shiftDay, SPLITS, viewData, type Filters, type Period,
 } from '../../src/core/view.ts';
 import { texts } from '../../src/i18n/index.ts';
 import { dimensionJson, periodJson, planReport } from '../../src/reports/reports.ts';
@@ -623,4 +623,168 @@ test('empty data: every screen has nothing to show, and nothing breaks', () => {
         const l = limits(s);
         assert.deepEqual([l.plan.months, l.lanes, l.hits, l.max], [[], [], [], 0]);
     }
+});
+
+// ---------- 5-hour windows to the minute
+
+// Calls at local wall-clock times ("YYYY-MM-DD HH:MM") in a zone with a fixed offset, as UTC ISO strings
+const ist = (local: string) => new Date(Date.parse(local.replace(' ', 'T') + ':00+03:00')).toISOString();
+const minutes = (iso: string[]) => {
+    const um: [number, string][] = [];
+    for (const t of iso) addMinute(um, Date.parse(t));
+    return um;
+};
+// An hour row of calls at these local times (one $ and one call each), as priceRows makes it
+const calls = (local: string[], over: Partial<PricedHour> = {}): PricedHour => ({
+    d: local[0]!.slice(0, 10), h: +local[0]!.slice(11, 13), m: 'claude-opus-5-5', machine: 'mac', account: 'acc-w', accountName: 'Work',
+    t: counters(local.length), cost: local.length, um: minutes(local.map(ist)), ...over,
+});
+const hitAt = (local: string, over: Partial<MachineLimit> = {}): MachineLimit =>
+    ({ ts: ist(local), type: 'five_hour', status: 'rejected', machine: 'mac', account: 'acc-w', accountName: 'Work', ...over });
+const spans = (hours: PricedHour[], limits: MachineLimit[] = [], tz = IST, shown?: { hours: PricedHour[]; limits: MachineLimit[] }) =>
+    blocksOf(hours, limits, tz, shown).map((b) => [b.name, minuteLabel(localClock(tz), b.start), minuteLabel(localClock(tz), b.end), r4(b.calls), r4(b.cost), b.hits]);
+
+test('windows: the owner\'s case, a window from 08:52 to 13:52 and the next from the first call at or after 13:52, across hour boundaries', () => {
+    const hours = [
+        calls(['2026-12-20 08:52', '2026-12-20 08:58']),
+        calls(['2026-12-20 10:15']),
+        calls(['2026-12-20 13:10', '2026-12-20 13:45', '2026-12-20 13:55']), // shared: two minutes in the first window, one in the second
+        calls(['2026-12-20 14:20']),
+        calls(['2026-12-20 19:00']),
+    ];
+    assert.deepEqual(spans(hours), [
+        ['Work', '2026-12-20 08:52', '2026-12-20 13:52', 5, 5, 0],
+        ['Work', '2026-12-20 13:55', '2026-12-20 18:55', 2, 2, 0],
+        ['Work', '2026-12-20 19:00', '2026-12-21 00:00', 1, 1, 0],
+    ]);
+    // a call exactly at the end opens the next window
+    assert.deepEqual(spans([calls(['2026-12-20 08:52']), calls(['2026-12-20 13:52'])]).map((b) => b[1]), ['2026-12-20 08:52', '2026-12-20 13:52']);
+    // a share that is not whole stays a fraction: one minute of three
+    const split = blocksOf([calls(['2026-12-20 08:52']), calls(['2026-12-20 13:10', '2026-12-20 13:45', '2026-12-20 13:55'], { cost: 1, t: counters(1) })], [], IST);
+    close(split[1]!.cost, 1 / 3);
+    close(split[1]!.calls, 1 / 3);
+    close(split[0]!.cost + split[1]!.cost, 2);
+});
+
+test('windows: one account\'s minutes on every machine are joined, never added; another account has its own', () => {
+    const hours = [
+        calls(['2026-12-20 10:40', '2026-12-20 10:50']),
+        calls(['2026-12-20 10:15', '2026-12-20 10:40'], { machine: 'pc', m: 'claude-sonnet-5-5' }),
+        calls(['2026-12-20 15:20']),
+        calls(['2026-12-20 10:50'], { account: 'acc-p', accountName: 'Personal' }),
+    ];
+    assert.deepEqual(spans(hours), [
+        ['Work', '2026-12-20 10:15', '2026-12-20 15:15', 4, 4, 0],
+        ['Personal', '2026-12-20 10:50', '2026-12-20 15:50', 1, 1, 0],
+        ['Work', '2026-12-20 15:20', '2026-12-20 20:20', 1, 1, 0],
+    ]);
+});
+
+test('windows: a row without minutes (before 3.0) counts at the top of its local hour', () => {
+    const old = (d: string, h: number, over: Partial<PricedHour> = {}): PricedHour =>
+        ({ d, h, m: 'claude-opus-5-5', machine: 'old', account: 'acc-w', accountName: 'Work', t: counters(2), cost: 2, ...over });
+    assert.deepEqual(spans([old('2026-12-20', 9), calls(['2026-12-20 09:20']), calls(['2026-12-20 14:05'])]), [
+        ['Work', '2026-12-20 09:00', '2026-12-20 14:00', 3, 3, 0],
+        ['Work', '2026-12-20 14:05', '2026-12-20 19:05', 1, 1, 0],
+    ]);
+    // only old rows: the hour-floored windows as before
+    assert.deepEqual(spans([old('2026-12-20', 9), old('2026-12-20', 13), old('2026-12-20', 14)], [], 'UTC').map((b) => [b[1], b[2], b[3]]), [
+        ['2026-12-20 09:00', '2026-12-20 14:00', 4], ['2026-12-20 14:00', '2026-12-20 19:00', 2],
+    ]);
+});
+
+test('windows: a rejected 5-hour limit\'s reset time fixes its window; one outside every window opens its own', () => {
+    const resets = (local: string) => Date.parse(ist(local)) / 1000;
+    const hours = [calls(['2026-12-20 08:55']), calls(['2026-12-20 11:00']), calls(['2026-12-20 13:51'])];
+    const hit = hitAt('2026-12-20 12:00', { resetsAt: resets('2026-12-20 13:50') });
+    assert.deepEqual(spans(hours, [hit]), [
+        ['Work', '2026-12-20 08:50', '2026-12-20 13:50', 2, 2, 1],
+        ['Work', '2026-12-20 13:51', '2026-12-20 18:51', 1, 1, 0],
+    ]);
+    // without it, the computed window would have held the 13:51 call
+    assert.deepEqual(spans(hours).map((b) => [b[1], b[3]]), [['2026-12-20 08:55', 3]]);
+    // only a rejected five_hour limit whose hit lies in the 5 hours before its reset fixes a window; the other rejected ones count as hits
+    const ignored = [
+        hitAt('2026-12-20 12:00', { resetsAt: resets('2026-12-20 13:50'), status: 'allowed_warning' }),
+        hitAt('2026-12-20 12:00', { resetsAt: resets('2026-12-20 13:50'), type: 'seven_day' }),
+        hitAt('2026-12-20 12:00', { resetsAt: resets('2026-12-20 19:00') }), // 7 hours before its reset
+        hitAt('2026-12-20 12:00', { resetsAt: resets('2026-12-20 13:50'), account: 'acc-p', accountName: 'Personal' }),
+    ];
+    assert.deepEqual(spans(hours, ignored).map((b) => [b[1], b[2], b[5]]), [['2026-12-20 08:55', '2026-12-20 13:55', 2]]);
+    // a hit at 20:10 resetting at 22:00, with no call around it: its window is 17:00 to 22:00, listed for its hit, and the
+    // window before it ends where it began
+    const late = hitAt('2026-12-20 20:10', { resetsAt: resets('2026-12-20 22:00') });
+    assert.deepEqual(spans(hours, [hit, late]), [
+        ['Work', '2026-12-20 08:50', '2026-12-20 13:50', 2, 2, 1],
+        ['Work', '2026-12-20 13:51', '2026-12-20 17:00', 1, 1, 0],
+        ['Work', '2026-12-20 17:00', '2026-12-20 22:00', 0, 0, 1],
+    ]);
+});
+
+test('windows: across the clocks going back (02:30 twice) and forward (02:00 skipped)', () => {
+    const BERLIN = 'Europe/Berlin';
+    const utc = (iso: string, h: number, over: Partial<PricedHour> = {}): PricedHour =>
+        ({ d: iso.slice(0, 10), h, m: 'claude-opus-5-5', machine: 'mac', account: 'acc-w', accountName: 'Work', t: counters(1), cost: 1, um: minutes([iso]), ...over });
+    // 25 October: 02:30 CEST is 00:30 UTC, 02:30 CET 01:30 UTC; one local hour row with two UTC hours
+    const back = { ...utc('2026-10-25T00:30:00Z', 2), t: counters(2), cost: 2, um: minutes(['2026-10-25T00:30:00Z', '2026-10-25T01:30:00Z']) };
+    assert.deepEqual(spans([back], [], BERLIN), [['Work', '2026-10-25 02:30', '2026-10-25 06:30', 2, 2, 0]]);
+    // 29 March: 01:00 CET is 00:00 UTC; a row from before 3.0 at 01:00 opens a window that closes at 07:00 CEST
+    const forward = { ...utc('2026-03-29T00:00:00Z', 1), um: undefined };
+    assert.deepEqual(spans([forward, utc('2026-03-29T01:10:00Z', 3)], [], BERLIN), [['Work', '2026-03-29 01:00', '2026-03-29 07:00', 2, 2, 0]]);
+});
+
+test('windows: found from every row whatever the filters; the filters choose what they add up and which are listed', () => {
+    const opus = calls(['2026-12-20 10:05']), sonnet = calls(['2026-12-20 12:30', '2026-12-20 12:40'], { machine: 'pc', m: 'claude-sonnet-5-5' });
+    const hit = hitAt('2026-12-20 12:45');
+    // only Sonnet's: the window still opens with the Opus call at 10:05
+    assert.deepEqual(spans([opus, sonnet], [hit], IST, { hours: [sonnet], limits: [hit] }), [['Work', '2026-12-20 10:05', '2026-12-20 15:05', 2, 2, 1]]);
+    // only Opus's, and no limit: the same window, its figures
+    assert.deepEqual(spans([opus, sonnet], [hit], IST, { hours: [opus], limits: [] }), [['Work', '2026-12-20 10:05', '2026-12-20 15:05', 1, 1, 0]]);
+    // nothing shown in it: not listed, its hit neither
+    assert.deepEqual(spans([opus, sonnet], [hit], IST, { hours: [], limits: [hit] }), []);
+});
+
+test('hoursLeft: from the window\'s start up to its end, in hours', () => {
+    const b = { account: 'a', name: 'a', start: 600, end: 900, cost: 0, calls: 0, tokens: 0, hits: 0 };
+    assert.equal(hoursLeft(b, 600), 5);
+    close(hoursLeft(b, 623)!, 277 / 60);
+    assert.equal(hoursLeft(b, 899.5), 0.5 / 60);
+    assert.equal(hoursLeft(b, 900), undefined);
+    assert.equal(hoursLeft(b, 599.9), undefined);
+});
+
+// The owner's day on the page: Work on two machines, calls from 08:52; a sonnet call on pc at 12:30; now 09:15
+const DAY = (() => {
+    const hourRow = (local: string[], m: string): HourRow => ({ d: local[0]!.slice(0, 10), h: +local[0]!.slice(11, 13), m, ac: 'acc-w', t: tokens(local.length, 60_000), um: minutes(local.map(ist)) });
+    const snap = (machine: string, hourly: HourRow[]): Snapshot => ({
+        schema: 4, machine, updated: '2026-12-20T09:00:00Z', timezone: IST, accounts: { 'acc-w': { name: 'Work', plan: 'max5x' } },
+        rows: [row('2026-12-20', 'api', 's1', 'claude-opus-5-5', 'acc-w', tokens(1, 60_000))], hourly, sessions: {}, limits: [],
+    });
+    return viewData([
+        snap('mac', [hourRow(['2026-12-20 08:52', '2026-12-20 08:58'], 'claude-opus-5-5'), hourRow(['2026-12-20 13:55'], 'claude-opus-5-5')]),
+        snap('pc', [hourRow(['2026-12-20 12:30'], 'claude-sonnet-5-5')]),
+    ], TABLE);
+})();
+const daySel = (filters: Filters = {}, now = new Date(ist('2026-12-20 09:15'))) => select(DAY, 'today', filters, now, IST);
+
+test('right now: the open window to the minute, 4h 37m left at 09:15 for one from 08:52 to 13:52', () => {
+    const o = overview(daySel());
+    assert.deepEqual(o.open.map((b) => [b.name, b.start, b.end]), [['Work', '2026-12-20 08:52', '2026-12-20 13:52']]);
+    close(o.open[0]!.left, 277 / 60);
+    // a model or machine filter neither moves the window nor hides it when it holds the kept calls
+    for (const f of [{ model: ['claude-sonnet-5-5'] }, { machine: ['pc'] }]) {
+        const x = overview(daySel(f));
+        assert.deepEqual(x.open.map((b) => [b.start, b.end]), [['2026-12-20 08:52', '2026-12-20 13:52']], JSON.stringify(f));
+        close(x.open[0]!.cost, select(DAY, 'today', f, NOW, IST).hours.filter((h) => h.h === 12).reduce((a, h) => a + h.cost, 0));
+    }
+    // 13:53: the first window has closed, the next opens at 13:55
+    assert.deepEqual(overview(daySel({}, new Date(ist('2026-12-20 13:53')))).open, []);
+    assert.deepEqual(overview(daySel({}, new Date(ist('2026-12-20 14:00')))).open.map((b) => [b.start, b.end]), [['2026-12-20 13:55', '2026-12-20 18:55']]);
+});
+
+test('limits: today\'s windows placed to the minute on the day', () => {
+    const l = limits(daySel());
+    assert.deepEqual(l.lanes.map((x) => [x.name, x.blocks.map((b) => [r4(b.from), r4(b.to), b.calls, b.open])]), [
+        ['Work', [[r4(8 + 52 / 60), r4(13 + 52 / 60), 3, true], [r4(13 + 55 / 60), r4(18 + 55 / 60), 1, false]]],
+    ]);
 });

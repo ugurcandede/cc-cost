@@ -56,6 +56,11 @@ export interface HourRow {
     ac?: string;
     t: number[];
     hi?: Record<string, number[]>;
+    // The minutes in which this row's calls happened, for the 5-hour windows: [UTC hour (epoch ms / 3,600,000), set]
+    // pairs, ascending, the set being 15 hex digits whose number (BigInt('0x' + set)) has bit i on when minute i of that
+    // UTC hour saw a call. Usually one pair; two when the local hour spans two UTC hours (a half-hour offset, the hour
+    // repeated when the clocks go back). Absent on rows synced before 3.0.
+    um?: [number, string][];
 }
 
 export interface SessionMeta {

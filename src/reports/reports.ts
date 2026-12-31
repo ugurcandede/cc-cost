@@ -5,7 +5,7 @@ import {
 import { isBetaPlan, PLAN_NAMES } from '../core/plans.ts';
 import { T } from '../core/types.ts';
 import {
-    blocksOf, hourLabel, hoursLeft, insightFigures, limitName, nowIndex, planFigures, sessionGroups, sessionInfo, span, type InsightInput, type PlanLine,
+    blocksOf, hoursLeft, insightFigures, limitName, minuteLabel, planFigures, sessionGroups, sessionInfo, span, type InsightInput, type PlanLine,
 } from '../core/view.ts';
 import { beta, BETA, int, markBeta, table, tokens, usd, type Painter } from '../cli/format.ts';
 import { fill, type Dict } from '../i18n/index.ts';
@@ -405,11 +405,14 @@ export function planReport(L: Dict, paint: Painter, rows: PricedRow[], limits: M
 
 // ---------- 5-hour blocks
 
-export function blocksReport(L: Dict, hours: PricedHour[], limits: MachineLimit[], opts: { timezone: string; limit?: number; now?: Date }): Report {
+// `hours`, `limits`: every one of them, which the windows are found from; `shown`: those the filters keep (default all)
+export function blocksReport(
+    L: Dict, hours: PricedHour[], limits: MachineLimit[], opts: { timezone: string; limit?: number; now?: Date; shown?: { hours: PricedHour[]; limits: MachineLimit[] } },
+): Report {
     const c = L.col;
-    const blocks = blocksOf(hours, limits, opts.timezone);
+    const blocks = blocksOf(hours, limits, opts.timezone, opts.shown);
     const several = new Set(blocks.map((b) => b.account)).size > 1;
-    const nowAt = nowIndex(opts.now ?? new Date(), opts.timezone);
+    const nowAt = (opts.now ?? new Date()).getTime() / 6e4, clock = localClock(opts.timezone);
     const shown = opts.limit ? blocks.slice(-opts.limit) : blocks;
     const sum = (k: 'calls' | 'tokens' | 'cost' | 'hits') => shown.reduce((a, b) => a + b[k], 0);
     return {
@@ -417,8 +420,9 @@ export function blocksReport(L: Dict, hours: PricedHour[], limits: MachineLimit[
             col(c.cost, 'usd'), col(c.limitHits, 'int'), col(c.state, 'text')],
         rows: shown.map((b) => {
             const left = hoursLeft(b, nowAt);
-            const state = left === undefined ? '' : fill(L.blocks.active, { left: `${Math.floor(left)}h ${Math.round((left % 1) * 60)}m` });
-            return [...(several ? [b.name] : []), hourLabel(b.start), hourLabel(b.start + 5), b.calls, b.tokens, b.cost, b.hits, state];
+            const minutes = Math.round((left ?? 0) * 60);
+            const state = left === undefined ? '' : fill(L.blocks.active, { left: `${Math.floor(minutes / 60)}h ${minutes % 60}m` });
+            return [...(several ? [b.name] : []), minuteLabel(clock, b.start), minuteLabel(clock, b.end), b.calls, b.tokens, b.cost, b.hits, state];
         }),
         foot: [...(several ? [c.total, ''] : [c.total]), '', sum('calls'), sum('tokens'), sum('cost'), sum('hits'), ''],
     };

@@ -17,6 +17,21 @@ export function localClock(timezone: string) {
     };
 }
 
+// A call at epoch milliseconds `ms`, added to a row's minute sets (HourRow.um)
+export function addMinute(um: [number, string][], ms: number) {
+    const hour = Math.floor(ms / 36e5), i = Math.floor(ms / 6e4) % 60, at = 14 - (i >> 2);
+    let pair = um.find((p) => p[0] === hour);
+    if (!pair) {
+        um.push((pair = [hour, '0'.repeat(15)]));
+        um.sort((a, b) => a[0] - b[0]);
+    }
+    pair[1] = pair[1].slice(0, at) + (parseInt(pair[1][at]!, 16) | (1 << (i & 3))).toString(16) + pair[1].slice(at + 1);
+}
+
+// The UTC epoch minutes (epoch ms / 60,000) a row's minute sets hold, ascending
+export const minutesOf = (um: [number, string][]) =>
+    um.flatMap(([hour, set]) => Array.from({ length: 60 }, (_, i) => i).filter((i) => (parseInt(set[14 - (i >> 2)]!, 16) >> (i & 3)) & 1).map((i) => hour * 60 + i));
+
 // $ per part: input, cache write, cache read, output, web search
 export type Cost = [number, number, number, number, number];
 

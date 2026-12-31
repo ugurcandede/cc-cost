@@ -22,7 +22,11 @@ export interface LimitsProps {
 
 type Figures = ReturnType<typeof limits>;
 
-const clockOf = (hour: number) => `${pad(((hour % 24) + 24) % 24)}:00`;
+// "HH:MM" of hours from local midnight
+const clockOf = (hours: number) => {
+    const m = ((Math.round(hours * 60) % 1440) + 1440) % 1440;
+    return `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+};
 const note = (sel: Selection, text: string) => sel.partialHours && h('p', { class: 'note' }, text);
 
 function Months({ t, lang, sel, l }: LimitsProps & { l: Figures }) {

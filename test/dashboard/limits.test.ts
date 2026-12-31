@@ -7,7 +7,7 @@ import { textsOf, type Lang } from '../../src/dashboard/i18n.ts';
 import { Limits } from '../../src/dashboard/screens/limits.ts';
 import { texts as dict } from '../../src/i18n/index.ts';
 import { blocksReport, insights, planReport } from '../../src/reports/reports.ts';
-import { localClock } from '../../src/core/aggregate.ts';
+import { addMinute, localClock } from '../../src/core/aggregate.ts';
 import { close, DATA_H, dom, EMPTY, FILTERS, hour, IST, LOADED_H, mac, macH, NOW, pcH, row, sel, TABLE, tick, tokens } from './fixture.ts';
 
 // The limits and plans screen (prototype Limits.dc.html): each month against the plan as the terminal's plan report,
@@ -122,6 +122,23 @@ test('today\'s blocks: a row per account, each block where it falls in the day, 
     // a block of one call
     show(sel('30d', {}, viewData([{ ...macH, hourly: [hour('2026-12-20', 11, 'claude-opus-5-5', 'acc-w', 1)] }], TABLE)));
     assert.match(blocks()[0]!.getAttribute('aria-label')!, /, 1 call, open$/);
+});
+
+test('today\'s blocks to the minute: placed, named and closing at the minute the calls give', () => {
+    const um = (...iso: string[]) => {
+        const set: [number, string][] = [];
+        for (const t of iso) addMinute(set, Date.parse(t));
+        return set;
+    };
+    // 05:52 and 10:55 UTC are 08:52 and 13:55 in Istanbul; now 09:15
+    const hourly = [{ ...hour('2026-12-20', 8, 'claude-opus-5-5', 'acc-w', 2), um: um('2026-12-20T05:52:00Z', '2026-12-20T05:58:00Z') },
+        { ...hour('2026-12-20', 13, 'claude-opus-5-5', 'acc-w', 1), um: um('2026-12-20T10:55:00Z') }];
+    show(sel('30d', {}, viewData([{ ...macH, hourly, limits: [] }], TABLE), new Date('2026-12-20T06:15:00Z')));
+    assert.deepEqual(blocks().map((b) => b.getAttribute('aria-label')!.split(', ').slice(0, 2).join(', ')), ['Work, 08:52–13:52', 'Work, 13:55–18:55']);
+    assert.deepEqual(blocks().map((b) => b.className), ['blk open', 'blk']);
+    const pos = (x: number) => `${(x / 24) * 100}%`;
+    assert.equal(blocks()[0]!.getAttribute('style'), `left: ${pos(8 + 52 / 60)}; width: calc(${pos(13 + 52 / 60)} - ${pos(8 + 52 / 60)} - 3px);`);
+    assert.equal(text('.blocks .readout'), 'The red line is now (09:15). Work\'s open block closes at 13:52.');
 });
 
 test('the blocks are one tab stop: the arrows move between them, the one hovered or focused is named', async () => {

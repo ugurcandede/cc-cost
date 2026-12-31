@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { stripVTControlCharacters } from 'node:util';
 import { painter, table } from '../../src/cli/format.ts';
-import type { Account, MachineLimit, PricedHour, PricedRow } from '../../src/core/aggregate.ts';
+import { addMinute, type Account, type MachineLimit, type PricedHour, type PricedRow } from '../../src/core/aggregate.ts';
 import type { PriceTable } from '../../src/core/pricing.ts';
 import { T, T_LEN, UNKNOWN } from '../../src/core/types.ts';
 import { texts } from '../../src/i18n/index.ts';
@@ -503,6 +503,28 @@ test('blocks: the last n windows; a window not started yet or long past is not a
     const before = blocksReport(en, hours, [], { timezone: 'UTC', now: new Date('2019-12-31T00:00:00Z') });
     assert.ok(before.rows.every((x) => x[6] === ''));
     assert.equal(before.rows.length, 3);
+});
+
+test('blocks: windows to the minute, printed with their minutes in the local zone; the time left in whole minutes', () => {
+    const at = (iso: string[], cost: number, over: Partial<PricedHour> = {}) => {
+        const um: [number, string][] = [];
+        for (const t of iso) addMinute(um, Date.parse(t));
+        return { ...hour(iso[0]!.slice(0, 10), +iso[0]!.slice(11, 13), cost, UNKNOWN, counters(iso.length)), um, ...over };
+    };
+    // 05:52 UTC is 08:52 in Istanbul
+    const hours = [at(['2026-12-20T05:52:00Z', '2026-12-20T05:58:00Z'], 2), at(['2026-12-20T10:55:00Z'], 1)];
+    const r = blocksReport(en, hours, [], { timezone: 'Europe/Istanbul', now: new Date('2026-12-20T06:15:00Z') });
+    assert.deepEqual(r.rows.map((x) => [x[0], x[1], x[2], x[4], x[6]]), [
+        ['2026-12-20 08:52', '2026-12-20 13:52', 2, 2, 'active, 4h 37m left'],
+        ['2026-12-20 13:55', '2026-12-20 18:55', 1, 1, ''],
+    ]);
+    // 1 h 59 min 50 s left reads 2h 0m, never 1h 60m
+    const nearly = blocksReport(en, hours, [], { timezone: 'Europe/Istanbul', now: new Date('2026-12-20T08:52:10Z') });
+    assert.equal(nearly.rows[0]![6], 'active, 2h 0m left');
+    // the filters choose what the windows add up: the 08:52 window stays where it is with the second machine's calls only
+    const other = at(['2026-12-20T07:00:00Z'], 4, { machine: 'mac' });
+    const shown = blocksReport(en, [...hours, other], [], { timezone: 'Europe/Istanbul', now: new Date('2026-12-20T06:15:00Z'), shown: { hours: [other], limits: [] } });
+    assert.deepEqual(shown.rows.map((x) => [x[0], x[2], x[4]]), [['2026-12-20 08:52', 1, 4]]);
 });
 
 test('blocks: no hours, no windows', () => {

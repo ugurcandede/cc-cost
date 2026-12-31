@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
-import { localClock } from '../core/aggregate.ts';
+import { addMinute, localClock } from '../core/aggregate.ts';
 import { normModel } from '../core/pricing.ts';
 import { CTX_BOUNDS, HI_LEN, T, T_LEN, UNKNOWN, type HourRow, type LimitEvent, type Login, type MonthFile, type Row, type SessionMeta } from '../core/types.ts';
 import { accountId, addLogins, folderKey } from './accounts.ts';
@@ -278,8 +278,9 @@ export async function scan(dirs: string[], opts: ScanOptions): Promise<ScanResul
 
         const hourKey = `${d}|${h}|${m}|${f}|${ac}`;
         let hr = hourly.get(hourKey);
-        if (!hr) hourly.set(hourKey, (hr = defined({ d, h, m, f, ac, t: zeros() })));
+        if (!hr) hourly.set(hourKey, (hr = defined({ d, h, m, f, ac, t: zeros(), um: [] })));
         addUsage(hr.t, c.usage, tokens, prompt);
+        addMinute(hr.um!, Date.parse(c.ts));
         addHi(hr, threshold, tokens);
 
         const s = (sessions[c.session] ??= { p, first: c.ts, last: c.ts });

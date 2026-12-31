@@ -132,8 +132,10 @@ export async function report(ctx: Context, deps: SyncDeps): Promise<number> {
     } else if (cmd === 'blocks') {
         if (!hourFilterable(f)) io.err(t.hourFilters);
         const hours = applyHourFilter(d.hours, f);
-        const r = blocksReport(t, hours, limits, { timezone: settings.timezone, limit, now: io.now() });
-        emit(r, r.rows.map((row) => Object.fromEntries(r.cols.map((c, i) => [c.title, row[i]]))), !hours.length);
+        // the windows are found from every hour and limit, the filters choose what they add up
+        const r = blocksReport(t, d.hours, d.limits, { timezone: settings.timezone, limit, now: io.now(), shown: { hours, limits } });
+        const json = r.rows.map((row) => Object.fromEntries(r.cols.map((c, i) => [c.title, row[i]])));
+        emit(r, json.map((o) => ({ ...o, start: o[t.col.start], end: o[t.col.end] })), !hours.length);
     } else {
         const hours = hourFilterable(f) ? applyHourFilter(d.hours, f) : undefined;
         const r = insights(t, paint, { rows, hours, limits, table: d.prices.table, timezone: settings.timezone });

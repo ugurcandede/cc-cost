@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-    accountLabel, accountsOf, agentOf, applyFilter, applyHourFilter, avgContext, byCost, cacheHitRatio, contextTokens, costOf,
-    daysBetween, groupBy, hourFilterable, localClock, matches, modelLabel, priceRows, repriceAs, totals, weekOf,
+    accountLabel, accountsOf, addMinute, agentOf, applyFilter, applyHourFilter, avgContext, byCost, cacheHitRatio, contextTokens, costOf,
+    daysBetween, groupBy, hourFilterable, localClock, matches, minutesOf, modelLabel, priceRows, repriceAs, totals, weekOf,
     type PricedHour, type PricedRow,
 } from '../../src/core/aggregate.ts';
 import { emptySnapshot } from '../../src/core/months.ts';
@@ -253,4 +253,18 @@ test('repriceAs: the same tokens on another model, undefined for an unknown one'
     const r = priced([row('claude-haiku-5-5', counters(1e6, 0, 0), { '100000': [1e6, 0, 0, 0, 0] })]);
     near(repriceAs([r], BUNDLED, 'claude-opus-5')!, 5);
     assert.equal(repriceAs([r], BUNDLED, 'claude-opus-9'), undefined);
+});
+
+test('minute sets: 15 hex digits per UTC hour, bit i for minute i, hours ascending; read back as epoch minutes', () => {
+    const um: [number, string][] = [];
+    const at = (iso: string) => Date.parse(iso);
+    for (const iso of ['2026-09-10T10:59:59.900Z', '2026-09-10T10:00:30Z', '2026-09-10T10:07:00Z', '2026-09-10T10:07:45Z', '2026-09-10T09:45:00Z']) addMinute(um, at(iso));
+    const h10 = at('2026-09-10T10:00:00Z') / 36e5;
+    assert.deepEqual(um.map((p) => p[0]), [h10 - 1, h10]);
+    assert.deepEqual(um[1], [h10, '800000000000081']);
+    assert.equal(BigInt('0x' + um[1]![1]), (1n << 59n) | (1n << 7n) | 1n);
+    assert.equal(BigInt('0x' + um[0]![1]), 1n << 45n);
+    assert.ok(um.every((p) => /^[0-9a-f]{15}$/.test(p[1])));
+    assert.deepEqual(minutesOf(um), [h10 * 60 - 15, h10 * 60, h10 * 60 + 7, h10 * 60 + 59]);
+    assert.deepEqual(minutesOf([]), []);
 });

@@ -66,8 +66,11 @@ test('every report as a table, JSON and CSV, over a 3.0 and a 2.0 machine', asyn
     assert.ok(plan.out.includes(en.plan.noPlan));
     assert.ok(!(await run(w, ['plan', '--no-sync', '--csv'])).out.includes(en.plan.noPlan));
     assert.ok('accounts' in (await json(w, 'plan', '--no-sync')));
-    // blocks: one object per window, keyed by the column titles (two accounts: the 2.0 machine's is unknown)
-    assert.deepEqual(Object.keys((await json(w, 'blocks', '--no-sync'))[0]), ['Account', 'Start', 'End', 'Calls', 'Tokens', 'Cost', 'Limit hits', 'State']);
+    // blocks: one object per window, keyed by the column titles, and its start and end (two accounts: the 2.0 machine's is unknown)
+    const window = (await json(w, 'blocks', '--no-sync'))[0];
+    assert.deepEqual(Object.keys(window), ['Account', 'Start', 'End', 'Calls', 'Tokens', 'Cost', 'Limit hits', 'State', 'start', 'end']);
+    assert.deepEqual([window.start, window.end], [window.Start, window.End]);
+    assert.match(window.start, /^\d{4}-\d\d-\d\d \d\d:\d\d$/);
     // breakdown: the models under each period
     assert.equal((await json(w, 'daily', '--no-sync', '--breakdown')).daily[0].models[0].model, 'claude-opus-5');
     assert.ok((await run(w, ['daily', '--no-sync', '--breakdown'])).out.includes('  └ claude-opus-5'));
@@ -215,4 +218,13 @@ test('in color, the setup hint is dimmed and the update notice yellow', async ()
     const r = await cli(w, ['models', '--tz', 'UTC'], { deps: { fetch }, io: { color: true } });
     assert.ok(r.out.includes('\x1b[2m' + en.setupHint + '\x1b[22m'));
     assert.ok(r.out.endsWith('\x1b[33m' + fill(en.update.available, { latest: '9.0.0', current: pkg.version }) + '\x1b[39m'));
+});
+
+test('blocks: windows to the minute from every hour, whatever the filters; JSON start and end with their minutes', async () => {
+    const sonnet = { ...call('2', { timestamp: '2026-09-12T10:30:00.000Z' }), message: { ...call('2').message, model: 'claude-sonnet-5' } };
+    const w = await world({ claude: [claudeDir({ 'a.jsonl': [call('1', { timestamp: '2026-09-12T08:52:30.000Z' }), sonnet] })] });
+    const all = await json(w, 'blocks');
+    assert.deepEqual(all.map((b: Record<string, unknown>) => [b.start, b.end, b.Calls]), [['2026-09-12 08:52', '2026-09-12 13:52', 2]]);
+    const some = await json(w, 'blocks', '--no-sync', '--model', 'sonnet');
+    assert.deepEqual(some.map((b: Record<string, unknown>) => [b.start, b.end, b.Calls]), [['2026-09-12 08:52', '2026-09-12 13:52', 1]]);
 });
