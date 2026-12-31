@@ -523,7 +523,7 @@ Dokümantasyon ve hata bildirimi: {url}`,
             ids: 'Kimlikler terminaldeki gibi 8 karaktere kısaltıldı.',
             sort: 'Sırala', sorts: { cost: 'Maliyet', context: 'Bağlam', recent: 'En yeni' },
             start: 'Başlangıç', last: 'Son etkinlik', duration: 'Süre', min: '{m} dk', big: '200K üstü',
-            ctx: 'Çağrılar, bağlam boyutuna göre', bucket: '{calls} çağrı, maliyetteki payı {pct}',
+            ctx: 'Çağrılar, bağlam boyutuna göre', bucket: { one: '{n} çağrı, maliyetteki payı {pct}', other: '{n} çağrı, maliyetteki payı {pct}' },
             compact: '200K üstündeki bağlam',
         },
         at: {

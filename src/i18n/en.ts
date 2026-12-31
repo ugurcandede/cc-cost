@@ -522,7 +522,7 @@ Docs and issues: {url}`,
             ids: 'Ids are cut to 8 characters, as in the terminal.',
             sort: 'Sort', sorts: { cost: 'Cost', context: 'Context', recent: 'Newest' },
             start: 'Start', last: 'Last active', duration: 'Duration', min: '{m}m', big: 'above 200K',
-            ctx: 'Calls by context size', bucket: '{calls} calls, {pct} of the cost',
+            ctx: 'Calls by context size', bucket: { one: '{n} call, {pct} of the cost', other: '{n} calls, {pct} of the cost' },
             compact: 'Context beyond 200K',
         },
         at: {

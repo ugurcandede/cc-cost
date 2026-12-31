@@ -6,6 +6,7 @@ import { insightFigures, PERIODS, select, sessions, viewData, type SessionSort }
 import { textsOf, type Lang } from '../../src/dashboard/i18n.ts';
 import { Sessions } from '../../src/dashboard/screens/sessions.ts';
 import { fill, texts as dict } from '../../src/i18n/index.ts';
+import { T } from '../../src/core/types.ts';
 import { dimensionReport } from '../../src/reports/reports.ts';
 import { dom, EMPTY, FILTERS, IST, LOADED, NOW, pc, row, sel, TABLE, tick, tokens } from './fixture.ts';
 
@@ -116,7 +117,7 @@ test('calls by context size and the cache reads past 200K, as the terminal\'s in
         show(s);
         const cost = v.buckets.reduce((a, b) => a + b.cost, 0);
         assert.deepEqual($$('.bucket p').map((p) => [...p.children].map((c) => c.textContent)),
-            v.buckets.map((b, i) => [['under 50K', '50K to 200K', '200K to 500K', '500K and over'][i], `${cli.int(fig.buckets[i]!)} calls, ${cli.pct(b.cost, cost)} of the cost`]), JSON.stringify(f));
+            v.buckets.map((b, i) => [['under 50K', '50K to 200K', '200K to 500K', '500K and over'][i], `${cli.int(fig.buckets[i]!)} ${fig.buckets[i] === 1 ? 'call' : 'calls'}, ${cli.pct(b.cost, cost)} of the cost`]), JSON.stringify(f));
         const widest = Math.max(...v.buckets.map((b) => b.cost));
         assert.deepEqual($$('.bucket .meter div').map((m) => [m.className, m.getAttribute('style')]), v.buckets.map((b, i) => [`k${i}`, `width: ${(b.cost / widest) * 100}%;`]));
         assert.equal(text('.compact .big'), cli.usd(fig.above200k), JSON.stringify(f));
@@ -126,6 +127,17 @@ test('calls by context size and the cache reads past 200K, as the terminal\'s in
     assert.equal(texts('.compact p').join(' '), fill(dict('en').ins.above200k, { cost: text('.compact .big')! }));
     assert.equal(text('.compact .sub'), 'Cache reads beyond 200K context cost about');
     assert.equal(text('.compact .small'), '(rough estimate).');
+});
+
+test('calls by context size: one call reads singular, in both languages', () => {
+    const t = tokens(1, 30_000);
+    t[T.ctx50k] = 1;
+    const one = select(viewData([{ ...pc, rows: [row('2026-12-20', 'api', 's1', 'claude-opus-5-5', 'acc-w', t)] }], TABLE), '30d', {}, NOW, IST);
+    show(one);
+    assert.equal($$('.bucket p')[0]!.children[1]!.textContent, '1 call, 100.0% of the cost');
+    assert.equal($$('.bucket p')[1]!.children[1]!.textContent, '0 calls, 0.0% of the cost');
+    show(one, 'tr');
+    assert.equal($$('.bucket p')[0]!.children[1]!.textContent, '1 çağrı, maliyetteki payı 100.0%');
 });
 
 test('without data: the list and the context sizes say there is nothing; nothing to save', () => {

@@ -70,7 +70,7 @@ export function Sessions({ t, lang, sel, sort, onSort }: SessionsProps) {
                 h('p', { class: 'sub' }, LANGS[lang]!.ins.contextTip),
                 sel.rows.length
                     ? s.buckets.map((b, i) => h('div', { class: 'bucket' },
-                        h('p', null, h('span', { class: 'strong' }, LANGS[lang]!.ins.bucket[i]), h('span', { class: 'soft' }, fill(S.bucket, { calls: int(b.calls), pct: pct((b.cost / cost) * 100) }))),
+                        h('p', null, h('span', { class: 'strong' }, LANGS[lang]!.ins.bucket[i]), h('span', { class: 'soft' }, fill(b.calls === 1 ? S.bucket.one : S.bucket.other, { n: int(b.calls), pct: pct((b.cost / cost) * 100) }))),
                         h('div', { class: 'meter', 'aria-hidden': 'true' }, h('div', { class: `k${i}`, style: { width: `${(b.cost / widest) * 100}%` } }))))
                     : none()),
             h('section', { class: 'card compact', 'aria-label': S.compact },
