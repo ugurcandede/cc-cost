@@ -108,6 +108,23 @@ it, which give the folder's current login when the archive holds nothing for the
 switch). A folder without a login (an API key) starts no history. A cc-cost 3 older than this one, syncing the
 same machine, would drop the history from the header.
 
+## 5-hour windows
+
+Claude's usage limits reset in 5-hour windows, per account. cc-cost finds them from the calls: the first
+call opens a window, it closes exactly 5 hours later, and the first call at or after that opens the next.
+Each hour in the archive keeps the minutes in which it had calls (in UTC, so a clock change moves
+nothing), and an account's windows come from its calls on every machine, whatever the filters; the
+filters choose only which windows are shown and what they add up. A window with none of the calls the
+filters keep is not shown. An hour whose calls fall on both sides of a window's start is shared between
+the two windows by its minutes.
+
+The windows are estimated from your calls to within a few minutes; a limit hit gives the exact reset
+time. A transcript records when each response was written, and Claude starts a window at the request, a
+moment earlier, so a computed window can start (and end) a few minutes late. A rejected 5-hour limit
+carries the time Claude resets it: its window ends then and began 5 hours before, even with no call
+recorded around it (usage on claude.ai shares the same limits but leaves no transcript). Hours synced
+before cc-cost 3 have no minutes and count from the top of their hour.
+
 ## The archive
 
 Claude Code deletes transcripts after `cleanupPeriodDays` (30 by default; cc-cost reads the setting).

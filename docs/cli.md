@@ -150,7 +150,10 @@ Every report accepts them; each takes a comma-separated list or can be repeated.
 | `--mcp <name>` | Calls attributed to these MCP servers |
 
 `blocks` works on hourly data, which has no project, session or attribution; those filters are ignored
-there with a note on stderr.
+there with a note on stderr. The windows themselves are found from all of an account's calls on every
+machine, to the minute; the filters choose only which windows are listed and what they add up (see
+[5-hour windows](how-it-works.md#5-hour-windows)). With `--json`, each window also has `start` and `end`
+as local `YYYY-MM-DD HH:MM`.
 
 ## Output
 
