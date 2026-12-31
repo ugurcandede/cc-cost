@@ -9,7 +9,7 @@ import { makeMotion } from './motion.ts';
 import { THEMES, type Screen, type ThemePref } from './sidebar.ts';
 
 // 2.0's keys for theme and language, so a choice made on the old page stays
-const KEYS: Record<Pref, string> = { theme: 'cc-cost-theme', lang: 'cc-cost-lang', side: 'cc-cost-side', view: 'cc-cost-view' };
+const KEYS: Record<Pref, string> = { theme: 'cc-cost-theme', lang: 'cc-cost-lang', side: 'cc-cost-side', view: 'cc-cost-view', notices: 'cc-cost-notices' };
 
 export function start(win: Window & typeof globalThis): void {
     const doc = win.document;
@@ -82,6 +82,7 @@ export function start(win: Window & typeof globalThis): void {
         lang: pickLang(read('lang'), win.navigator.language),
         themePref: THEMES.includes(theme as ThemePref) ? (theme as ThemePref) : 'system' as const,
         collapsed: read('side') === 'collapsed',
+        hiddenNotices: read('notices') ?? undefined,
         about,
     };
     // the transitions of this page's user changes; a load, a resize or a redraw never has one

@@ -248,8 +248,14 @@ code, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 .popover-foot .reset { height: 32px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 8px; background: transparent; font-size: 13px; font-weight: 600; }
 
 /* Notices */
-.notices { margin: 18px 0 0; padding: 12px 16px 12px 34px; border-radius: 12px; border: 1px solid var(--rule); background: var(--paper); color: var(--warn); font-size: 14px; }
+.notices { position: relative; margin: 18px 0 0; padding: 12px 44px 12px 34px; border-radius: 12px; border: 1px solid var(--rule); background: var(--paper); color: var(--warn); font-size: 14px; }
+.notices ul { margin: 0; padding: 0; }
 .notices li + li { margin-top: var(--s2); }
+/* the button that hides them, top right; hidden, the banner fades out (notices.ts: none under reduced motion) */
+.cc .notices-close { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0;
+  border-radius: 8px; background: transparent; color: var(--muted); }
+.cc .notices-close:hover { background: var(--soft); color: var(--ink); }
+.notices.hiding { animation: motion-out .12s ease-out both; }
 
 /* Overview (YonD.dc.html) */
 .overview .muted { color: var(--muted); }

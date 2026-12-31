@@ -20,7 +20,7 @@ import { Projects } from './screens/projects.ts';
 import { Sessions, SORTS } from './screens/sessions.ts';
 import { GITHUB, NPM, SCREENS, Sidebar, WEBSITE, away, logo, type About, type Screen, type ThemePref } from './sidebar.ts';
 
-export type Pref = 'theme' | 'lang' | 'side' | 'view';
+export type Pref = 'theme' | 'lang' | 'side' | 'view' | 'notices';
 
 // The screen a location hash names, the overview for any other
 export const screenOf = (hash: string): Screen => (SCREENS as readonly string[]).includes(hash.slice(1)) ? (hash.slice(1) as Screen) : 'overview';
@@ -80,6 +80,7 @@ export interface AppProps {
     width: number; // the daily chart's, as the page measured it
     room: number; // the screen's, as the page measured it
     initial?: unknown; // the view saved in the browser, as it was read
+    hiddenNotices?: string; // the notices hidden in the browser, by their key (notices.ts)
     intro?: boolean; // the page's first opening: the overview's bars rise and its total counts up
     motion: Motion; // the page's transitions (motion.ts)
     save(key: Pref, value: string): void;
@@ -95,6 +96,7 @@ export function App(p: AppProps) {
     const [lang, setLang] = useState(p.lang);
     const [themePref, setThemePref] = useState(p.themePref);
     const [collapsed, setCollapsed] = useState(p.collapsed);
+    const [hiddenNotices, setHiddenNotices] = useState(p.hiddenNotices);
     // on a narrow window the sidebar is icons, opened over the screen until it is closed or another screen is picked
     // (it holds the screen it was opened on, and forgets it once the route changes); the saved choice is for wide windows
     const [openOn, setOpenOn] = useState<Screen>();
@@ -165,7 +167,10 @@ export function App(p: AppProps) {
                     await drawn();
                 }),
             }),
-            h(Notices, { t, loaded, http: p.http }),
+            h(Notices, { t, loaded, http: p.http, hidden: hiddenNotices, onHide: (key) => {
+                setHiddenNotices(key);
+                p.save('notices', key);
+            } }),
             h('section', { class: 'screen', 'data-screen': p.route },
                 p.route === 'overview' && h(Overview, { t, lang, dark, width: p.width, room: p.room, sel, split: view.split, intro: p.intro, onSplit: (split) => change({ split }) }),
                 p.route === 'models' && h(Models, { t, lang, dark, sel }),

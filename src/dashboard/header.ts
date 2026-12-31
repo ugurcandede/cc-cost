@@ -118,7 +118,8 @@ export function Header(p: HeaderProps) {
     const more = p.phone ? [...BUTTONS, ...MORE] : p.compact ? [MOVED, ...MORE] : MORE;
     return h('header', { class: 'head' },
         h('div', { class: 'titles' },
-            h('h1', null, p.title),
+            // focusable, for the focus to land on when what it held goes (notices.ts)
+            h('h1', { tabindex: -1 }, p.title),
             h('p', { class: 'scope', title: p.scope }, p.scope)),
         h('div', { class: 'controls' },
             !p.phone && h(Radios<Named>, { label: t.period, cls: 'periods', value: buttons.includes(p.period as Named) ? (p.period as Named) : undefined, onPick: p.onPeriod,

@@ -7,6 +7,7 @@ import { T, T_LEN, UNKNOWN, type Row, type Snapshot } from '../../src/core/types
 import { App, DEFAULT_VIEW, screenOf, viewOf, type AppProps, type Pref, type View } from '../../src/dashboard/app.ts';
 import { viewData } from '../../src/core/view.ts';
 import type { Loaded } from '../../src/dashboard/load.ts';
+import { noticeKey } from '../../src/dashboard/notices.ts';
 import { SCREENS } from '../../src/dashboard/sidebar.ts';
 
 // The shell rendered with props a test controls: the time, the zone, the saved choices.
@@ -567,6 +568,48 @@ test('no notices, no list; a damaged file over HTTP needs no nosniff hint', () =
     assert.ok(!$('.notices'));
     show({ http: true, loaded: { ...LOADED, problems: [{ file: 'machines/b.cc-cost', kind: 'damaged' }] } });
     assert.deepEqual($$('.notices li').map((li) => li.textContent), ['machines/b.cc-cost is damaged, so it is left out.']);
+});
+
+test('the notices hidden by their button: a fade, the focus on the heading, remembered for that set of notices (shown again once it changes); under reduced motion at once; a browser that keeps nothing still hides them for this view', async () => {
+    const one: Loaded = { ...LOADED, problems: [{ file: 'machines/b.cc-cost', kind: 'damaged' }] };
+    const until = async (ok: () => boolean) => {
+        for (let i = 0; i < 300 && !ok(); i++) await new Promise((r) => setTimeout(r, 10));
+    };
+    show({ loaded: one });
+    const close = $('.notices .notices-close')!;
+    assert.deepEqual([close.getAttribute('type'), close.getAttribute('aria-label')], ['button', 'Hide these notices']);
+    assert.equal($('.head h1')!.getAttribute('tabindex'), '-1');
+    close.click();
+    await tick();
+    assert.equal($('.notices')!.className, 'notices hiding', 'fading');
+    await until(() => !$('.notices'));
+    assert.ok(!$('.notices'));
+    assert.equal(win.document.activeElement, win.document.querySelector('.head h1'));
+    assert.deepEqual(saved, [['notices', noticeKey(one, false)]]);
+    const key = saved[0]![1];
+    // the page opened again with the same notices: hidden; another set (a new machine in the old form): shown
+    show({ loaded: one, hiddenNotices: key });
+    assert.ok(!$('.notices'));
+    show({ loaded: { ...one, old: ['legacy'] }, hiddenNotices: key });
+    assert.equal($$('.notices li').length, 2);
+    // the key is the notices', not their language's
+    show({ loaded: one, hiddenNotices: key, lang: 'tr' });
+    assert.ok(!$('.notices'));
+    show({ loaded: { ...one, old: ['legacy'] }, lang: 'tr' });
+    assert.equal($('.notices-close')!.getAttribute('aria-label'), 'Bu uyarıları gizle');
+    // under reduced motion, gone at once; a browser that keeps nothing: still gone as this view is drawn again
+    const media = win.matchMedia.bind(win);
+    win.matchMedia = ((q: string) => (q === '(prefers-reduced-motion: reduce)' ? { matches: true } : media(q))) as typeof win.matchMedia;
+    const props: AppProps = { ...BASE(), loaded: one, save: () => {} };
+    render(null, win.document.body as unknown as Element);
+    render(h(App, props), win.document.body as unknown as Element);
+    $('.notices-close')!.click();
+    await tick();
+    assert.ok(!$('.notices'), 'at once');
+    render(h(App, { ...props }), win.document.body as unknown as Element);
+    await tick();
+    assert.ok(!$('.notices'), 'kept for this view');
+    win.matchMedia = media;
 });
 
 test('a saved view: what the data still has is shown; a filter value, an account or a period it does not know is dropped, a range kept to the days recorded', () => {

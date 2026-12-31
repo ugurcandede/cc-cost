@@ -335,5 +335,26 @@ for (const name of names) {
             }
             assert.deepEqual(errors, []);
         });
+
+        test('the notices hidden by their button stay hidden across a reload while they are the same; the focus goes to the heading', async () => {
+            const errors: string[] = [];
+            page.on('pageerror', (e) => errors.push(e.message));
+            await page.setViewportSize({ width: 1280, height: 900 });
+            await page.goto(`${server.url}/dashboard.html#overview`);
+            await page.evaluate(() => localStorage.clear());
+            await page.reload();
+            await page.locator('.notices li', { hasText: 'old pc' }).waitFor();
+            await page.locator('.notices-close').click();
+            await page.locator('.notices').waitFor({ state: 'detached' });
+            assert.equal(await page.evaluate(() => document.activeElement?.matches('.head h1')), true);
+            await page.reload();
+            await page.locator('[data-screen]').waitFor();
+            assert.equal(await page.locator('.notices').count(), 0);
+            // forgotten: the notices back
+            await page.evaluate(() => localStorage.removeItem('cc-cost-notices'));
+            await page.reload();
+            await page.locator('.notices li', { hasText: 'old pc' }).waitFor();
+            assert.deepEqual(errors, []);
+        });
     });
 }
