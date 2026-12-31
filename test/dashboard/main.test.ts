@@ -396,7 +396,8 @@ test('while the docked sidebar\'s width slides the chart is not redrawn; it is f
     resized();
     await frame();
     assert.equal(width(), '500');
-    await new Promise((r) => setTimeout(r, 300));
+    // however late a busy machine runs the timer
+    for (let i = 0; i < 150 && width() !== '400'; i++) await new Promise((r) => setTimeout(r, 20));
     assert.equal(width(), '400');
     // a slide cancelled ends too
     fire('transitionrun', side);

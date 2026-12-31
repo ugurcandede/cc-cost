@@ -251,7 +251,8 @@ test('a narrow window: the sidebar is icons and opens over the screen; closed ag
     draw({ route: 'models' });
     await tick();
     assert.equal($('aside')!.className, 'side collapsed overlay closing');
-    await new Promise((r) => setTimeout(r, 300));
+    // the 260 ms timer, however late a busy machine runs it
+    for (let i = 0; i < 150 && $('aside')!.className !== 'side collapsed reveal'; i++) await new Promise((r) => setTimeout(r, 20));
     assert.equal($('aside')!.className, 'side collapsed reveal', 'a screen picked closes it');
     // back on the screen it was opened on, it stays closed
     draw({ route: 'overview' });
