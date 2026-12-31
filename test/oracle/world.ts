@@ -64,13 +64,18 @@ export async function oracle(deps?: CliOptions['deps']): Promise<Oracle> {
 export const RESETS_NOW = new Date(E.resets.meta.now);
 export async function resetsOracle(deps?: CliOptions['deps']) {
     const root = tempDir('cc-cost-oracle-resets-');
-    fs.cpSync(path.join(FIXTURE, 'resets', 'solo'), path.join(root, 'solo'), { recursive: true });
     const data = path.join(root, 'data');
     fs.mkdirSync(data);
-    const claudeDirs = [path.join(root, 'solo', 'claude')];
-    const w = world({ data, claude: claudeDirs, config: { machine: 'solo', timezone: TZ, claudeDirs, accounts: accounts('Solo'), setup: true } });
-    const r = await cli(w, ['--offline'], { io: { now: () => new Date(E.resets.meta.sync) }, deps });
-    if (r.code !== 0) throw new Error(`sync failed: ${r.err}`);
+    const machine = async (name: string) => {
+        fs.cpSync(path.join(FIXTURE, 'resets', name), path.join(root, name), { recursive: true });
+        const claudeDirs = [path.join(root, name, 'claude')];
+        const w = world({ data, claude: claudeDirs, config: { machine: name, timezone: TZ, claudeDirs, accounts: accounts('Solo'), setup: true } });
+        const r = await cli(w, ['--offline'], { io: { now: () => new Date(E.resets.meta.sync[name]) }, deps });
+        if (r.code !== 0) throw new Error(`sync failed: ${r.err}`);
+        return w;
+    };
+    await machine('solo');
+    const w = await machine('solo-two'); // syncs last; either machine reads both
     const run = async (args: string[]) => {
         const out = await cli(w, [...args, '--no-sync', '--offline'], { io: { now: () => RESETS_NOW } });
         if (out.code !== 0) throw new Error(`${args.join(' ')} failed: ${out.err}`);

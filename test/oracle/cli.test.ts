@@ -287,3 +287,17 @@ test('limit resets: a window from a reset with no calls, a window cut by a reset
     const open = E.resets.rightNow[0];
     assert.ok(text.includes(fill(en.blocks.active, { left: open.left })), text);
 });
+
+test('one limit hit recorded by two machines counts once: blocks, plan, insights', async () => {
+    const { run } = await resetsOracle();
+    const e = E.resets;
+    const blocks = JSON.parse(await run(['blocks', '--json']));
+    same(blocks.reduce((a: number, b: any) => a + b[en.col.limitHits], 0), e.blocks.reduce((a: number, b: any) => a + b.hits, 0), 'hits in the windows');
+    const plan = JSON.parse(await run(['plan', '--json']));
+    same(plan.total.limitHits, e.plan.total.hits, 'plan: limit hits');
+    assert.deepEqual(plan.months.map((m: any) => [m.month, m.limitHits]), e.plan.months.map((m: any) => [m.month, m.hits]), 'plan: hits per month');
+    assert.deepEqual(plan.accounts.map((a: any) => [a.account, a.limitHits]), e.plan.accounts.map((a: any) => [a.account, a.hits]), 'plan: hits per account');
+    const ins = JSON.parse(await run(['insights', '--json']));
+    same(ins.rateLimitHits.total, e.hits.length, 'insights: limit hits');
+    same(ins.rateLimitHits.byType.five_hour, e.hits.length, 'insights: 5-hour limit hits');
+});

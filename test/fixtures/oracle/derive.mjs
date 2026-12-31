@@ -112,6 +112,10 @@ for (const [machine, folders] of Object.entries(machines)) {
         if (!seen.has(k)) seen.set(k, e);
     }
     limits.push(...seen.values());
+    // a limit period seen by another machine too counts once, at its first event (expected.md §10.1)
+    limits.sort((a, b) => (a.ts < b.ts ? -1 : 1));
+    limits.splice(0, limits.length, ...new Map(limits.map((l) => [[l.account, l.type, l.resetsAt].join('|'), l]).reverse()).values());
+    limits.sort((a, b) => (a.ts < b.ts ? -1 : 1));
     scanned[machine] = { files, callLines: lines, duplicates: lines - kept.size };
     for (const { l, u, account, file } of kept.values()) {
         const split = u.cache_creation;
@@ -293,7 +297,7 @@ function insights(cs, from, to) {
 // the days they were in use". Each account's days run from its first to its last day of use in view; the paid plans'
 // pace together is the sum of each paid account's own pace. A month's days are its days between the first and the last
 // day with usage in view (definition confirmed against cc-cost, expected.md §7). `hits`: the rejected limits in view.
-function planReport(cs, hits) {
+function planReport(cs, hits, accountList = ACCOUNTS) {
     const dates = [...new Set(cs.map((c) => c.date))].sort();
     const from = dates[0], to = dates.at(-1);
     const rejected = hits.filter((l) => l.status === 'rejected');
@@ -310,7 +314,7 @@ function planReport(cs, hits) {
         };
     });
     const days = daysBetween(from, to);
-    const accounts = ACCOUNTS.map((a) => {
+    const accounts = accountList.map((a) => {
         const g = cs.filter((c) => c.account === a.name);
         if (!g.length) return undefined;
         const own = [...new Set(g.map((c) => c.date))].sort();
@@ -478,8 +482,8 @@ const expected = {
     page,
 };
 // ---------- the second, small fixture: limit resets and a shared hour (resets/, expected.md §10)
-const RESETS_NOW = '2026-11-20T19:00:00.000Z', RESETS_SYNC = '2026-11-20T18:45:00.000Z';
-const R = readMachines(path.join(HERE, 'resets'), { solo: ['claude'] });
+const RESETS_NOW = '2026-11-20T19:00:00.000Z', RESETS_SYNC = { solo: '2026-11-20T18:45:00.000Z', 'solo-two': '2026-11-20T18:50:00.000Z' };
+const R = readMachines(path.join(HERE, 'resets'), { solo: ['claude'], 'solo-two': ['claude'] });
 const RB = windowsOf(R.calls, R.limits, RESETS_NOW);
 const rToday = parts(RESETS_NOW).date;
 expected.resets = {
@@ -489,6 +493,9 @@ expected.resets = {
     blocks: RB,
     rightNow: RB.filter((b) => b.active).map((b) => ({ account: b.account, left: hm(b.minutesLeft), minutesLeft: b.minutesLeft, cost: b.cost })),
     todayBlocks: RB.filter((b) => b.start < addDays(rToday, 1) + ' 00:00' && b.end > rToday + ' 00:00'),
+    // the limit hits, once per limit period, newest last; plan and insights count them
+    hits: R.limits.filter((l) => l.status === 'rejected').map((l) => ({ account: l.account, machine: l.machine, type: l.type, ts: l.ts, local: localHM(Date.parse(l.ts)) })),
+    plan: planReport(R.calls, R.limits, [SOLO]),
 };
 
 fs.writeFileSync(path.join(HERE, 'expected.json'), JSON.stringify(expected, null, 1) + '\n');

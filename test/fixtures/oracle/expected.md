@@ -300,3 +300,21 @@ The page on Nov 20: today's lane for Solo holds 08:55–10:00 ($0.03, 1 call), 1
 The main fixture under the same rules: Work's shared hour on Nov 12 (laptop's 13:00 record: c32 at minute 12:30 UTC, c33 at
 12:52) splits 1/2 and 1/2: 1 call each, 28,270 / 2 = 14,135 tokens each, cost exact halves: unchanged. Personal's Nov 2
 window (09:00 – 14:00 from its hit) holds all of c11–c13, which come after its start: unchanged.
+
+### 10.1 One limit hit seen by two machines
+
+docs/how-it-works.md ("retries within one limit period count once") and the owner's rule: a limit period is the account,
+the limit type and its reset time, whichever machine recorded it. A second machine, `solo-two` (folder `claude`, logged in
+to Solo, synced at 18:50 UTC), has one call and records the Nov 20 hit again:
+
+| Call | When | Input, write 1h, read, output | Arithmetic | Cost | Tokens |
+|---|---|---|---|---|---|
+| r11 | Nov 20 11:30, on solo-two | 11, 900, 4,000, 750 | 22 + 3,600 + 400 + 7,500 | 0.011522 | 5,661 |
+
+Its hit at 13:02 local has solo's resetsAt (15:00), so it is the same limit period: counted once, at its first event
+(13:00, on solo).
+- The 10:00 – 15:00 window: r09 + r11 = 0.014318 + 0.011522 = **0.025840**, **2 calls**, 6,809 + 5,661 = **12,470
+  tokens**, **1 hit** (not 2). Every other window as above.
+- Limit hits in all: **2** (Nov 18 20:10 on solo, Nov 20 13:00 on solo), both 5-hour limits: in `insights`
+  (rateLimitHits.total 2), `plan` (November 2, total 2; Solo 2) and the Limits screen's list (newest first: Nov 20 13:00
+  solo, Nov 18 20:10 solo).

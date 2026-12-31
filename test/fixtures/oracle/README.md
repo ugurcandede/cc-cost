@@ -69,6 +69,9 @@ the main fixture's figures stay as they are. It checks the reset rules of docs/h
 | Nov 19 | local hour 14 holds two calls at 14:05, one at 14:30, one at 14:40; the next window starts at 14:30 | 09:20–14:20 (2 whole calls), 14:30–19:30 (3): minute shares 1/3 and 2/3 of 4 calls, by the largest remainder |
 | Nov 20 | calls at 08:55 and 11:00, a hit at 13:00 resetting at 15:00, a call at 18:30 | **08:55–10:00** (cut at the reset's start), **10:00–15:00** (1 hit), 18:30–23:30 open, 3h 30m left |
 
+A second machine, `solo-two` (synced at 18:50 UTC), has one call (r11, Nov 20 11:30) and records the Nov 20 hit again
+(13:02, same reset time): one limit period, counted once in the windows, the limit hits, `plan` and `insights`.
+
 expected.md §10 works each by hand.
 
 ## What it does not cover

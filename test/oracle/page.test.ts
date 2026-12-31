@@ -334,6 +334,13 @@ describe('limit resets on the page', () => {
         assert.deepEqual(d.$$('.lanes .blk').map((b) => b.getAttribute('aria-label')), E.resets.todayBlocks.map(lane));
     });
 
+    test('limit hits: the one recorded by both machines listed once, at its first event', async () => {
+        d.page({ loaded: resets, now: RESETS_NOW, timezone: TZ, route: 'limits', lang: 'en', initial: { period: '30d' }, width: 640, room: 1280 });
+        await tick();
+        assert.deepEqual(d.$$('.hits li').map((li) => [text(li.querySelector('.strong')), text(li.querySelector('.soft'))]), [...E.resets.hits].reverse().map((x: any) => [
+            `${x.account}, ${en.limitTypes[x.type]}`, `${longDay(x.local.slice(0, 10))} ${x.local.slice(11)}, ${x.machine}`]));
+    });
+
     test('right now: the open block\'s time left and cost', async () => {
         d.page({ loaded: resets, now: RESETS_NOW, timezone: TZ, route: 'overview', lang: 'en', initial: { period: '30d' }, width: 640, room: 1280 });
         await tick();
