@@ -164,6 +164,8 @@ const dimension = (cs, key, label) => {
     const all = sum(cs, (c) => c.cost);
     return byCost([...group(cs, key)].map(([k, g]) => ({
         [label]: k, ...totals(g), share: sum(g, (c) => c.cost) / all, avgContext: sum(g, (c) => c.prompt) / g.length, sessions: new Set(g.map((c) => c.session)).size,
+        // the tokens of the calls priced at a long-prompt rate (the page's "{tokens} tokens at the long-context price")
+        tierTokens: sum(g.filter((c) => c.longPrompt), (c) => c.input + c.write5m + c.write1h + c.read + c.output),
     })));
 };
 const inRange = (cs, from, to) => cs.filter((c) => c.date >= from && c.date <= to);
@@ -243,7 +245,10 @@ function insights(cs, from, to) {
         avgContext: promptAll / t.calls, maxContext: t.maxContext,
         hitRatio: t.read / promptAll,
         readCostShare: it.read / t.cost, writeCostShare: it.write / t.cost,
+        // "1-hour tier: {tier}" beside the writes' share of cost: the 1-hour part of the cache-write tokens (cc-cost's
+        // reading, confirmed in expected.md §6; by cost it would be oneHourShareOfWriteCost)
         oneHourWriteCost: sum(cs, (c) => c.byType.write1h), oneHourShareOfWriteCost: sum(cs, (c) => c.byType.write1h) / it.write,
+        oneHourShareOfWriteTokens: t.write1h / (t.write5m + t.write1h),
         buckets: [0, 1, 2, 3].map((b) => {
             const g = cs.filter((c) => bucketOf(c.prompt) === b);
             return { calls: g.length, cost: sum(g, (c) => c.cost), costShare: sum(g, (c) => c.cost) / t.cost };
@@ -258,7 +263,14 @@ function insights(cs, from, to) {
     };
 }
 
-function planReport(cs, from, to) {
+// docs/configuration.md "Accounts and plans": "The plan multiple sets the accounts in view against their paid plans, over
+// the days they were in use". Each account's days run from its first to its last day of use in view; the paid plans'
+// pace together is the sum of each paid account's own pace. A month's days are its days between the first and the last
+// day with usage in view (definition confirmed against cc-cost, expected.md §7). `hits`: the rejected limits in view.
+function planReport(cs, hits) {
+    const dates = [...new Set(cs.map((c) => c.date))].sort();
+    const from = dates[0], to = dates.at(-1);
+    const rejected = hits.filter((l) => l.status === 'rejected');
     const months = [...group(cs, (c) => c.date.slice(0, 7))].sort(([a], [b]) => (a < b ? -1 : 1)).map(([month, g]) => {
         const mFrom = month + '-01' > from ? month + '-01' : from;
         const mEnd = addDays(addDays(month + '-01', 31).slice(0, 7) + '-01', -1);
@@ -268,25 +280,28 @@ function planReport(cs, from, to) {
         const per30 = (cost / days) * 30;
         return {
             month, cost, days, per30, multiples: Object.fromEntries(Object.entries(PLAN_PRICE).map(([p, price]) => [p, per30 / price])),
-            hits: limits.filter((l) => l.status === 'rejected' && parts(l.ts).date.slice(0, 7) === month).length,
+            hits: rejected.filter((l) => parts(l.ts).date.slice(0, 7) === month).length,
         };
     });
     const days = daysBetween(from, to);
     const accounts = ACCOUNTS.map((a) => {
         const g = cs.filter((c) => c.account === a.name);
+        if (!g.length) return undefined;
+        const own = [...new Set(g.map((c) => c.date))].sort();
+        const aDays = daysBetween(own[0], own.at(-1));
         const cost = sum(g, (c) => c.cost);
-        const price = PLAN_PRICE[a.plan];
-        const hits = limits.filter((l) => l.account === a.name && l.status === 'rejected' && parts(l.ts).date >= from && parts(l.ts).date <= to).length;
-        return { account: a.name, plan: a.plan, price: price ?? null, days, cost, per30: (cost / days) * 30, multiple: price ? ((cost / days) * 30) / price : null, hits };
-    }).filter((a) => a.cost > 0);
+        const price = a.plan === 'free' ? 0 : PLAN_PRICE[a.plan]; // a sponsored seat costs nothing (rates.md)
+        const per30 = (cost / aDays) * 30;
+        return { account: a.name, plan: a.plan, price: price ?? null, days: aDays, cost, per30, multiple: price ? per30 / price : null, hits: rejected.filter((l) => l.account === a.name).length };
+    }).filter(Boolean).sort((a, b) => b.cost - a.cost);
     const paid = accounts.filter((a) => a.price);
-    const paidCost = sum(paid, (a) => a.cost), paidPrice = sum(paid, (a) => a.price);
+    const paidPrice = sum(paid, (a) => a.price), paidPer30 = sum(paid, (a) => a.per30);
     const all = sum(cs, (c) => c.cost);
     return {
         days, months, accounts,
         // the whole range: its cost over 30 days at its pace, against every plan
-        total: { days, cost: all, per30: (all / days) * 30, multiples: Object.fromEntries(Object.entries(PLAN_PRICE).map(([p, price]) => [p, ((all / days) * 30) / price])), hits: sum(months, (m) => m.hits) },
-        combined: { n: paid.length, price: paidPrice, cost: paidCost, per30: (paidCost / days) * 30, multiple: ((paidCost / days) * 30) / paidPrice },
+        total: { days, cost: all, per30: (all / days) * 30, multiples: Object.fromEntries(Object.entries(PLAN_PRICE).map(([p, price]) => [p, ((all / days) * 30) / price])), hits: rejected.length },
+        combined: { n: paid.length, price: paidPrice, cost: sum(paid, (a) => a.cost), per30: paidPer30, multiple: paidPrice ? paidPer30 / paidPrice : null },
         sponsored: accounts.filter((a) => a.plan === 'free').map((a) => a.account),
     };
 }
@@ -313,7 +328,7 @@ function cliReports(cs, from, to) {
         skills: dimension(cs, (c) => c.skill, 'skill'),
         mcp: dimension(cs, (c) => c.mcp, 'mcp'),
         insights: insights(cs, from, to),
-        plan: planReport(cs, from, to),
+        plan: planReport(cs, limits.filter((l) => parts(l.ts).date >= from && parts(l.ts).date <= to)),
     };
 }
 
@@ -322,42 +337,59 @@ const PERIODS = {
     today: [TODAY, TODAY], '7d': [addDays(TODAY, -6), TODAY], '30d': [addDays(TODAY, -29), TODAY],
     month: [TODAY.slice(0, 8) + '01', TODAY], all: [FIRST_DAY, TODAY],
 };
-const workdays = (from, to) => {
-    let n = 0;
-    for (let d = from; d <= to; d = addDays(d, 1)) if (weekdayOf(d) >= 1 && weekdayOf(d) <= 5) n++;
-    return n;
-};
 const monthEnd = addDays(addDays(TODAY.slice(0, 8) + '01', 31).slice(0, 8) + '01', -1);
 
-function pagePeriod(cs, [from, to], name, accountsInView) {
+// `cs`: the calls the filters keep, every date. Definitions confirmed against cc-cost (expected.md §9): the pace counts
+// the days from the period's start, or from the first day the filters keep when that is later (days before a record
+// starts are not idle days); per workday is the weekdays' cost over the weekdays; the active days are counted of the
+// calendar days from the first to the last day with usage; the comparison is with the same span just before, only when
+// the record covers all of it.
+function pagePeriod(cs, [since, to], name, accountsInView) {
+    const first = cs.map((c) => c.date).sort()[0];
+    const from = since > first ? since : first;
     const g = inRange(cs, from, to);
     const t = totals(g);
     const days = daysBetween(from, to);
     const dailyAvg = t.cost / days;
+    const weekdays = [];
+    for (let d = from; d <= to; d = addDays(d, 1)) if (weekdayOf(d) >= 1 && weekdayOf(d) <= 5) weekdays.push(d);
+    const active = [...new Set(g.map((c) => c.date))].sort();
     const mtd = sum(inRange(cs, TODAY.slice(0, 8) + '01', TODAY), (c) => c.cost);
-    const prev = name === 'all' ? null : inRange(cs, addDays(from, -days), addDays(from, -1));
+    const span = daysBetween(since, to);
+    const prevFrom = addDays(since, -span);
+    const prev = name === 'all' || first > prevFrom ? null : inRange(cs, prevFrom, addDays(since, -1));
     const prevCost = prev && sum(prev, (c) => c.cost);
     const it = items(g);
-    const paid = ACCOUNTS.filter((a) => accountsInView.includes(a.name) && PLAN_PRICE[a.plan]);
-    const paidCost = sum(g.filter((c) => paid.some((a) => a.name === c.account)), (c) => c.cost);
-    const paidPrice = sum(paid, (a) => PLAN_PRICE[a.plan]);
     const chart = [];
-    for (let d = from; d <= to; d = addDays(d, 1)) {
+    for (let d = since; d <= to; d = addDays(d, 1)) {
         const day = g.filter((c) => c.date === d);
         const split = (k) => Object.fromEntries([...group(day, k)].map(([x, y]) => [x, sum(y, (c) => c.cost)]));
         chart.push({ date: d, cost: sum(day, (c) => c.cost), model: split((c) => c.model), account: split((c) => c.account), project: split((c) => c.project), machine: split((c) => c.machine) });
     }
     const heat = [...group(g, (c) => c.weekday + ' ' + String(c.hour).padStart(2, '0'))].map(([k, y]) => ({ cell: k, cost: sum(y, (c) => c.cost), calls: y.length })).sort((a, b) => b.cost - a.cost);
     const hits = limits.filter((l) => l.status === 'rejected' && accountsInView.includes(l.account) && parts(l.ts).date >= from && parts(l.ts).date <= to);
+    const plan = g.length ? planReport(g, hits) : null;
     return {
-        from, to, days, total: t.cost, calls: t.calls, perCall: t.calls ? t.cost / t.calls : null,
-        activeDays: new Set(g.map((c) => c.date)).size,
-        dailyAvg, workdays: workdays(from, to), perWorkday: t.cost / workdays(from, to),
-        monthEnd: mtd + dailyAvg * (daysBetween(TODAY, monthEnd) - 1), // the days of the month after today, at this pace
-        prevFrom: prev ? addDays(from, -days) : null, prevCost, change: prevCost ? (t.cost - prevCost) / prevCost : null,
+        since, from, to, span, days, total: t.cost, calls: t.calls, perCall: t.calls ? t.cost / t.calls : null,
+        activeDays: active.length, calendar: active.length ? daysBetween(active[0], active.at(-1)) : 0,
+        dailyAvg, workdays: weekdays.length, perWorkday: sum(g.filter((c) => weekdays.includes(c.date)), (c) => c.cost) / weekdays.length,
+        // cc-cost's month-end estimate: the whole month at the period's pace (definition confirmed, expected.md §9, with a
+        // recommendation); this month so far plus the days after today at that pace is kept beside it for the record
+        monthEnd: dailyAvg * daysBetween(TODAY.slice(0, 8) + '01', monthEnd),
+        monthEndFromMonthSoFar: mtd + dailyAvg * (daysBetween(TODAY, monthEnd) - 1),
+        prevFrom: prev ? prevFrom : null, prevCost, change: prevCost ? (t.cost - prevCost) / prevCost : null,
         cache: Object.fromEntries(Object.entries(it).map(([k, v]) => [k, { cost: v, share: t.cost ? v / t.cost : 0 }])),
         saved: sum(g, (c) => c.readAtInput - c.byType.read),
-        paid: { price: paidPrice, cost: paidCost, multiple: paidPrice ? ((paidCost / days) * 30) / paidPrice : null },
+        // the Sessions screen's cost by context size, the estimate cc-cost documents ("calls are not priced one by one"):
+        // each archived row (a day, project, session, model, attribution and account on one machine) goes whole to the
+        // bucket of its mean context; the calls per bucket are exact
+        bucketsByRow: [0, 1, 2, 3].map((b) => {
+            const rows = [...group(g, (c) => [c.machine, c.date, c.project, c.session, c.model, c.agent, c.skill, c.mcp, c.account, c.bg].join('|')).values()];
+            const inB = rows.filter((r) => bucketOf(sum(r, (c) => c.prompt) / r.length) === b);
+            return { calls: g.filter((c) => bucketOf(c.prompt) === b).length, cost: sum(inB.flat(), (c) => c.cost), costShare: sum(inB.flat(), (c) => c.cost) / t.cost };
+        }),
+        // the receipt's "You pay" and plan multiple, the sidebar's: the paid plans of the accounts in use in view
+        paid: plan ? { price: plan.combined.price, cost: plan.combined.cost, multiple: plan.combined.multiple } : null,
         chart,
         models: dimension(g, (c) => c.model, 'model'),
         projects: dimension(g, (c) => c.project, 'project'),
@@ -370,11 +402,11 @@ function pagePeriod(cs, [from, to], name, accountsInView) {
             const y = g.filter((c) => c.account === a.name);
             const cost = sum(y, (c) => c.cost);
             const price = PLAN_PRICE[a.plan];
-            return { account: a.name, plan: a.plan, price: price ?? null, cost, share: t.cost ? cost / t.cost : 0, multiple: price ? ((cost / days) * 30) / price : null };
+            return { account: a.name, plan: a.plan, price: price ?? null, cost, share: t.cost ? cost / t.cost : 0, multiple: plan?.accounts.find((x) => x.account === a.name)?.multiple ?? null };
         }),
         heat, busiest: heat[0]?.cell ?? null,
         hits: hits.map((h) => ({ account: h.account, machine: h.machine, type: h.type, ts: h.ts, local: localHM(Date.parse(h.ts)) })),
-        plan: planReport(g, from, to).months,
+        plan: plan?.months ?? [],
     };
 }
 

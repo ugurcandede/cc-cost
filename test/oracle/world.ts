@@ -15,7 +15,7 @@ export const E: any = JSON.parse(fs.readFileSync(path.join(FIXTURE, 'expected.js
 export const TZ: string = E.meta.timezone;
 export const NOW = new Date(E.meta.now);
 
-const uuid = (n: number) => `00000000-0000-4000-8000-${n.toString(16).padStart(12, '0')}`;
+const uuid = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`; // as the fixture writes them: 0xa1 → …000000000161
 // The account ids cc-cost makes from the logins (src/scan/accounts.ts), by the names the configs give them
 export const IDS: Record<string, string> = {
     Personal: accountId(uuid(0xa1), uuid(0xb1)),

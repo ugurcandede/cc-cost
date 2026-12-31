@@ -97,12 +97,12 @@ for (const [name, view, e] of views)
             const perDay = stat(T.ov.perDay);
             assert.equal(perDay.value, usd(e.dailyAvg), 'daily average');
             assert.ok(perDay.notes.includes(fill(T.ov.perWorkday, { cost: usd(e.perWorkday) })), `per workday: ${perDay.notes}`);
-            assert.ok(perDay.notes.includes(fill(en.ins.activeOf, { active: e.activeDays, calendar: e.days })), `active days: ${perDay.notes}`);
+            assert.ok(perDay.notes.includes(fill(en.ins.activeOf, { active: e.activeDays, calendar: e.calendar })), `active days: ${perDay.notes}`);
             assert.equal(stat(T.ov.projected).value, usd(e.monthEnd), 'month-end estimate');
-            const against = e.prevCost === null ? stat(T.ov.againstAll) : stat(plural(T.ov.against, e.days));
+            const against = name === 'all' ? stat(T.ov.againstAll) : stat(plural(T.ov.against, e.span));
             const change = e.change === null ? '–' : `${e.change > 0 ? '+' : ''}${Math.round(e.change * 100)}%`;
             assert.equal(against.value, change, 'against the days before');
-            if (e.prevCost !== null) assert.deepEqual(against.notes, [fill(T.ov.before, { cost: usd(e.prevCost) })]);
+            assert.deepEqual(against.notes, [e.prevCost === null ? T.ov.noCompare : fill(T.ov.before, { cost: usd(e.prevCost) })]);
             const calls = stat(T.ov.calls);
             assert.equal(calls.value, int(e.calls), 'calls');
             assert.deepEqual(calls.notes, [fill(en.ins.perCall, { cost: usd(e.perCall) })], 'cost per call');
@@ -135,9 +135,9 @@ for (const [name, view, e] of views)
 test('right now: today\'s cost, each open 5-hour block with its time left and cost', async () => {
     await show('overview');
     assert.equal(text(d.$('.now strong')), usd(E.page.periods.today.total), 'today');
-    const blocks = d.$$('.now .block').map((b) => text(b));
+    const blocks = d.$$('.now .block').map((b) => [...b.children].map((c) => text(c)));
     assert.deepEqual(blocks, E.page.rightNow.map((b: any) =>
-        `${fill(T.ov.block, { name: b.account })} ${fill(T.ov.blockLeft, { left: hm(b.minutesLeft), cost: usd(b.cost) })}`));
+        [fill(T.ov.block, { name: b.account }), fill(T.ov.blockLeft, { left: hm(b.minutesLeft), cost: usd(b.cost) })]));
 });
 
 test('what stands out: the limit hits', async () => {
@@ -166,8 +166,9 @@ for (const [name, view, e] of views.filter(([n]) => ['30d', 'month', 'all', 'Wor
     describe(`screens, ${name}`, () => {
         test('models: cost, share, calls, average context, cache read, output', async () => {
             await show('models', view);
-            assert.deepEqual(rows('.by-model tbody tr').map((r) => [r[0]!.replace(/ \d.*$/, ''), ...r.slice(1)]),
-                e.models.map((m: any) => [m.model, usd(m.cost), pct(m.share), int(m.calls), tokens(m.avgContext), tokens(m.read), tokens(m.output)]));
+            const got = d.$$('.by-model tbody tr').map((tr) => [text(tr.querySelector('th .cut')), text(tr.querySelector('th .note')), ...[...tr.querySelectorAll('td')].map(text)]);
+            assert.deepEqual(got, e.models.map((m: any) => [m.model, m.tierTokens ? fill(T.md.tier, { tokens: tokens(m.tierTokens) }) : '',
+                usd(m.cost), pct(m.share), int(m.calls), tokens(m.avgContext), tokens(m.read), tokens(m.output)]));
         });
 
         test('projects: calls, cost, share, sessions, average context', async () => {
@@ -183,8 +184,14 @@ for (const [name, view, e] of views.filter(([n]) => ['30d', 'month', 'all', 'Wor
                 return `${shortDay(local.date)} ${String(local.hour).padStart(2, '0')}:${iso.slice(14, 16)}`;
             };
             const duration = (m: number) => (m < 60 ? fill(en.dash.ss.min, { m }) : hm(m));
+            // start, last active and duration are the session's own, from all of its calls, whatever the filters
+            const whole = (id: string) => E.calls.filter((c: any) => c.session === id).map((c: any) => c.ts).sort();
+            const minutes = (ts: string[]) => Math.round((Date.parse(ts.at(-1)!) - Date.parse(ts[0]!)) / 6e4);
             assert.deepEqual(rows('.sessions .list tbody tr').map((r) => [r[0]!.slice(0, 8), ...r.slice(1, 4), r[4], r[5]!.replace(en.dash.ss.big, ''), r[6]]),
-                e.sessions.slice(0, 15).map((s: any) => [s.id8, clock(s.first), clock(s.last), duration(s.minutes), int(s.calls), tokens(s.avgContext), usd(s.cost)]));
+                e.sessions.slice(0, 15).map((s: any) => {
+                    const ts = whole(s.session);
+                    return [s.id8, clock(ts[0]!), clock(ts.at(-1)!), duration(minutes(ts)), int(s.calls), tokens(s.avgContext), usd(s.cost)];
+                }));
         });
 
         test('agents and tools: main thread and subagents, skills, MCP servers', async () => {
@@ -231,7 +238,8 @@ for (const [name, view, e] of views.filter(([n]) => ['30d', 'month', 'all', 'Wor
 
         test('limits: the limit hits and the busiest hours', async () => {
             await show('limits', view);
-            assert.deepEqual(d.$$('.hits li').map((li) => [text(li.querySelector('.strong')), text(li.querySelector('.soft'))]), e.hits.map((x: any) => [
+            // newest first
+            assert.deepEqual(d.$$('.hits li').map((li) => [text(li.querySelector('.strong')), text(li.querySelector('.soft'))]), [...e.hits].reverse().map((x: any) => [
                 `${x.account}, ${en.limitTypes[x.type]}`, `${longDay(x.local.slice(0, 10))} ${x.local.slice(11)}, ${x.machine}`]));
             const cells = d.$$('.heat-grid .cell').map((c) => c.getAttribute('aria-label') ?? '');
             assert.equal(cells.length, 7 * 24, 'a cell per weekday and hour');
@@ -274,7 +282,7 @@ test('models: the prices in use', async () => {
 test('sessions: calls by context size, over all of it', async () => {
     await show('sessions', { period: 'all' });
     assert.deepEqual(d.$$('.bucket').map((b) => text(b.querySelector('.soft'))),
-        E.cli.insights.buckets.map((b: any) => fill(en.dash.ss.bucket, { calls: int(b.calls), pct: pct(b.costShare) })));
+        E.page.periods.all.bucketsByRow.map((b: any) => fill(en.dash.ss.bucket, { calls: int(b.calls), pct: pct(b.costShare) })));
 });
 
 test('machines: days with data, over all of it; the accounts card', async () => {

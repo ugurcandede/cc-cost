@@ -100,6 +100,8 @@ current login), then the stored account (none on a first sync), then the folder'
   + 0.000050 + 0.059862 = **1.709583**, 18 calls, across both machines.
 - Session de5c0004: 5 calls, 0.863268, first 08:40 UTC, last 12:10 UTC (210 minutes), largest prompt 54,010 (c15),
   average prompt (40,020 + 45,015 + 48,012 + 50,030 + 54,010) / 5 = **47,417.4**. Listed by its first 8 characters.
+  `sessions --json` gives its first and last **day** (2026-11-02 both); the page its times (09:40 – 13:10, 3h 30m),
+  from all of the session's calls whatever the filters (with Work picked it still starts at 09:40, Personal's part).
 - Agents: `Explore` = c05 + c06 = **0.002355**, 2 calls; `main` = the other 37 (the background call c20 has no
   subagent type, so it is `main`).
 - Skills: `code-review` = c03 = 0.055080, 1 call. MCP: `github` = c04 = 0.026824, 1 call.
@@ -114,7 +116,8 @@ current login), then the stored account (none on a first sync), then the folder'
   **81.7%**.
 - What drives cost (label `item`): cache read 0.2171, cache write 1.82765, output 0.971245, uncached input 0.040217,
   web search 0.03 (3 searches × $0.01). Cache reads = 0.2171 / 3.0862115 = **7.0%** of cost; writes **59.2%**; the
-  1-hour tier is 1.7974 of the 1.82765 written (*assumed*: "1-hour tier" names its cost).
+  1-hour tier (definition confirmed: its share of the cache-write **tokens**) = 305,000 / 313,000 = **97.4%** (by cost
+  it would be 1.7974 / 1.82765 = 98.3%).
 - Context buckets (label: under 50K, 50K–200K, 200K–500K, 500K and over, by prompt): 33 / 4 / 1 / 1 calls (50K–200K:
   c15 54,010, c25 100,000, c26 100,001, c14 50,030; 200K–500K: c27; 500K+: c23).
 - Thinking = (300 + 1,200) / 62,360 output = **2.4%**.
@@ -130,14 +133,19 @@ current login), then the stored account (none on a first sync), then the folder'
 
 ## 7. Plans (`plan`, the Limits screen)
 
-*Assumed* throughout: a month's days are its days inside the range (first recorded day … today); "per 30 days" =
-cost / days × 30; a plan multiple = that / the plan's monthly price.
+Definitions confirmed against cc-cost after the first run (the first two are documented: configuration.md, "the plan
+multiple sets the accounts in view against their paid plans, over the days they were in use"):
+- an account's days run from its first to its last day of use in view; per 30 days = its cost / those days × 30;
+- the paid plans together: the sum of the paid accounts' own per-30-day figures, over the sum of their prices;
+- a month's days are its calendar days between the first and the last day with usage in view (idle days between count);
+- a sponsored seat's price is $0 and it has no multiple.
 
 - October: 0.8322435 over Oct 10–31 = 22 days → per 30 days 1.134877; × Max 5x = 0.0113. November: 2.253968 over
   12 days → **5.634919**; × Pro = 0.2817, × Max 5x = 0.0563, × Team Premium = 0.0451. Hits: October 0, November 2.
-- Per account over 34 days: Personal 1.282791 / 34 × 30 / 100 = **0.011319**; Work 1.5324985 / 34 × 30 / 125 =
-  0.010818; Club sponsored (no multiple, named under it).
-- Together: 2 paid plans, $225/month; (1.282791 + 1.5324985) / 34 × 30 / 225 = **0.011040**.
+- Total: 34 days, 3.0862115 → 2.723128 per 30 days.
+- Work: Oct 30 – Nov 12 = 14 days, 1.5324985 / 14 × 30 = 3.283925 → / 125 = **0.026271**. Personal: Oct 10 – Nov 2 =
+  24 days, 1.282791 / 24 × 30 = 1.603489 → / 100 = **0.016035**, 1 hit. Club: Nov 6 – 12 = 7 days, sponsored.
+- Together: 2 paid plans, $225/month; (3.283925 + 1.603489) / 225 = 4.887414 / 225 = **0.021722**.
 
 ## 8. 5-hour windows (the rules of Task 1, see README)
 
@@ -145,8 +153,8 @@ UTC minutes; per account across machines; background calls count; start at the f
 the next at the first call at or after the end; a rejected five_hour hit fixes its window to resetsAt − 5 h … resetsAt.
 A window's cost, calls and tokens come from the hourly records (one machine, local hour, model, account): "an hour whose
 calls fall on both sides of a window's start is shared between the two windows by its minutes" (how-it-works, "5-hour
-windows", added with Task 1). Limit hits per window (*assumed*): every rejected hit of the account inside it, the weekly
-one included. A window's tokens (*assumed*): input + cache writes + cache reads + output.
+windows", added with Task 1). Limit hits per window (confirmed): every rejected hit of the account inside it, the weekly
+one included. A window's tokens (confirmed): input + cache writes + cache reads + output.
 
 | Account | Window (local) | Calls | Cost |
 |---|---|---|---|
@@ -185,33 +193,42 @@ dashboard counts its periods and ranges in the browser's time zone"):
 
 30 days = all − Oct 10 = 3.0862115 − 0.152232 = 2.9339795.
 
-- Daily average (*assumed*: total / days of the period): 30 days 2.9339795 / 30 = **0.0977993**.
-- Per workday (*assumed*: total / Monday-to-Friday days in the period): Oct 14 (Wed) … Nov 12 (Thu) has 22 → **0.133363**.
-- Month-end estimate (*assumed*: this month so far + daily average × the days of the month after today): 30 days:
-  2.253968 + 0.0977993 × 18 = **4.014356**; This month: 2.253968 / 12 × 30 = **5.634919**.
-- Against the days before (label "Against the {n} days before"; *assumed*: the n days just before the period): 30 days
-  against Sep 14 – Oct 13 = 0.152232 (Oct 10) → (2.9339795 − 0.152232) / 0.152232 = **+1827.3%**; This month against
-  Oct 20 – 31 = 0.084259 + 0.300040 + 0.151072 + 0.1446405 = 0.6800115 → **+231.5%**.
+- Daily average (definition confirmed: total / the days from the period's start, or from the first day the filters keep
+  when later, to today): 30 days 2.9339795 / 30 = **0.0977993**; Work picked: from Oct 30, 1.5324985 / 14 = 0.109464.
+- Per workday (definition confirmed: the weekdays' cost / the weekdays): Oct 14 (Wed) … Nov 12 (Thu) has 22 weekdays
+  costing 2.4828675 → **0.112858**. (First reading: total / weekdays = 0.133363.)
+- Active days: 9 of **24** calendar days (definition confirmed: from the first to the last day with usage, Oct 20 – Nov
+  12, as the terminal's insights count them).
+- Month-end estimate (definition confirmed, with a recommendation below): the whole month at the period's pace, shown
+  when the period ends today: 30 days 0.0977993 × 30 = **2.933979**; This month 2.253968 / 12 × 30 = **5.634919**.
+  (First reading: this month so far + the pace × the days after today = 4.014356 for 30 days.)
+- Against the days before (definition confirmed: the same span just before the period, only when the record covers all
+  of it): 30 days would compare with Sep 14 – Oct 13, before the first record (Oct 10), so "nothing recorded to compare
+  with"; This month against Oct 20 – 31 = 0.084259 + 0.300040 + 0.151072 + 0.1446405 = 0.6800115 → **+231.5%**.
 - Cost per call (label "{cost} per call"): 30 days 2.9339795 / 37 = 0.0792968.
 - Cache breakdown (label `dash`: Cache read, Cache write, Output, Uncached input, Web search): each token type's cost
   and share of the total, as in §6, for the period.
-- Plan multiple (label "Over 30 days at this pace, the API equivalent is {x}× what you pay"; *assumed*: the paid
-  accounts' cost / days × 30 / their prices together; sponsored seats out): 30 days, Personal 1.130559 + Work
-  1.5324985 = 2.6630575 / 30 × 30 / 225 = **0.011836**.
+- Plan multiple (label "Over 30 days at this pace, the API equivalent is {x}× what you pay"): as §7 over the period's
+  calls: 30 days, Personal Oct 20 – Nov 2 (14 days) 1.130559 → 2.422626, Work 14 days → 3.283925; (2.422626 +
+  3.283925) / 225 = **0.025362**.
 - Daily chart: one bar per day of the period, the day's total; split by model, account, project or machine, each
   part the day's sum for it (§3).
 - Tables: §4, §5 restricted to the period; share = cost / the period's total.
-- Sidebar account cards (*assumed*: the account's cost in the period, its share of the period's total, its multiple as
-  above with its own price): 30 days, Personal 1.130559 (38.5%), Work 1.5324985 (52.2%), Club 0.270922 (9.2%).
+- Sidebar account cards: the account's cost in the period, its share of the period's total, its multiple as §7: 30 days,
+  Personal 1.130559 (38.5%, 0.0242×), Work 1.5324985 (52.2%, 0.0263×), Club 0.270922 (9.2%, sponsored).
 - Right now: Work 3h 32m left, 0.084838 in the block; Club 3h 45m left, 0.059862.
-- Today's blocks (*assumed*: windows that overlap today's local day): Work 23:40 (yesterday) – 04:40, 08:52 – 13:52,
+- Today's blocks (confirmed: the windows that overlap today's local day): Work 23:40 (yesterday) – 04:40, 08:52 – 13:52,
   13:52 – 18:52 (open); Club 14:05 – 19:05 (open).
 - Busiest hours (label "Cost by weekday and hour"): 30 days, the costliest cell is Monday 09 (c11, 0.400080); then
   Monday 14 (c16 c17 c18 = 0.228400 + 0.058100 + 0.054236 = 0.340736), Saturday 23 (c07, 0.300040).
-- Limit hits: 30 days, Personal's 5-hour limit on Nov 2 at 12:30 CET on desk, Club's weekly limit on Nov 6 at 16:50
-  CET on laptop.
+- Limit hits, newest first: 30 days, Club's weekly limit on Nov 6 at 16:50 CET on laptop, Personal's 5-hour limit on
+  Nov 2 at 12:30 CET on desk.
+- Calls by context size (Sessions screen): calls exact (33 / 4 / 1 / 1); the cost per size is cc-cost's documented
+  estimate, each archived row whole in the bucket of its mean context, so c23's 522,011-token call sits in a row averaging
+  151,645 and the 500K+ bucket shows "1 calls, 0.0% of the cost" (72.0 / 28.0 / 0.0 / 0.0); by call it would be 85.0 /
+  9.3 / 0.9 / 4.8.
 - Data card: last sync today 15:00 (laptop's), desk 14:10; records cover Oct 10 – Nov 12.
-- Account Work picked, 30 days: 1.5324985, 21 calls; its multiple against Team Premium alone: 1.5324985 / 30 × 30 / 125
-  = 0.012260.
+- Account Work picked, 30 days: 1.5324985, 21 calls; the pace from its first day, Oct 30 (14 days); its multiple against
+  Team Premium alone: 1.5324985 / 14 × 30 / 125 = 0.026271.
 - Model filter `opus`, 30 days: every Opus 5.5 call and the fast one minus c01 c02 (Oct 10): 2.102608 + 0.228400 −
   0.152232 = **2.178776**, 17 calls.

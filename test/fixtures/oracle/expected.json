@@ -2271,7 +2271,8 @@
     },
     "share": 0.6812909614263312,
     "avgContext": 57533.444444444445,
-    "sessions": 6
+    "sessions": 6,
+    "tierTokens": 0
    },
    {
     "model": "claude-sonnet-5-5",
@@ -2295,7 +2296,8 @@
     },
     "share": 0.22867454158601896,
     "avgContext": 21902.615384615383,
-    "sessions": 6
+    "sessions": 6,
+    "tierTokens": 0
    },
    {
     "model": "claude-opus-5-5-fast",
@@ -2319,7 +2321,8 @@
     },
     "share": 0.07400659352089123,
     "avgContext": 30050,
-    "sessions": 1
+    "sessions": 1,
+    "tierTokens": 0
    },
    {
     "model": "claude-haiku-5-5",
@@ -2343,7 +2346,8 @@
     },
     "share": 0.016027903466758513,
     "avgContext": 66485.85714285714,
-    "sessions": 4
+    "sessions": 4,
+    "tierTokens": 343401
    }
   ],
   "machines": [
@@ -2370,6 +2374,7 @@
     "share": 0.8012402908873871,
     "avgContext": 50931,
     "sessions": 7,
+    "tierTokens": 0,
     "accounts": [
      {
       "account": "Personal",
@@ -2393,7 +2398,8 @@
       },
       "share": 0.5187611437574536,
       "avgContext": 28279.615384615383,
-      "sessions": 4
+      "sessions": 4,
+      "tierTokens": 0
      },
      {
       "account": "Work",
@@ -2417,7 +2423,8 @@
       },
       "share": 0.4812388562425465,
       "avgContext": 77700.81818181818,
-      "sessions": 4
+      "sessions": 4,
+      "tierTokens": 0
      }
     ]
    },
@@ -2444,6 +2451,7 @@
     "share": 0.19875970911261265,
     "avgContext": 39562.86666666667,
     "sessions": 5,
+    "tierTokens": 343401,
     "accounts": [
      {
       "account": "Work",
@@ -2467,7 +2475,8 @@
       },
       "share": 0.5583377960579673,
       "avgContext": 54401.2,
-      "sessions": 3
+      "sessions": 3,
+      "tierTokens": 343401
      },
      {
       "account": "Club",
@@ -2491,7 +2500,8 @@
       },
       "share": 0.4416622039420326,
       "avgContext": 9886.2,
-      "sessions": 2
+      "sessions": 2,
+      "tierTokens": 0
      }
     ]
    }
@@ -2519,7 +2529,8 @@
     },
     "share": 0.49656301909315015,
     "avgContext": 66605.76190476191,
-    "sessions": 7
+    "sessions": 7,
+    "tierTokens": 343401
    },
    {
     "account": "Personal",
@@ -2543,7 +2554,8 @@
     },
     "share": 0.4156523297252958,
     "avgContext": 28279.615384615383,
-    "sessions": 4
+    "sessions": 4,
+    "tierTokens": 0
    },
    {
     "account": "Club",
@@ -2567,7 +2579,8 @@
     },
     "share": 0.0877846511815538,
     "avgContext": 9886.2,
-    "sessions": 2
+    "sessions": 2,
+    "tierTokens": 0
    }
   ],
   "accountsByMachine": [
@@ -2683,7 +2696,8 @@
     },
     "share": 0.5539422687006381,
     "avgContext": 53814.22222222222,
-    "sessions": 6
+    "sessions": 6,
+    "tierTokens": 0
    },
    {
     "project": "web",
@@ -2707,7 +2721,8 @@
     },
     "share": 0.2314995261990307,
     "avgContext": 49128.78571428572,
-    "sessions": 4
+    "sessions": 4,
+    "tierTokens": 343401
    },
    {
     "project": "a-very-long-project-name-for-layout-checks-0123456789",
@@ -2731,7 +2746,8 @@
     },
     "share": 0.21455820510033088,
     "avgContext": 22761.14285714286,
-    "sessions": 2
+    "sessions": 2,
+    "tierTokens": 0
    }
   ],
   "sessions": [
@@ -3083,7 +3099,8 @@
     },
     "share": 0.9992369285125144,
     "avgContext": 48467.21621621621,
-    "sessions": 12
+    "sessions": 12,
+    "tierTokens": 343401
    },
    {
     "agent": "Explore",
@@ -3107,7 +3124,8 @@
     },
     "share": 0.0007630714874855465,
     "avgContext": 11250,
-    "sessions": 1
+    "sessions": 1,
+    "tierTokens": 0
    }
   ],
   "skills": [
@@ -3133,7 +3151,8 @@
     },
     "share": 0.017847124216859408,
     "avgContext": 28040,
-    "sessions": 1
+    "sessions": 1,
+    "tierTokens": 0
    }
   ],
   "mcp": [
@@ -3159,7 +3178,8 @@
     },
     "share": 0.008691562454485052,
     "avgContext": 30012,
-    "sessions": 1
+    "sessions": 1,
+    "tierTokens": 0
    }
   ],
   "insights": {
@@ -3175,6 +3195,7 @@
    "writeCostShare": 0.5921985580055028,
    "oneHourWriteCost": 1.7974,
    "oneHourShareOfWriteCost": 0.9834486909419199,
+   "oneHourShareOfWriteTokens": 0.9744408945686901,
    "buckets": [
     {
      "calls": 33,
@@ -3278,32 +3299,32 @@
    ],
    "accounts": [
     {
-     "account": "Personal",
-     "plan": "max5x",
-     "price": 100,
-     "days": 34,
-     "cost": 1.282791,
-     "per30": 1.1318744117647057,
-     "multiple": 0.011318744117647057,
-     "hits": 1
-    },
-    {
      "account": "Work",
      "plan": "teamPremium",
      "price": 125,
-     "days": 34,
+     "days": 14,
      "cost": 1.5324984999999998,
-     "per30": 1.3522045588235292,
-     "multiple": 0.010817636470588234,
+     "per30": 3.2839253571428566,
+     "multiple": 0.026271402857142852,
      "hits": 0
+    },
+    {
+     "account": "Personal",
+     "plan": "max5x",
+     "price": 100,
+     "days": 24,
+     "cost": 1.282791,
+     "per30": 1.60348875,
+     "multiple": 0.016034887499999997,
+     "hits": 1
     },
     {
      "account": "Club",
      "plan": "free",
-     "price": null,
-     "days": 34,
+     "price": 0,
+     "days": 7,
      "cost": 0.270922,
-     "per30": 0.23904882352941179,
+     "per30": 1.1610942857142859,
      "multiple": null,
      "hits": 1
     }
@@ -3325,8 +3346,8 @@
     "n": 2,
     "price": 225,
     "cost": 2.8152894999999996,
-    "per30": 2.484078970588235,
-    "multiple": 0.011040350980392155
+    "per30": 4.887414107142856,
+    "multiple": 0.02172184047619047
    },
    "sponsored": [
     "Club"
@@ -4049,7 +4070,8 @@
      },
      "share": 0.4525133303556252,
      "avgContext": 102902.71428571429,
-     "sessions": 2
+     "sessions": 2,
+     "tierTokens": 0
     },
     {
      "model": "claude-sonnet-5-5",
@@ -4073,7 +4095,8 @@
      },
      "share": 0.368008190546353,
      "avgContext": 23116.777777777777,
-     "sessions": 4
+     "sessions": 4,
+     "tierTokens": 0
     },
     {
      "model": "claude-opus-5-5-fast",
@@ -4097,7 +4120,8 @@
      },
      "share": 0.14903766626851514,
      "avgContext": 30050,
-     "sessions": 1
+     "sessions": 1,
+     "tierTokens": 0
     },
     {
      "model": "claude-haiku-5-5",
@@ -4121,7 +4145,8 @@
      },
      "share": 0.030440812829506857,
      "avgContext": 110075.25,
-     "sessions": 2
+     "sessions": 2,
+     "tierTokens": 343401
     }
    ],
    "machines": [
@@ -4148,6 +4173,7 @@
      "share": 0.7765136474848101,
      "avgContext": 77700.81818181818,
      "sessions": 4,
+     "tierTokens": 0,
      "accounts": [
       {
        "account": "Work",
@@ -4171,7 +4197,8 @@
        },
        "share": 1,
        "avgContext": 77700.81818181818,
-       "sessions": 4
+       "sessions": 4,
+       "tierTokens": 0
       }
      ]
     },
@@ -4198,6 +4225,7 @@
      "share": 0.2234863525151901,
      "avgContext": 54401.2,
      "sessions": 3,
+     "tierTokens": 343401,
      "accounts": [
       {
        "account": "Work",
@@ -4221,7 +4249,8 @@
        },
        "share": 1,
        "avgContext": 54401.2,
-       "sessions": 3
+       "sessions": 3,
+       "tierTokens": 343401
       }
      ]
     }
@@ -4249,7 +4278,8 @@
      },
      "share": 1,
      "avgContext": 66605.76190476191,
-     "sessions": 7
+     "sessions": 7,
+     "tierTokens": 343401
     }
    ],
    "accountsByMachine": [
@@ -4321,7 +4351,8 @@
      },
      "share": 0.5337962810404057,
      "avgContext": 101559.71428571429,
-     "sessions": 3
+     "sessions": 3,
+     "tierTokens": 0
     },
     {
      "project": "web",
@@ -4345,7 +4376,8 @@
      },
      "share": 0.46620371895959445,
      "avgContext": 49128.78571428572,
-     "sessions": 4
+     "sessions": 4,
+     "tierTokens": 343401
     }
    ],
    "sessions": [
@@ -4562,7 +4594,8 @@
      },
      "share": 1,
      "avgContext": 66605.76190476191,
-     "sessions": 7
+     "sessions": 7,
+     "tierTokens": 343401
     }
    ],
    "skills": [],
@@ -4580,6 +4613,7 @@
     "writeCostShare": 0.5922354899531715,
     "oneHourWriteCost": 0.8776000000000003,
     "oneHourShareOfWriteCost": 0.9669457910973998,
+    "oneHourShareOfWriteTokens": 0.9665551839464883,
     "buckets": [
      {
       "calls": 15,
@@ -4650,19 +4684,19 @@
     "saved": 3.08133
    },
    "plan": {
-    "days": 34,
+    "days": 14,
     "months": [
      {
       "month": "2026-10",
       "cost": 0.1446405,
-      "days": 22,
-      "per30": 0.19723704545454546,
+      "days": 2,
+      "per30": 2.1696075,
       "multiples": {
-       "pro": 0.009861852272727272,
-       "max5x": 0.0019723704545454544,
-       "max20x": 0.0009861852272727272,
-       "teamStandard": 0.007889481818181818,
-       "teamPremium": 0.0015778963636363637
+       "pro": 0.108480375,
+       "max5x": 0.021696075000000002,
+       "max20x": 0.010848037500000001,
+       "teamStandard": 0.08678430000000001,
+       "teamPremium": 0.01735686
       },
       "hits": 0
      },
@@ -4686,23 +4720,23 @@
       "account": "Work",
       "plan": "teamPremium",
       "price": 125,
-      "days": 34,
+      "days": 14,
       "cost": 1.5324984999999998,
-      "per30": 1.3522045588235292,
-      "multiple": 0.010817636470588234,
+      "per30": 3.2839253571428566,
+      "multiple": 0.026271402857142852,
       "hits": 0
      }
     ],
     "total": {
-     "days": 34,
+     "days": 14,
      "cost": 1.5324984999999998,
-     "per30": 1.3522045588235292,
+     "per30": 3.2839253571428566,
      "multiples": {
-      "pro": 0.06761022794117647,
-      "max5x": 0.013522045588235292,
-      "max20x": 0.006761022794117646,
-      "teamStandard": 0.05408818235294117,
-      "teamPremium": 0.010817636470588234
+      "pro": 0.16419626785714284,
+      "max5x": 0.03283925357142856,
+      "max20x": 0.01641962678571428,
+      "teamStandard": 0.13135701428571425,
+      "teamPremium": 0.026271402857142852
      },
      "hits": 2
     },
@@ -4710,8 +4744,8 @@
      "n": 1,
      "price": 125,
      "cost": 1.5324984999999998,
-     "per30": 1.3522045588235292,
-     "multiple": 0.010817636470588234
+     "per30": 3.2839253571428566,
+     "multiple": 0.026271402857142852
     },
     "sponsored": []
    }
@@ -5098,7 +5132,8 @@
      },
      "share": 0.5799569459150379,
      "avgContext": 13626.888888888889,
-     "sessions": 4
+     "sessions": 4,
+     "tierTokens": 0
     },
     {
      "model": "claude-opus-5-5",
@@ -5122,7 +5157,8 @@
      },
      "share": 0.34332413074682777,
      "avgContext": 14100,
-     "sessions": 1
+     "sessions": 1,
+     "tierTokens": 0
     },
     {
      "model": "claude-haiku-5-5",
@@ -5146,7 +5182,8 @@
      },
      "share": 0.07671892333813432,
      "avgContext": 110650.25,
-     "sessions": 2
+     "sessions": 2,
+     "tierTokens": 343401
     }
    ],
    "machines": [
@@ -5173,6 +5210,7 @@
      "share": 1,
      "avgContext": 39562.86666666667,
      "sessions": 5,
+     "tierTokens": 343401,
      "accounts": [
       {
        "account": "Work",
@@ -5196,7 +5234,8 @@
        },
        "share": 0.5583377960579673,
        "avgContext": 54401.2,
-       "sessions": 3
+       "sessions": 3,
+       "tierTokens": 343401
       },
       {
        "account": "Club",
@@ -5220,7 +5259,8 @@
        },
        "share": 0.4416622039420326,
        "avgContext": 9886.2,
-       "sessions": 2
+       "sessions": 2,
+       "tierTokens": 0
       }
      ]
     }
@@ -5248,7 +5288,8 @@
      },
      "share": 0.5583377960579673,
      "avgContext": 54401.2,
-     "sessions": 3
+     "sessions": 3,
+     "tierTokens": 343401
     },
     {
      "account": "Club",
@@ -5272,7 +5313,8 @@
      },
      "share": 0.4416622039420326,
      "avgContext": 9886.2,
-     "sessions": 2
+     "sessions": 2,
+     "tierTokens": 0
     }
    ],
    "accountsByMachine": [
@@ -5344,7 +5386,8 @@
      },
      "share": 0.5583377960579673,
      "avgContext": 54401.2,
-     "sessions": 3
+     "sessions": 3,
+     "tierTokens": 343401
     },
     {
      "project": "a-very-long-project-name-for-layout-checks-0123456789",
@@ -5368,7 +5411,8 @@
      },
      "share": 0.3440740315072434,
      "avgContext": 10266.666666666666,
-     "sessions": 1
+     "sessions": 1,
+     "tierTokens": 0
     },
     {
      "project": "api",
@@ -5392,7 +5436,8 @@
      },
      "share": 0.09758817243478919,
      "avgContext": 9315.5,
-     "sessions": 1
+     "sessions": 1,
+     "tierTokens": 0
     }
    ],
    "sessions": [
@@ -5555,7 +5600,8 @@
      },
      "share": 1,
      "avgContext": 39562.86666666667,
-     "sessions": 5
+     "sessions": 5,
+     "tierTokens": 343401
     }
    ],
    "skills": [],
@@ -5573,6 +5619,7 @@
     "writeCostShare": 0.5520736793799299,
     "oneHourWriteCost": 0.33840000000000003,
     "oneHourShareOfWriteCost": 0.9992617746936364,
+    "oneHourShareOfWriteTokens": 0.9791231732776617,
     "buckets": [
      {
       "calls": 12,
@@ -5643,19 +5690,19 @@
     "saved": 0.30543000000000003
    },
    "plan": {
-    "days": 34,
+    "days": 14,
     "months": [
      {
       "month": "2026-10",
       "cost": 0.1446405,
-      "days": 22,
-      "per30": 0.19723704545454546,
+      "days": 2,
+      "per30": 2.1696075,
       "multiples": {
-       "pro": 0.009861852272727272,
-       "max5x": 0.0019723704545454544,
-       "max20x": 0.0009861852272727272,
-       "teamStandard": 0.007889481818181818,
-       "teamPremium": 0.0015778963636363637
+       "pro": 0.108480375,
+       "max5x": 0.021696075000000002,
+       "max20x": 0.010848037500000001,
+       "teamStandard": 0.08678430000000001,
+       "teamPremium": 0.01735686
       },
       "hits": 0
      },
@@ -5679,33 +5726,33 @@
       "account": "Work",
       "plan": "teamPremium",
       "price": 125,
-      "days": 34,
+      "days": 14,
       "cost": 0.34249250000000003,
-      "per30": 0.3021992647058824,
-      "multiple": 0.002417594117647059,
+      "per30": 0.7339125000000001,
+      "multiple": 0.0058713,
       "hits": 0
      },
      {
       "account": "Club",
       "plan": "free",
-      "price": null,
-      "days": 34,
+      "price": 0,
+      "days": 7,
       "cost": 0.270922,
-      "per30": 0.23904882352941179,
+      "per30": 1.1610942857142859,
       "multiple": null,
       "hits": 1
      }
     ],
     "total": {
-     "days": 34,
+     "days": 14,
      "cost": 0.6134145000000001,
-     "per30": 0.5412480882352942,
+     "per30": 1.314459642857143,
      "multiples": {
-      "pro": 0.02706240441176471,
-      "max5x": 0.005412480882352942,
-      "max20x": 0.002706240441176471,
-      "teamStandard": 0.02164992352941177,
-      "teamPremium": 0.004329984705882354
+      "pro": 0.06572298214285714,
+      "max5x": 0.01314459642857143,
+      "max20x": 0.006572298214285715,
+      "teamStandard": 0.05257838571428572,
+      "teamPremium": 0.010515677142857144
      },
      "hits": 2
     },
@@ -5713,8 +5760,8 @@
      "n": 1,
      "price": 125,
      "cost": 0.34249250000000003,
-     "per30": 0.3021992647058824,
-     "multiple": 0.002417594117647059
+     "per30": 0.7339125000000001,
+     "multiple": 0.0058713
     },
     "sponsored": [
      "Club"
@@ -6169,7 +6216,8 @@
      },
      "share": 0.6651664974835488,
      "avgContext": 73463.83333333333,
-     "sessions": 4
+     "sessions": 4,
+     "tierTokens": 0
     },
     {
      "model": "claude-sonnet-5-5",
@@ -6193,7 +6241,8 @@
      },
      "share": 0.23327482910138914,
      "avgContext": 20666.2,
-     "sessions": 4
+     "sessions": 4,
+     "tierTokens": 0
     },
     {
      "model": "claude-opus-5-5-fast",
@@ -6217,7 +6266,8 @@
      },
      "share": 0.10133240578393302,
      "avgContext": 30050,
-     "sessions": 1
+     "sessions": 1,
+     "tierTokens": 0
     },
     {
      "model": "claude-haiku-5-5",
@@ -6241,7 +6291,8 @@
      },
      "share": 0.0002262676311287471,
      "avgContext": 1450,
-     "sessions": 2
+     "sessions": 2,
+     "tierTokens": 0
     }
    ],
    "machines": [
@@ -6268,6 +6319,7 @@
      "share": 0.7920227793828482,
      "avgContext": 70554,
      "sessions": 4,
+     "tierTokens": 0,
      "accounts": [
       {
        "account": "Work",
@@ -6291,7 +6343,8 @@
        },
        "share": 0.6665975798708712,
        "avgContext": 77700.81818181818,
-       "sessions": 4
+       "sessions": 4,
+       "tierTokens": 0
       },
       {
        "account": "Personal",
@@ -6315,7 +6368,8 @@
        },
        "share": 0.3334024201291288,
        "avgContext": 44349,
-       "sessions": 1
+       "sessions": 1,
+       "tierTokens": 0
       }
      ]
     },
@@ -6342,6 +6396,7 @@
      "share": 0.20797722061715151,
      "avgContext": 12129.272727272728,
      "sessions": 4,
+     "tierTokens": 0,
      "accounts": [
       {
        "account": "Club",
@@ -6365,7 +6420,8 @@
        },
        "share": 0.5779373429413748,
        "avgContext": 9886.2,
-       "sessions": 2
+       "sessions": 2,
+       "tierTokens": 0
       },
       {
        "account": "Work",
@@ -6389,7 +6445,8 @@
        },
        "share": 0.4220626570586252,
        "avgContext": 13998.5,
-       "sessions": 2
+       "sessions": 2,
+       "tierTokens": 0
       }
      ]
     }
@@ -6417,7 +6474,8 @@
      },
      "share": 0.6157398862805502,
      "avgContext": 55217.64705882353,
-     "sessions": 6
+     "sessions": 6,
+     "tierTokens": 0
     },
     {
      "account": "Personal",
@@ -6441,7 +6499,8 @@
      },
      "share": 0.2640623114436407,
      "avgContext": 44349,
-     "sessions": 1
+     "sessions": 1,
+     "tierTokens": 0
     },
     {
      "account": "Club",
@@ -6465,7 +6524,8 @@
      },
      "share": 0.12019780227580866,
      "avgContext": 9886.2,
-     "sessions": 2
+     "sessions": 2,
+     "tierTokens": 0
     }
    ],
    "accountsByMachine": [
@@ -6581,7 +6641,8 @@
      },
      "share": 0.6535549750484477,
      "avgContext": 71883,
-     "sessions": 4
+     "sessions": 4,
+     "tierTokens": 0
     },
     {
      "project": "web",
@@ -6605,7 +6666,8 @@
      },
      "share": 0.2528057186259964,
      "avgContext": 22778.2,
-     "sessions": 3
+     "sessions": 3,
+     "tierTokens": 0
     },
     {
      "project": "a-very-long-project-name-for-layout-checks-0123456789",
@@ -6629,7 +6691,8 @@
      },
      "share": 0.0936393063255556,
      "avgContext": 10266.666666666666,
-     "sessions": 1
+     "sessions": 1,
+     "tierTokens": 0
     }
    ],
    "sessions": [
@@ -6873,7 +6936,8 @@
      },
      "share": 1,
      "avgContext": 44847.12,
-     "sessions": 8
+     "sessions": 8,
+     "tierTokens": 0
     }
    ],
    "skills": [],
@@ -6891,6 +6955,7 @@
     "writeCostShare": 0.5816630937085174,
     "oneHourWriteCost": 1.2808000000000002,
     "oneHourShareOfWriteCost": 0.9769268906601579,
+    "oneHourShareOfWriteTokens": 0.9609756097560975,
     "buckets": [
      {
       "calls": 22,
@@ -6961,65 +7026,65 @@
     "saved": 3.3035300000000003
    },
    "plan": {
-    "days": 12,
+    "days": 11,
     "months": [
      {
       "month": "2026-11",
       "cost": 2.253968000000001,
-      "days": 12,
-      "per30": 5.634920000000002,
+      "days": 11,
+      "per30": 6.147185454545457,
       "multiples": {
-       "pro": 0.2817460000000001,
-       "max5x": 0.056349200000000016,
-       "max20x": 0.028174600000000008,
-       "teamStandard": 0.22539680000000006,
-       "teamPremium": 0.04507936000000001
+       "pro": 0.3073592727272728,
+       "max5x": 0.06147185454545457,
+       "max20x": 0.030735927272727285,
+       "teamStandard": 0.24588741818181828,
+       "teamPremium": 0.04917748363636366
       },
       "hits": 2
      }
     ],
     "accounts": [
      {
-      "account": "Personal",
-      "plan": "max5x",
-      "price": 100,
-      "days": 12,
-      "cost": 0.595188,
-      "per30": 1.4879700000000002,
-      "multiple": 0.014879700000000003,
-      "hits": 1
-     },
-     {
       "account": "Work",
       "plan": "teamPremium",
       "price": 125,
-      "days": 12,
+      "days": 11,
       "cost": 1.3878579999999998,
-      "per30": 3.4696449999999994,
-      "multiple": 0.027757159999999996,
+      "per30": 3.7850672727272725,
+      "multiple": 0.03028053818181818,
       "hits": 0
+     },
+     {
+      "account": "Personal",
+      "plan": "max5x",
+      "price": 100,
+      "days": 1,
+      "cost": 0.595188,
+      "per30": 17.85564,
+      "multiple": 0.1785564,
+      "hits": 1
      },
      {
       "account": "Club",
       "plan": "free",
-      "price": null,
-      "days": 12,
+      "price": 0,
+      "days": 7,
       "cost": 0.270922,
-      "per30": 0.677305,
+      "per30": 1.1610942857142859,
       "multiple": null,
       "hits": 1
      }
     ],
     "total": {
-     "days": 12,
+     "days": 11,
      "cost": 2.253968000000001,
-     "per30": 5.634920000000002,
+     "per30": 6.147185454545457,
      "multiples": {
-      "pro": 0.2817460000000001,
-      "max5x": 0.056349200000000016,
-      "max20x": 0.028174600000000008,
-      "teamStandard": 0.22539680000000006,
-      "teamPremium": 0.04507936000000001
+      "pro": 0.3073592727272728,
+      "max5x": 0.06147185454545457,
+      "max20x": 0.030735927272727285,
+      "teamStandard": 0.24588741818181828,
+      "teamPremium": 0.04917748363636366
      },
      "hits": 2
     },
@@ -7027,8 +7092,8 @@
      "n": 2,
      "price": 225,
      "cost": 1.9830459999999999,
-     "per30": 4.957615,
-     "multiple": 0.022033844444444443
+     "per30": 21.640707272727273,
+     "multiple": 0.09618092121212121
     },
     "sponsored": [
      "Club"
@@ -7417,7 +7482,8 @@
      },
      "share": 0.6500870065434674,
      "avgContext": 83168.77777777778,
-     "sessions": 3
+     "sessions": 3,
+     "tierTokens": 0
     },
     {
      "model": "claude-sonnet-5-5",
@@ -7441,7 +7507,8 @@
      },
      "share": 0.1853124325879054,
      "avgContext": 12827.75,
-     "sessions": 3
+     "sessions": 3,
+     "tierTokens": 0
     },
     {
      "model": "claude-opus-5-5-fast",
@@ -7465,7 +7532,8 @@
      },
      "share": 0.16423383907384775,
      "avgContext": 30050,
-     "sessions": 1
+     "sessions": 1,
+     "tierTokens": 0
     },
     {
      "model": "claude-haiku-5-5",
@@ -7489,7 +7557,8 @@
      },
      "share": 0.0003667217947796075,
      "avgContext": 1450,
-     "sessions": 2
+     "sessions": 2,
+     "tierTokens": 0
     }
    ],
    "machines": [
@@ -7516,6 +7585,7 @@
      "share": 0.6629222693607538,
      "avgContext": 83407.66666666667,
      "sessions": 3,
+     "tierTokens": 0,
      "accounts": [
       {
        "account": "Work",
@@ -7539,7 +7609,8 @@
        },
        "share": 1,
        "avgContext": 83407.66666666667,
-       "sessions": 3
+       "sessions": 3,
+       "tierTokens": 0
       }
      ]
     },
@@ -7566,6 +7637,7 @@
      "share": 0.3370777306392465,
      "avgContext": 12129.272727272728,
      "sessions": 4,
+     "tierTokens": 0,
      "accounts": [
       {
        "account": "Club",
@@ -7589,7 +7661,8 @@
        },
        "share": 0.5779373429413748,
        "avgContext": 9886.2,
-       "sessions": 2
+       "sessions": 2,
+       "tierTokens": 0
       },
       {
        "account": "Work",
@@ -7613,7 +7686,8 @@
        },
        "share": 0.4220626570586252,
        "avgContext": 13998.5,
-       "sessions": 2
+       "sessions": 2,
+       "tierTokens": 0
       }
      ]
     }
@@ -7641,7 +7715,8 @@
      },
      "share": 0.8051901919896455,
      "avgContext": 55644,
-     "sessions": 5
+     "sessions": 5,
+     "tierTokens": 0
     },
     {
      "account": "Club",
@@ -7665,7 +7740,8 @@
      },
      "share": 0.19480980801035455,
      "avgContext": 9886.2,
-     "sessions": 2
+     "sessions": 2,
+     "tierTokens": 0
     }
    ],
    "accountsByMachine": [
@@ -7759,7 +7835,8 @@
      },
      "share": 0.43850147407780277,
      "avgContext": 89358.42857142857,
-     "sessions": 3
+     "sessions": 3,
+     "tierTokens": 0
     },
     {
      "project": "web",
@@ -7783,7 +7860,8 @@
      },
      "share": 0.40973322787085653,
      "avgContext": 22778.2,
-     "sessions": 3
+     "sessions": 3,
+     "tierTokens": 0
     },
     {
      "project": "a-very-long-project-name-for-layout-checks-0123456789",
@@ -7807,7 +7885,8 @@
      },
      "share": 0.1517652980513411,
      "avgContext": 10266.666666666666,
-     "sessions": 1
+     "sessions": 1,
+     "tierTokens": 0
     }
    ],
    "sessions": [
@@ -8024,7 +8103,8 @@
      },
      "share": 1,
      "avgContext": 44204.55,
-     "sessions": 7
+     "sessions": 7,
+     "tierTokens": 0
     }
    ],
    "skills": [],
@@ -8042,6 +8122,7 @@
     "writeCostShare": 0.5112892787804705,
     "oneHourWriteCost": 0.6808000000000002,
     "oneHourShareOfWriteCost": 0.9574572814851278,
+    "oneHourShareOfWriteTokens": 0.9223300970873787,
     "buckets": [
      {
       "calls": 19,
@@ -8125,7 +8206,7 @@
        "teamStandard": 0.23840571428571422,
        "teamPremium": 0.047681142857142846
       },
-      "hits": 2
+      "hits": 1
      }
     ],
     "accounts": [
@@ -8133,16 +8214,16 @@
       "account": "Work",
       "plan": "teamPremium",
       "price": 125,
-      "days": 7,
+      "days": 4,
       "cost": 1.1197779999999997,
-      "per30": 4.79904857142857,
-      "multiple": 0.038392388571428564,
+      "per30": 8.398334999999998,
+      "multiple": 0.06718667999999998,
       "hits": 0
      },
      {
       "account": "Club",
       "plan": "free",
-      "price": null,
+      "price": 0,
       "days": 7,
       "cost": 0.270922,
       "per30": 1.1610942857142859,
@@ -8161,14 +8242,14 @@
       "teamStandard": 0.23840571428571422,
       "teamPremium": 0.047681142857142846
      },
-     "hits": 2
+     "hits": 1
     },
     "combined": {
      "n": 1,
      "price": 125,
      "cost": 1.1197779999999997,
-     "per30": 4.79904857142857,
-     "multiple": 0.038392388571428564
+     "per30": 8.398334999999998,
+     "multiple": 0.06718667999999998
     },
     "sponsored": [
      "Club"
@@ -8689,7 +8770,8 @@
      },
      "share": 0.9020166382955356,
      "avgContext": 57533.444444444445,
-     "sessions": 6
+     "sessions": 6,
+     "tierTokens": 0
     },
     {
      "model": "claude-opus-5-5-fast",
@@ -8713,7 +8795,8 @@
      },
      "share": 0.09798336170446434,
      "avgContext": 30050,
-     "sessions": 1
+     "sessions": 1,
+     "tierTokens": 0
     }
    ],
    "machines": [
@@ -8740,6 +8823,7 @@
      "share": 0.9096528197243423,
      "avgContext": 61026.58823529412,
      "sessions": 5,
+     "tierTokens": 0,
      "accounts": [
       {
        "account": "Personal",
@@ -8763,7 +8847,8 @@
        },
        "share": 0.5652365016543986,
        "avgContext": 31898.11111111111,
-       "sessions": 3
+       "sessions": 3,
+       "tierTokens": 0
       },
       {
        "account": "Work",
@@ -8787,7 +8872,8 @@
        },
        "share": 0.4347634983456014,
        "avgContext": 93796.125,
-       "sessions": 2
+       "sessions": 2,
+       "tierTokens": 0
       }
      ]
     },
@@ -8814,6 +8900,7 @@
      "share": 0.09034718027565757,
      "avgContext": 14100,
      "sessions": 1,
+     "tierTokens": 0,
      "accounts": [
       {
        "account": "Club",
@@ -8837,7 +8924,8 @@
        },
        "share": 1,
        "avgContext": 14100,
-       "sessions": 1
+       "sessions": 1,
+       "tierTokens": 0
       }
      ]
     }
@@ -8865,7 +8953,8 @@
      },
      "share": 0.5141689775410466,
      "avgContext": 31898.11111111111,
-     "sessions": 3
+     "sessions": 3,
+     "tierTokens": 0
     },
     {
      "account": "Work",
@@ -8889,7 +8978,8 @@
      },
      "share": 0.39548384218329574,
      "avgContext": 93796.125,
-     "sessions": 2
+     "sessions": 2,
+     "tierTokens": 0
     },
     {
      "account": "Club",
@@ -8913,7 +9003,8 @@
      },
      "share": 0.09034718027565757,
      "avgContext": 14100,
-     "sessions": 1
+     "sessions": 1,
+     "tierTokens": 0
     }
    ],
    "accountsByMachine": [
@@ -9007,7 +9098,8 @@
      },
      "share": 0.5565540744604909,
      "avgContext": 85014.77777777778,
-     "sessions": 3
+     "sessions": 3,
+     "tierTokens": 0
     },
     {
      "project": "a-very-long-project-name-for-layout-checks-0123456789",
@@ -9031,7 +9123,8 @@
      },
      "share": 0.28387375761902145,
      "avgContext": 26121.333333333332,
-     "sessions": 2
+     "sessions": 2,
+     "tierTokens": 0
     },
     {
      "project": "web",
@@ -9055,7 +9148,8 @@
      },
      "share": 0.15957216792048762,
      "avgContext": 35947.75,
-     "sessions": 1
+     "sessions": 1,
+     "tierTokens": 0
     }
    ],
    "sessions": [
@@ -9245,7 +9339,8 @@
      },
      "share": 1,
      "avgContext": 56086.94736842105,
-     "sessions": 6
+     "sessions": 6,
+     "tierTokens": 0
     }
    ],
    "skills": [],
@@ -9263,6 +9358,7 @@
     "writeCostShare": 0.5626750315743232,
     "oneHourWriteCost": 1.2816,
     "oneHourShareOfWriteCost": 0.9771271729185728,
+    "oneHourShareOfWriteTokens": 0.9615877080665813,
     "buckets": [
      {
       "calls": 18,
@@ -9369,29 +9465,29 @@
       "account": "Personal",
       "plan": "max5x",
       "price": 100,
-      "days": 34,
+      "days": 24,
       "cost": 1.1985320000000002,
-      "per30": 1.057528235294118,
-      "multiple": 0.01057528235294118,
+      "per30": 1.4981650000000002,
+      "multiple": 0.014981650000000003,
       "hits": 1
      },
      {
       "account": "Work",
       "plan": "teamPremium",
       "price": 125,
-      "days": 34,
+      "days": 4,
       "cost": 0.9218759999999999,
-      "per30": 0.81342,
-      "multiple": 0.00650736,
+      "per30": 6.91407,
+      "multiple": 0.05531256,
       "hits": 0
      },
      {
       "account": "Club",
       "plan": "free",
-      "price": null,
-      "days": 34,
+      "price": 0,
+      "days": 1,
       "cost": 0.2106,
-      "per30": 0.18582352941176472,
+      "per30": 6.3180000000000005,
       "multiple": null,
       "hits": 1
      }
@@ -9413,8 +9509,8 @@
      "n": 2,
      "price": 225,
      "cost": 2.1204080000000003,
-     "per30": 1.8709482352941178,
-     "multiple": 0.008315325490196078
+     "per30": 8.412234999999999,
+     "multiple": 0.037387711111111104
     },
     "sponsored": [
      "Club"
@@ -9508,17 +9604,21 @@
  "page": {
   "periods": {
    "today": {
+    "since": "2026-11-12",
     "from": "2026-11-12",
     "to": "2026-11-12",
+    "span": 1,
     "days": 1,
     "total": 0.7346260000000001,
     "calls": 12,
     "perCall": 0.06121883333333334,
     "activeDays": 1,
+    "calendar": 1,
     "dailyAvg": 0.7346260000000001,
     "workdays": 1,
     "perWorkday": 0.7346260000000001,
-    "monthEnd": 15.477236000000003,
+    "monthEnd": 22.038780000000003,
+    "monthEndFromMonthSoFar": 15.477236000000003,
     "prevFrom": "2026-11-11",
     "prevCost": 0.07305,
     "change": 9.056481861738536,
@@ -9545,10 +9645,32 @@
      }
     },
     "saved": 2.3041300000000002,
+    "bucketsByRow": [
+     {
+      "calls": 11,
+      "cost": 0.18471400000000002,
+      "costShare": 0.2514395079945441
+     },
+     {
+      "calls": 0,
+      "cost": 0.5499120000000001,
+      "costShare": 0.7485604920054558
+     },
+     {
+      "calls": 0,
+      "cost": 0,
+      "costShare": 0
+     },
+     {
+      "calls": 1,
+      "cost": 0,
+      "costShare": 0
+     }
+    ],
     "paid": {
-     "price": 225,
+     "price": 125,
      "cost": 0.674764,
-     "multiple": 0.08996853333333334
+     "multiple": 0.16194336
     },
     "chart": [
      {
@@ -9596,7 +9718,8 @@
       },
       "share": 0.7485604920054558,
       "avgContext": 151644.5,
-      "sessions": 1
+      "sessions": 1,
+      "tierTokens": 0
      },
      {
       "model": "claude-sonnet-5-5",
@@ -9620,7 +9743,8 @@
       },
       "share": 0.25137144615083046,
       "avgContext": 12513.857142857143,
-      "sessions": 3
+      "sessions": 3,
+      "tierTokens": 0
      },
      {
       "model": "claude-haiku-5-5",
@@ -9644,7 +9768,8 @@
       },
       "share": 0.00006806184371367198,
       "avgContext": 300,
-      "sessions": 1
+      "sessions": 1,
+      "tierTokens": 0
      }
     ],
     "projects": [
@@ -9670,7 +9795,8 @@
       },
       "share": 0.8301149156169262,
       "avgContext": 89358.42857142857,
-      "sessions": 3
+      "sessions": 3,
+      "tierTokens": 0
      },
      {
       "project": "web",
@@ -9694,7 +9820,8 @@
       },
       "share": 0.16988508438307381,
       "avgContext": 13793.2,
-      "sessions": 2
+      "sessions": 2,
+      "tierTokens": 0
      }
     ],
     "sessions": [
@@ -9857,7 +9984,8 @@
       },
       "share": 1,
       "avgContext": 57872.916666666664,
-      "sessions": 5
+      "sessions": 5,
+      "tierTokens": 0
      }
     ],
     "skills": [],
@@ -9886,6 +10014,7 @@
       "share": 0.7486285538491695,
       "avgContext": 121375.6,
       "sessions": 2,
+      "tierTokens": 0,
       "accounts": [
        {
         "account": "Work",
@@ -9909,7 +10038,8 @@
         },
         "share": 1,
         "avgContext": 121375.6,
-        "sessions": 2
+        "sessions": 2,
+        "tierTokens": 0
        }
       ]
      },
@@ -9936,6 +10066,7 @@
       "share": 0.25137144615083046,
       "avgContext": 12513.857142857143,
       "sessions": 3,
+      "tierTokens": 0,
       "accounts": [
        {
         "account": "Work",
@@ -9959,7 +10090,8 @@
         },
         "share": 0.6758328640124767,
         "avgContext": 13793.2,
-        "sessions": 2
+        "sessions": 2,
+        "tierTokens": 0
        },
        {
         "account": "Club",
@@ -9983,7 +10115,8 @@
         },
         "share": 0.32416713598752334,
         "avgContext": 9315.5,
-        "sessions": 1
+        "sessions": 1,
+        "tierTokens": 0
        }
       ]
      }
@@ -9995,7 +10128,7 @@
       "price": 100,
       "cost": 0,
       "share": 0,
-      "multiple": 0
+      "multiple": null
      },
      {
       "account": "Work",
@@ -10071,22 +10204,26 @@
        "teamStandard": 0.8815512000000001,
        "teamPremium": 0.17631024000000003
       },
-      "hits": 2
+      "hits": 0
      }
     ]
    },
    "7d": {
+    "since": "2026-11-06",
     "from": "2026-11-06",
     "to": "2026-11-12",
+    "span": 7,
     "days": 7,
     "total": 1.3906999999999996,
     "calls": 20,
     "perCall": 0.06953499999999999,
     "activeDays": 4,
+    "calendar": 7,
     "dailyAvg": 0.19867142857142853,
     "workdays": 5,
     "perWorkday": 0.27813999999999994,
-    "monthEnd": 5.8300537142857145,
+    "monthEnd": 5.960142857142856,
+    "monthEndFromMonthSoFar": 5.8300537142857145,
     "prevFrom": "2026-10-30",
     "prevCost": 1.0079085,
     "change": 0.379787947020984,
@@ -10113,10 +10250,32 @@
      }
     },
     "saved": 2.88553,
+    "bucketsByRow": [
+     {
+      "calls": 19,
+      "cost": 0.8407880000000001,
+      "costShare": 0.6045789889983464
+     },
+     {
+      "calls": 0,
+      "cost": 0.5499120000000001,
+      "costShare": 0.395421011001654
+     },
+     {
+      "calls": 0,
+      "cost": 0,
+      "costShare": 0
+     },
+     {
+      "calls": 1,
+      "cost": 0,
+      "costShare": 0
+     }
+    ],
     "paid": {
-     "price": 225,
+     "price": 125,
      "cost": 1.1197779999999997,
-     "multiple": 0.021329104761904756
+     "multiple": 0.06718667999999998
     },
     "chart": [
      {
@@ -10238,7 +10397,8 @@
       },
       "share": 0.6500870065434674,
       "avgContext": 83168.77777777778,
-      "sessions": 3
+      "sessions": 3,
+      "tierTokens": 0
      },
      {
       "model": "claude-sonnet-5-5",
@@ -10262,7 +10422,8 @@
       },
       "share": 0.1853124325879054,
       "avgContext": 12827.75,
-      "sessions": 3
+      "sessions": 3,
+      "tierTokens": 0
      },
      {
       "model": "claude-opus-5-5-fast",
@@ -10286,7 +10447,8 @@
       },
       "share": 0.16423383907384775,
       "avgContext": 30050,
-      "sessions": 1
+      "sessions": 1,
+      "tierTokens": 0
      },
      {
       "model": "claude-haiku-5-5",
@@ -10310,7 +10472,8 @@
       },
       "share": 0.0003667217947796075,
       "avgContext": 1450,
-      "sessions": 2
+      "sessions": 2,
+      "tierTokens": 0
      }
     ],
     "projects": [
@@ -10336,7 +10499,8 @@
       },
       "share": 0.43850147407780277,
       "avgContext": 89358.42857142857,
-      "sessions": 3
+      "sessions": 3,
+      "tierTokens": 0
      },
      {
       "project": "web",
@@ -10360,7 +10524,8 @@
       },
       "share": 0.40973322787085653,
       "avgContext": 22778.2,
-      "sessions": 3
+      "sessions": 3,
+      "tierTokens": 0
      },
      {
       "project": "a-very-long-project-name-for-layout-checks-0123456789",
@@ -10384,7 +10549,8 @@
       },
       "share": 0.1517652980513411,
       "avgContext": 10266.666666666666,
-      "sessions": 1
+      "sessions": 1,
+      "tierTokens": 0
      }
     ],
     "sessions": [
@@ -10601,7 +10767,8 @@
       },
       "share": 1,
       "avgContext": 44204.55,
-      "sessions": 7
+      "sessions": 7,
+      "tierTokens": 0
      }
     ],
     "skills": [],
@@ -10630,6 +10797,7 @@
       "share": 0.6629222693607538,
       "avgContext": 83407.66666666667,
       "sessions": 3,
+      "tierTokens": 0,
       "accounts": [
        {
         "account": "Work",
@@ -10653,7 +10821,8 @@
         },
         "share": 1,
         "avgContext": 83407.66666666667,
-        "sessions": 3
+        "sessions": 3,
+        "tierTokens": 0
        }
       ]
      },
@@ -10680,6 +10849,7 @@
       "share": 0.3370777306392465,
       "avgContext": 12129.272727272728,
       "sessions": 4,
+      "tierTokens": 0,
       "accounts": [
        {
         "account": "Club",
@@ -10703,7 +10873,8 @@
         },
         "share": 0.5779373429413748,
         "avgContext": 9886.2,
-        "sessions": 2
+        "sessions": 2,
+        "tierTokens": 0
        },
        {
         "account": "Work",
@@ -10727,7 +10898,8 @@
         },
         "share": 0.4220626570586252,
         "avgContext": 13998.5,
-        "sessions": 2
+        "sessions": 2,
+        "tierTokens": 0
        }
       ]
      }
@@ -10739,7 +10911,7 @@
       "price": 100,
       "cost": 0,
       "share": 0,
-      "multiple": 0
+      "multiple": null
      },
      {
       "account": "Work",
@@ -10747,7 +10919,7 @@
       "price": 125,
       "cost": 1.1197779999999997,
       "share": 0.8051901919896455,
-      "multiple": 0.038392388571428564
+      "multiple": 0.06718667999999998
      },
      {
       "account": "Club",
@@ -10843,25 +11015,29 @@
        "teamStandard": 0.23840571428571422,
        "teamPremium": 0.047681142857142846
       },
-      "hits": 2
+      "hits": 1
      }
     ]
    },
    "30d": {
+    "since": "2026-10-14",
     "from": "2026-10-14",
     "to": "2026-11-12",
+    "span": 30,
     "days": 30,
     "total": 2.9339795,
     "calls": 37,
     "perCall": 0.07929674324324325,
     "activeDays": 9,
+    "calendar": 24,
     "dailyAvg": 0.09779931666666666,
     "workdays": 22,
-    "perWorkday": 0.13336270454545454,
-    "monthEnd": 4.014355700000001,
-    "prevFrom": "2026-09-14",
-    "prevCost": 0.152232,
-    "change": 18.273079904356507,
+    "perWorkday": 0.11285761363636367,
+    "monthEnd": 2.9339795,
+    "monthEndFromMonthSoFar": 4.014355700000001,
+    "prevFrom": null,
+    "prevCost": null,
+    "change": null,
     "cache": {
      "read": {
       "cost": 0.21470000000000003,
@@ -10885,10 +11061,32 @@
      }
     },
     "saved": 3.9090000000000003,
+    "bucketsByRow": [
+     {
+      "calls": 31,
+      "cost": 2.0693870000000008,
+      "costShare": 0.7053174706912576
+     },
+     {
+      "calls": 4,
+      "cost": 0.8645925000000001,
+      "costShare": 0.29468252930874267
+     },
+     {
+      "calls": 1,
+      "cost": 0,
+      "costShare": 0
+     },
+     {
+      "calls": 1,
+      "cost": 0,
+      "costShare": 0
+     }
+    ],
     "paid": {
      "price": 225,
      "cost": 2.6630575,
-     "multiple": 0.01183581111111111
+     "multiple": 0.02536245238095238
     },
     "chart": [
      {
@@ -11238,7 +11436,8 @@
       },
       "share": 0.66475447425587,
       "avgContext": 63130.875,
-      "sessions": 5
+      "sessions": 5,
+      "tierTokens": 0
      },
      {
       "model": "claude-sonnet-5-5",
@@ -11262,7 +11461,8 @@
       },
       "share": 0.24053951297205728,
       "avgContext": 21902.615384615383,
-      "sessions": 6
+      "sessions": 6,
+      "tierTokens": 0
      },
      {
       "model": "claude-opus-5-5-fast",
@@ -11286,7 +11486,8 @@
       },
       "share": 0.07784648802079225,
       "avgContext": 30050,
-      "sessions": 1
+      "sessions": 1,
+      "tierTokens": 0
      },
      {
       "model": "claude-haiku-5-5",
@@ -11310,7 +11511,8 @@
       },
       "share": 0.016859524751280643,
       "avgContext": 66485.85714285714,
-      "sessions": 4
+      "sessions": 4,
+      "tierTokens": 343401
      }
     ],
     "projects": [
@@ -11336,7 +11538,8 @@
       },
       "share": 0.5307981872402313,
       "avgContext": 58946.75,
-      "sessions": 5
+      "sessions": 5,
+      "tierTokens": 0
      },
      {
       "project": "web",
@@ -11360,7 +11563,8 @@
       },
       "share": 0.24351107429346386,
       "avgContext": 49128.78571428572,
-      "sessions": 4
+      "sessions": 4,
+      "tierTokens": 343401
      },
      {
       "project": "a-very-long-project-name-for-layout-checks-0123456789",
@@ -11384,7 +11588,8 @@
       },
       "share": 0.22569073846630489,
       "avgContext": 22761.14285714286,
-      "sessions": 2
+      "sessions": 2,
+      "tierTokens": 0
      }
     ],
     "sessions": [
@@ -11709,7 +11914,8 @@
       },
       "share": 0.9991973359050397,
       "avgContext": 50507.97142857143,
-      "sessions": 11
+      "sessions": 11,
+      "tierTokens": 343401
      },
      {
       "agent": "Explore",
@@ -11733,7 +11939,8 @@
       },
       "share": 0.0008026640949604455,
       "avgContext": 11250,
-      "sessions": 1
+      "sessions": 1,
+      "tierTokens": 0
      }
     ],
     "skills": [
@@ -11759,7 +11966,8 @@
       },
       "share": 0.018773137303788254,
       "avgContext": 28040,
-      "sessions": 1
+      "sessions": 1,
+      "tierTokens": 0
      }
     ],
     "mcp": [
@@ -11785,7 +11993,8 @@
       },
       "share": 0.009142531500305303,
       "avgContext": 30012,
-      "sessions": 1
+      "sessions": 1,
+      "tierTokens": 0
      }
     ],
     "machines": [
@@ -11812,6 +12021,7 @@
       "share": 0.7909274758054718,
       "avgContext": 54401.63636363636,
       "sessions": 6,
+      "tierTokens": 0,
       "accounts": [
        {
         "account": "Work",
@@ -11835,7 +12045,8 @@
         },
         "share": 0.512808734079847,
         "avgContext": 77700.81818181818,
-        "sessions": 4
+        "sessions": 4,
+        "tierTokens": 0
        },
        {
         "account": "Personal",
@@ -11859,7 +12070,8 @@
         },
         "share": 0.48719126592015305,
         "avgContext": 31102.454545454544,
-        "sessions": 3
+        "sessions": 3,
+        "tierTokens": 0
        }
       ]
      },
@@ -11886,6 +12098,7 @@
       "share": 0.20907252419452832,
       "avgContext": 39562.86666666667,
       "sessions": 5,
+      "tierTokens": 343401,
       "accounts": [
        {
         "account": "Work",
@@ -11909,7 +12122,8 @@
         },
         "share": 0.5583377960579673,
         "avgContext": 54401.2,
-        "sessions": 3
+        "sessions": 3,
+        "tierTokens": 343401
        },
        {
         "account": "Club",
@@ -11933,7 +12147,8 @@
         },
         "share": 0.4416622039420326,
         "avgContext": 9886.2,
-        "sessions": 2
+        "sessions": 2,
+        "tierTokens": 0
        }
       ]
      }
@@ -11945,7 +12160,7 @@
       "price": 100,
       "cost": 1.130559,
       "share": 0.38533295818869906,
-      "multiple": 0.01130559
+      "multiple": 0.024226264285714286
      },
      {
       "account": "Work",
@@ -11953,7 +12168,7 @@
       "price": 125,
       "cost": 1.5324984999999998,
       "share": 0.5223276099918216,
-      "multiple": 0.012259987999999998
+      "multiple": 0.026271402857142852
      },
      {
       "account": "Club",
@@ -12102,14 +12317,14 @@
      {
       "month": "2026-10",
       "cost": 0.6800115,
-      "days": 18,
-      "per30": 1.1333525,
+      "days": 12,
+      "per30": 1.70002875,
       "multiples": {
-       "pro": 0.056667625,
-       "max5x": 0.011333525,
-       "max20x": 0.0056667625,
-       "teamStandard": 0.0453341,
-       "teamPremium": 0.00906682
+       "pro": 0.0850014375,
+       "max5x": 0.0170002875,
+       "max20x": 0.00850014375,
+       "teamStandard": 0.06800115,
+       "teamPremium": 0.01360023
       },
       "hits": 0
      },
@@ -12130,17 +12345,21 @@
     ]
    },
    "month": {
+    "since": "2026-11-01",
     "from": "2026-11-01",
     "to": "2026-11-12",
+    "span": 12,
     "days": 12,
     "total": 2.253968000000001,
     "calls": 25,
     "perCall": 0.09015872000000004,
     "activeDays": 5,
+    "calendar": 11,
     "dailyAvg": 0.18783066666666673,
     "workdays": 9,
     "perWorkday": 0.250440888888889,
     "monthEnd": 5.634920000000002,
+    "monthEndFromMonthSoFar": 5.634920000000002,
     "prevFrom": "2026-10-20",
     "prevCost": 0.6800115,
     "change": 2.3146027677473113,
@@ -12167,10 +12386,32 @@
      }
     },
     "saved": 3.3035300000000003,
+    "bucketsByRow": [
+     {
+      "calls": 22,
+      "cost": 1.435976,
+      "costShare": 0.6370880154465367
+     },
+     {
+      "calls": 2,
+      "cost": 0.817992,
+      "costShare": 0.3629119845534629
+     },
+     {
+      "calls": 0,
+      "cost": 0,
+      "costShare": 0
+     },
+     {
+      "calls": 1,
+      "cost": 0,
+      "costShare": 0
+     }
+    ],
     "paid": {
      "price": 225,
-     "cost": 1.983046,
-     "multiple": 0.022033844444444447
+     "cost": 1.9830459999999999,
+     "multiple": 0.09618092121212121
     },
     "chart": [
      {
@@ -12342,7 +12583,8 @@
       },
       "share": 0.6651664974835488,
       "avgContext": 73463.83333333333,
-      "sessions": 4
+      "sessions": 4,
+      "tierTokens": 0
      },
      {
       "model": "claude-sonnet-5-5",
@@ -12366,7 +12608,8 @@
       },
       "share": 0.23327482910138914,
       "avgContext": 20666.2,
-      "sessions": 4
+      "sessions": 4,
+      "tierTokens": 0
      },
      {
       "model": "claude-opus-5-5-fast",
@@ -12390,7 +12633,8 @@
       },
       "share": 0.10133240578393302,
       "avgContext": 30050,
-      "sessions": 1
+      "sessions": 1,
+      "tierTokens": 0
      },
      {
       "model": "claude-haiku-5-5",
@@ -12414,7 +12658,8 @@
       },
       "share": 0.0002262676311287471,
       "avgContext": 1450,
-      "sessions": 2
+      "sessions": 2,
+      "tierTokens": 0
      }
     ],
     "projects": [
@@ -12440,7 +12685,8 @@
       },
       "share": 0.6535549750484477,
       "avgContext": 71883,
-      "sessions": 4
+      "sessions": 4,
+      "tierTokens": 0
      },
      {
       "project": "web",
@@ -12464,7 +12710,8 @@
       },
       "share": 0.2528057186259964,
       "avgContext": 22778.2,
-      "sessions": 3
+      "sessions": 3,
+      "tierTokens": 0
      },
      {
       "project": "a-very-long-project-name-for-layout-checks-0123456789",
@@ -12488,7 +12735,8 @@
       },
       "share": 0.0936393063255556,
       "avgContext": 10266.666666666666,
-      "sessions": 1
+      "sessions": 1,
+      "tierTokens": 0
      }
     ],
     "sessions": [
@@ -12732,7 +12980,8 @@
       },
       "share": 1,
       "avgContext": 44847.12,
-      "sessions": 8
+      "sessions": 8,
+      "tierTokens": 0
      }
     ],
     "skills": [],
@@ -12761,6 +13010,7 @@
       "share": 0.7920227793828482,
       "avgContext": 70554,
       "sessions": 4,
+      "tierTokens": 0,
       "accounts": [
        {
         "account": "Work",
@@ -12784,7 +13034,8 @@
         },
         "share": 0.6665975798708712,
         "avgContext": 77700.81818181818,
-        "sessions": 4
+        "sessions": 4,
+        "tierTokens": 0
        },
        {
         "account": "Personal",
@@ -12808,7 +13059,8 @@
         },
         "share": 0.3334024201291288,
         "avgContext": 44349,
-        "sessions": 1
+        "sessions": 1,
+        "tierTokens": 0
        }
       ]
      },
@@ -12835,6 +13087,7 @@
       "share": 0.20797722061715151,
       "avgContext": 12129.272727272728,
       "sessions": 4,
+      "tierTokens": 0,
       "accounts": [
        {
         "account": "Club",
@@ -12858,7 +13111,8 @@
         },
         "share": 0.5779373429413748,
         "avgContext": 9886.2,
-        "sessions": 2
+        "sessions": 2,
+        "tierTokens": 0
        },
        {
         "account": "Work",
@@ -12882,7 +13136,8 @@
         },
         "share": 0.4220626570586252,
         "avgContext": 13998.5,
-        "sessions": 2
+        "sessions": 2,
+        "tierTokens": 0
        }
       ]
      }
@@ -12894,7 +13149,7 @@
       "price": 100,
       "cost": 0.595188,
       "share": 0.2640623114436407,
-      "multiple": 0.014879700000000003
+      "multiple": 0.1785564
      },
      {
       "account": "Work",
@@ -12902,7 +13157,7 @@
       "price": 125,
       "cost": 1.3878579999999998,
       "share": 0.6157398862805502,
-      "multiple": 0.027757159999999996
+      "multiple": 0.03028053818181818
      },
      {
       "account": "Club",
@@ -13021,31 +13276,35 @@
      {
       "month": "2026-11",
       "cost": 2.253968000000001,
-      "days": 12,
-      "per30": 5.634920000000002,
+      "days": 11,
+      "per30": 6.147185454545457,
       "multiples": {
-       "pro": 0.2817460000000001,
-       "max5x": 0.056349200000000016,
-       "max20x": 0.028174600000000008,
-       "teamStandard": 0.22539680000000006,
-       "teamPremium": 0.04507936000000001
+       "pro": 0.3073592727272728,
+       "max5x": 0.06147185454545457,
+       "max20x": 0.030735927272727285,
+       "teamStandard": 0.24588741818181828,
+       "teamPremium": 0.04917748363636366
       },
       "hits": 2
      }
     ]
    },
    "all": {
+    "since": "2026-10-10",
     "from": "2026-10-10",
     "to": "2026-11-12",
+    "span": 34,
     "days": 34,
     "total": 3.0862115000000006,
     "calls": 39,
     "perCall": 0.07913362820512822,
     "activeDays": 10,
+    "calendar": 34,
     "dailyAvg": 0.09077092647058825,
     "workdays": 24,
-    "perWorkday": 0.12859214583333337,
-    "monthEnd": 3.887844676470589,
+    "perWorkday": 0.10345281250000003,
+    "monthEnd": 2.7231277941176475,
+    "monthEndFromMonthSoFar": 3.887844676470589,
     "prevFrom": null,
     "prevCost": null,
     "change": null,
@@ -13072,10 +13331,32 @@
      }
     },
     "saved": 3.9546,
+    "bucketsByRow": [
+     {
+      "calls": 33,
+      "cost": 2.2216190000000005,
+      "costShare": 0.7198531273699161
+     },
+     {
+      "calls": 4,
+      "cost": 0.8645925000000001,
+      "costShare": 0.2801468726300838
+     },
+     {
+      "calls": 1,
+      "cost": 0,
+      "costShare": 0
+     },
+     {
+      "calls": 1,
+      "cost": 0,
+      "costShare": 0
+     }
+    ],
     "paid": {
      "price": 225,
-     "cost": 2.8152895,
-     "multiple": 0.011040350980392157
+     "cost": 2.8152894999999996,
+     "multiple": 0.02172184047619047
     },
     "chart": [
      {
@@ -13465,7 +13746,8 @@
       },
       "share": 0.6812909614263312,
       "avgContext": 57533.444444444445,
-      "sessions": 6
+      "sessions": 6,
+      "tierTokens": 0
      },
      {
       "model": "claude-sonnet-5-5",
@@ -13489,7 +13771,8 @@
       },
       "share": 0.22867454158601896,
       "avgContext": 21902.615384615383,
-      "sessions": 6
+      "sessions": 6,
+      "tierTokens": 0
      },
      {
       "model": "claude-opus-5-5-fast",
@@ -13513,7 +13796,8 @@
       },
       "share": 0.07400659352089123,
       "avgContext": 30050,
-      "sessions": 1
+      "sessions": 1,
+      "tierTokens": 0
      },
      {
       "model": "claude-haiku-5-5",
@@ -13537,7 +13821,8 @@
       },
       "share": 0.016027903466758513,
       "avgContext": 66485.85714285714,
-      "sessions": 4
+      "sessions": 4,
+      "tierTokens": 343401
      }
     ],
     "projects": [
@@ -13563,7 +13848,8 @@
       },
       "share": 0.5539422687006381,
       "avgContext": 53814.22222222222,
-      "sessions": 6
+      "sessions": 6,
+      "tierTokens": 0
      },
      {
       "project": "web",
@@ -13587,7 +13873,8 @@
       },
       "share": 0.2314995261990307,
       "avgContext": 49128.78571428572,
-      "sessions": 4
+      "sessions": 4,
+      "tierTokens": 343401
      },
      {
       "project": "a-very-long-project-name-for-layout-checks-0123456789",
@@ -13611,7 +13898,8 @@
       },
       "share": 0.21455820510033088,
       "avgContext": 22761.14285714286,
-      "sessions": 2
+      "sessions": 2,
+      "tierTokens": 0
      }
     ],
     "sessions": [
@@ -13963,7 +14251,8 @@
       },
       "share": 0.9992369285125144,
       "avgContext": 48467.21621621621,
-      "sessions": 12
+      "sessions": 12,
+      "tierTokens": 343401
      },
      {
       "agent": "Explore",
@@ -13987,7 +14276,8 @@
       },
       "share": 0.0007630714874855465,
       "avgContext": 11250,
-      "sessions": 1
+      "sessions": 1,
+      "tierTokens": 0
      }
     ],
     "skills": [
@@ -14013,7 +14303,8 @@
       },
       "share": 0.017847124216859408,
       "avgContext": 28040,
-      "sessions": 1
+      "sessions": 1,
+      "tierTokens": 0
      }
     ],
     "mcp": [
@@ -14039,7 +14330,8 @@
       },
       "share": 0.008691562454485052,
       "avgContext": 30012,
-      "sessions": 1
+      "sessions": 1,
+      "tierTokens": 0
      }
     ],
     "machines": [
@@ -14066,6 +14358,7 @@
       "share": 0.8012402908873871,
       "avgContext": 50931,
       "sessions": 7,
+      "tierTokens": 0,
       "accounts": [
        {
         "account": "Personal",
@@ -14089,7 +14382,8 @@
         },
         "share": 0.5187611437574536,
         "avgContext": 28279.615384615383,
-        "sessions": 4
+        "sessions": 4,
+        "tierTokens": 0
        },
        {
         "account": "Work",
@@ -14113,7 +14407,8 @@
         },
         "share": 0.4812388562425465,
         "avgContext": 77700.81818181818,
-        "sessions": 4
+        "sessions": 4,
+        "tierTokens": 0
        }
       ]
      },
@@ -14140,6 +14435,7 @@
       "share": 0.19875970911261265,
       "avgContext": 39562.86666666667,
       "sessions": 5,
+      "tierTokens": 343401,
       "accounts": [
        {
         "account": "Work",
@@ -14163,7 +14459,8 @@
         },
         "share": 0.5583377960579673,
         "avgContext": 54401.2,
-        "sessions": 3
+        "sessions": 3,
+        "tierTokens": 343401
        },
        {
         "account": "Club",
@@ -14187,7 +14484,8 @@
         },
         "share": 0.4416622039420326,
         "avgContext": 9886.2,
-        "sessions": 2
+        "sessions": 2,
+        "tierTokens": 0
        }
       ]
      }
@@ -14199,7 +14497,7 @@
       "price": 100,
       "cost": 1.282791,
       "share": 0.4156523297252958,
-      "multiple": 0.011318744117647057
+      "multiple": 0.016034887499999997
      },
      {
       "account": "Work",
@@ -14207,7 +14505,7 @@
       "price": 125,
       "cost": 1.5324984999999998,
       "share": 0.49656301909315015,
-      "multiple": 0.010817636470588234
+      "multiple": 0.026271402857142852
      },
      {
       "account": "Club",
@@ -14390,19 +14688,23 @@
    }
   },
   "work30d": {
-   "from": "2026-10-14",
+   "since": "2026-10-14",
+   "from": "2026-10-30",
    "to": "2026-11-12",
-   "days": 30,
+   "span": 30,
+   "days": 14,
    "total": 1.5324984999999998,
    "calls": 21,
    "perCall": 0.07297611904761904,
    "activeDays": 5,
-   "dailyAvg": 0.051083283333333326,
-   "workdays": 22,
-   "perWorkday": 0.06965902272727272,
-   "monthEnd": 2.3073571,
-   "prevFrom": "2026-09-14",
-   "prevCost": 0,
+   "calendar": 14,
+   "dailyAvg": 0.10946417857142855,
+   "workdays": 10,
+   "perWorkday": 0.15324984999999997,
+   "monthEnd": 3.2839253571428566,
+   "monthEndFromMonthSoFar": 3.3582132142857137,
+   "prevFrom": null,
+   "prevCost": null,
    "change": null,
    "cache": {
     "read": {
@@ -14427,10 +14729,32 @@
     }
    },
    "saved": 3.08133,
+   "bucketsByRow": [
+    {
+     "calls": 15,
+     "cost": 0.6679059999999999,
+     "costShare": 0.43582815904876904
+    },
+    {
+     "calls": 4,
+     "cost": 0.8645925000000001,
+     "costShare": 0.5641718409512311
+    },
+    {
+     "calls": 1,
+     "cost": 0,
+     "costShare": 0
+    },
+    {
+     "calls": 1,
+     "cost": 0,
+     "costShare": 0
+    }
+   ],
    "paid": {
     "price": 125,
     "cost": 1.5324984999999998,
-    "multiple": 0.012259987999999998
+    "multiple": 0.026271402857142852
    },
    "chart": [
     {
@@ -14743,7 +15067,8 @@
      },
      "share": 0.4525133303556252,
      "avgContext": 102902.71428571429,
-     "sessions": 2
+     "sessions": 2,
+     "tierTokens": 0
     },
     {
      "model": "claude-sonnet-5-5",
@@ -14767,7 +15092,8 @@
      },
      "share": 0.368008190546353,
      "avgContext": 23116.777777777777,
-     "sessions": 4
+     "sessions": 4,
+     "tierTokens": 0
     },
     {
      "model": "claude-opus-5-5-fast",
@@ -14791,7 +15117,8 @@
      },
      "share": 0.14903766626851514,
      "avgContext": 30050,
-     "sessions": 1
+     "sessions": 1,
+     "tierTokens": 0
     },
     {
      "model": "claude-haiku-5-5",
@@ -14815,7 +15142,8 @@
      },
      "share": 0.030440812829506857,
      "avgContext": 110075.25,
-     "sessions": 2
+     "sessions": 2,
+     "tierTokens": 343401
     }
    ],
    "projects": [
@@ -14841,7 +15169,8 @@
      },
      "share": 0.5337962810404057,
      "avgContext": 101559.71428571429,
-     "sessions": 3
+     "sessions": 3,
+     "tierTokens": 0
     },
     {
      "project": "web",
@@ -14865,7 +15194,8 @@
      },
      "share": 0.46620371895959445,
      "avgContext": 49128.78571428572,
-     "sessions": 4
+     "sessions": 4,
+     "tierTokens": 343401
     }
    ],
    "sessions": [
@@ -15082,7 +15412,8 @@
      },
      "share": 1,
      "avgContext": 66605.76190476191,
-     "sessions": 7
+     "sessions": 7,
+     "tierTokens": 343401
     }
    ],
    "skills": [],
@@ -15111,6 +15442,7 @@
      "share": 0.7765136474848101,
      "avgContext": 77700.81818181818,
      "sessions": 4,
+     "tierTokens": 0,
      "accounts": [
       {
        "account": "Work",
@@ -15134,7 +15466,8 @@
        },
        "share": 1,
        "avgContext": 77700.81818181818,
-       "sessions": 4
+       "sessions": 4,
+       "tierTokens": 0
       }
      ]
     },
@@ -15161,6 +15494,7 @@
      "share": 0.2234863525151901,
      "avgContext": 54401.2,
      "sessions": 3,
+     "tierTokens": 343401,
      "accounts": [
       {
        "account": "Work",
@@ -15184,7 +15518,8 @@
        },
        "share": 1,
        "avgContext": 54401.2,
-       "sessions": 3
+       "sessions": 3,
+       "tierTokens": 343401
       }
      ]
     }
@@ -15196,7 +15531,7 @@
      "price": 100,
      "cost": 0,
      "share": 0,
-     "multiple": 0
+     "multiple": null
     },
     {
      "account": "Work",
@@ -15204,7 +15539,7 @@
      "price": 125,
      "cost": 1.5324984999999998,
      "share": 1,
-     "multiple": 0.012259987999999998
+     "multiple": 0.026271402857142852
     },
     {
      "account": "Club",
@@ -15298,14 +15633,14 @@
     {
      "month": "2026-10",
      "cost": 0.1446405,
-     "days": 18,
-     "per30": 0.24106750000000002,
+     "days": 2,
+     "per30": 2.1696075,
      "multiples": {
-      "pro": 0.012053375000000002,
-      "max5x": 0.002410675,
-      "max20x": 0.0012053375,
-      "teamStandard": 0.0096427,
-      "teamPremium": 0.00192854
+      "pro": 0.108480375,
+      "max5x": 0.021696075000000002,
+      "max20x": 0.010848037500000001,
+      "teamStandard": 0.08678430000000001,
+      "teamPremium": 0.01735686
      },
      "hits": 0
     },
@@ -15321,25 +15656,29 @@
       "teamStandard": 0.1387858,
       "teamPremium": 0.027757159999999996
      },
-     "hits": 2
+     "hits": 0
     }
    ]
   },
   "opus30d": {
+   "since": "2026-10-14",
    "from": "2026-10-14",
    "to": "2026-11-12",
+   "span": 30,
    "days": 30,
    "total": 2.178776,
    "calls": 17,
    "perCall": 0.12816329411764707,
    "activeDays": 6,
+   "calendar": 20,
    "dailyAvg": 0.07262586666666666,
    "workdays": 22,
-   "perWorkday": 0.09903527272727274,
-   "monthEnd": 3.0349296,
-   "prevFrom": "2026-09-14",
-   "prevCost": 0.152232,
-   "change": 13.312207683010142,
+   "perWorkday": 0.07853018181818182,
+   "monthEnd": 2.178776,
+   "monthEndFromMonthSoFar": 3.0349296,
+   "prevFrom": null,
+   "prevCost": null,
+   "change": null,
    "cache": {
     "read": {
      "cost": 0.1816,
@@ -15363,10 +15702,32 @@
     }
    },
    "saved": 3.4504,
+   "bucketsByRow": [
+    {
+     "calls": 16,
+     "cost": 1.628864,
+     "costShare": 0.7476050773461798
+    },
+    {
+     "calls": 0,
+     "cost": 0.5499120000000001,
+     "costShare": 0.25239492265382035
+    },
+    {
+     "calls": 0,
+     "cost": 0,
+     "costShare": 0
+    },
+    {
+     "calls": 1,
+     "cost": 0,
+     "costShare": 0
+    }
+   ],
    "paid": {
     "price": 225,
     "cost": 1.968176,
-    "multiple": 0.00874744888888889
+    "multiple": 0.044679866666666665
    },
    "chart": [
     {
@@ -15682,7 +16043,8 @@
      },
      "share": 0.895170499399663,
      "avgContext": 63130.875,
-     "sessions": 5
+     "sessions": 5,
+     "tierTokens": 0
     },
     {
      "model": "claude-opus-5-5-fast",
@@ -15706,7 +16068,8 @@
      },
      "share": 0.10482950060033708,
      "avgContext": 30050,
-     "sessions": 1
+     "sessions": 1,
+     "tierTokens": 0
     }
    ],
    "projects": [
@@ -15732,7 +16095,8 @@
      },
      "share": 0.5255703202164885,
      "avgContext": 105660.71428571429,
-     "sessions": 2
+     "sessions": 2,
+     "tierTokens": 0
     },
     {
      "project": "a-very-long-project-name-for-layout-checks-0123456789",
@@ -15756,7 +16120,8 @@
      },
      "share": 0.3037081370457541,
      "avgContext": 26121.333333333332,
-     "sessions": 2
+     "sessions": 2,
+     "tierTokens": 0
     },
     {
      "project": "web",
@@ -15780,7 +16145,8 @@
      },
      "share": 0.17072154273775736,
      "avgContext": 35947.75,
-     "sessions": 1
+     "sessions": 1,
+     "tierTokens": 0
     }
    ],
    "sessions": [
@@ -15943,7 +16309,8 @@
      },
      "share": 1,
      "avgContext": 61184.94117647059,
-     "sessions": 5
+     "sessions": 5,
+     "tierTokens": 0
     }
    ],
    "skills": [],
@@ -15972,6 +16339,7 @@
      "share": 0.9033402240524037,
      "avgContext": 67462.93333333333,
      "sessions": 4,
+     "tierTokens": 0,
      "accounts": [
       {
        "account": "Personal",
@@ -15995,7 +16363,8 @@
        },
        "share": 0.5316089618001643,
        "avgContext": 37367.857142857145,
-       "sessions": 2
+       "sessions": 2,
+       "tierTokens": 0
       },
       {
        "account": "Work",
@@ -16019,7 +16388,8 @@
        },
        "share": 0.46839103819983574,
        "avgContext": 93796.125,
-       "sessions": 2
+       "sessions": 2,
+       "tierTokens": 0
       }
      ]
     },
@@ -16046,6 +16416,7 @@
      "share": 0.09665977594759627,
      "avgContext": 14100,
      "sessions": 1,
+     "tierTokens": 0,
      "accounts": [
       {
        "account": "Club",
@@ -16069,7 +16440,8 @@
        },
        "share": 1,
        "avgContext": 14100,
-       "sessions": 1
+       "sessions": 1,
+       "tierTokens": 0
       }
      ]
     }
@@ -16081,7 +16453,7 @@
      "price": 100,
      "cost": 1.0463,
      "share": 0.48022375866082606,
-     "multiple": 0.010463
+     "multiple": 0.031389
     },
     {
      "account": "Work",
@@ -16089,7 +16461,7 @@
      "price": 125,
      "cost": 0.9218759999999999,
      "share": 0.4231164653915776,
-     "multiple": 0.007375008
+     "multiple": 0.05531256
     },
     {
      "account": "Club",
@@ -16188,14 +16560,14 @@
     {
      "month": "2026-10",
      "cost": 0.45111199999999996,
-     "days": 18,
-     "per30": 0.7518533333333333,
+     "days": 8,
+     "per30": 1.6916699999999998,
      "multiples": {
-      "pro": 0.03759266666666666,
-      "max5x": 0.007518533333333332,
-      "max20x": 0.003759266666666666,
-      "teamStandard": 0.03007413333333333,
-      "teamPremium": 0.006014826666666666
+      "pro": 0.08458349999999999,
+      "max5x": 0.016916699999999996,
+      "max20x": 0.008458349999999998,
+      "teamStandard": 0.06766679999999999,
+      "teamPremium": 0.013533359999999998
      },
      "hits": 0
     },

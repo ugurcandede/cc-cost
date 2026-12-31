@@ -24,8 +24,8 @@ every figure on the page is checked against (`test/oracle/cli.test.ts`, `test/or
 | Accounts | Personal (Max 5x, $100), Work (Team Premium, $125), Club (sponsored / free), named and planned in each machine's config |
 | `cleanupPeriodDays` | not set: Claude Code's default, 30 |
 
-Login ids (`accountUuid` / `organizationUuid`, fake UUIDs `00000000-0000-4000-8000-0000000000a1` / `…b1` and so on):
-Personal a1/b1, Work a2/b2, Club a3/b3. Each folder's `.claude.json` holds its current login: desk `claude` and laptop
+Login ids (`accountUuid` / `organizationUuid`, fake UUIDs `00000000-0000-4000-8000-000000000161` / `…177` and so on):
+Personal 161/177, Work 162/178, Club 163/179. Each folder's `.claude.json` holds its current login: desk `claude` and laptop
 `claude` are logged in to Work, laptop `claude-club` to Club. A folder other than `~/.claude` keeps its login inside
 itself (docs/configuration.md, "Accounts and plans").
 

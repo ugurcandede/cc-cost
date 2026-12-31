@@ -57,8 +57,9 @@ for (const name of names) {
             assert.ok(stats.some(([l, v]) => l === T.ov.calls && v === int(e.calls)), `calls: ${JSON.stringify(stats)}`);
             assert.ok(stats.some(([l, v]) => l === T.ov.perDay && v === usd(e.dailyAvg)), `daily average: ${JSON.stringify(stats)}`);
             assert.equal((await texts(page, '.now strong'))[0], usd(E.page.periods.today.total), 'today');
-            assert.deepEqual(await texts(page, '.now .block'), E.page.rightNow.map((b: any) =>
-                `${fill(T.ov.block, { name: b.account })} ${fill(T.ov.blockLeft, { left: hm(b.minutesLeft), cost: usd(b.cost) })}`), 'open blocks');
+            const blocks = await page.$$eval('.now .block', (els) => els.map((x) => [...x.children].map((c) => (c.textContent ?? '').replace(/\s+/g, ' ').trim())));
+            assert.deepEqual(blocks, E.page.rightNow.map((b: any) =>
+                [fill(T.ov.block, { name: b.account }), fill(T.ov.blockLeft, { left: hm(b.minutesLeft), cost: usd(b.cost) })]), 'open blocks');
             const models = await page.$$eval('.tables section.card:first-child tbody tr', (trs) => trs.map((tr) => [...tr.children].map((c) => (c.textContent ?? '').trim())));
             assert.deepEqual(models, e.models.slice(0, 4).map((m: any) => [m.model, usd(m.cost), pct(m.share), tokens(m.avgContext)]), 'models');
         });

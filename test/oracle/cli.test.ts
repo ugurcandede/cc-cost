@@ -115,8 +115,10 @@ test('sessions: cost, calls, project, machine, first and last call', async () =>
         sameTotals(r, e, what);
         same(r.project, e.project, `${what} project`);
         same(r.machine, E.calls.find((c: any) => c.session === e.session).machine, `${what} machine`);
-        same(Date.parse(r.first), Date.parse(e.first), `${what} first`);
-        same(Date.parse(r.last), Date.parse(e.last), `${what} last`);
+        // the terminal gives a session's first and last day (local), the page its times
+        const day = (iso: string) => E.calls.find((c: any) => c.ts === iso).date;
+        same(r.first, day(e.first), `${what} first`);
+        same(r.last, day(e.last), `${what} last`);
     });
 });
 
@@ -132,7 +134,7 @@ test('insights --json', async () => {
     near(j.cacheHitRatio, e.hitRatio, 'cache hit ratio');
     near(j.cacheReadShare, e.readCostShare, 'cache reads, share of cost');
     near(j.cacheWriteShare, e.writeCostShare, 'cache writes, share of cost');
-    near(j.oneHourWriteShare, e.oneHourShareOfWriteCost, '1-hour tier, share of the cache write cost');
+    near(j.oneHourWriteShare, e.oneHourShareOfWriteTokens, '1-hour tier, share of the cache write tokens');
     assert.deepEqual(Object.values(j.contextBuckets), e.buckets.map((b: any) => b.calls), 'calls by context size');
     for (const [k, list] of [['agent', 'agents'], ['skill', 'skills'], ['mcp', 'mcp']] as const)
         sameRows(j[list], E.cli[list], k, k, `insights ${list}`, (r, x, what) => {
