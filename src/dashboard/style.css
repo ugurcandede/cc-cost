@@ -85,8 +85,16 @@ code, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 .brand-link { display: flex; align-items: center; gap: 10px; min-width: 0; color: inherit; text-decoration: none; }
 .cc .brand-link { color: var(--ink); }
 .side-head .version { margin-left: 6px; font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
-.acct-hint { margin: var(--s2) 0 0; padding: 0 8px; font-size: 12px; line-height: 1.4; color: var(--muted); }
-.acct-hint code { font-size: 11px; }
+/* one account: the "i" by the Accounts heading and its tooltip (sidebar.ts places it, fixed, inside the window) */
+.acct-info { display: inline-flex; vertical-align: -3px; margin-left: 6px; }
+.cc .info-btn { display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); }
+.cc .info-btn:hover { color: var(--ink2); }
+.tooltip { position: fixed; z-index: 30; width: max-content; max-width: min(260px, 100vw - 16px); padding: 8px 10px; box-sizing: border-box;
+  border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); box-shadow: 0 8px 24px rgba(0,0,0,.16);
+  font-size: 12px; font-weight: 400; line-height: 1.45; color: var(--ink2); white-space: normal; animation: motion-fade .12s ease-out both; }
+.tooltip[hidden] { display: none; }
+.tooltip code { font-size: 11px; }
+@media (prefers-reduced-motion: reduce) { .tooltip { animation: none; } }
 .side-head .icon-btn { margin-left: auto; }
 .side.collapsed .side-head .icon-btn { margin: 0; }
 /* the screens: 34 px a row (30 px on a short window, below), so three accounts and the foot fit at 900 px */

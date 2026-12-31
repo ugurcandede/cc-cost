@@ -371,6 +371,39 @@ for (const name of names) {
             t.diagnostic(`${name}: fold in ${folded.widths.findIndex((w) => w === 72) + 1} frames; the chart ${folded.charts.join(' → ')} px`);
         });
 
+        test('one account: the "i" by the Accounts heading shows its tooltip on hover and on focus, whole inside the window, on a wide window and in the narrow overlay; Escape hides it', async () => {
+            const page = await open();
+            const inside = () => page.evaluate(() => {
+                const tip = document.querySelector('#acct-hint')!;
+                if (tip.hasAttribute('hidden')) return 'hidden';
+                const b = tip.getBoundingClientRect();
+                const html = document.documentElement;
+                const out = b.left < 0 || b.top < 0 || b.right > html.clientWidth || b.bottom > html.clientHeight;
+                // above the sidebar's content: its middle is the tooltip's own
+                const top = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)?.closest('#acct-hint');
+                return out ? `outside: ${b.left},${b.top}–${b.right},${b.bottom}` : top ? 'inside' : 'covered';
+            });
+            for (const [width, height] of [[1440, 900], [900, 700]] as const) {
+                await page.setViewportSize({ width, height });
+                if (width < 1024) {
+                    await page.locator('.side.collapsed').waitFor();
+                    await page.locator('.side-head .icon-btn').click();
+                    await page.locator('.side.overlay').waitFor();
+                    await page.waitForTimeout(300);
+                }
+                const icon = page.locator('.side-accounts .info-btn');
+                await icon.hover();
+                assert.equal(await inside(), 'inside', `${width}: hover`);
+                await page.mouse.move(width - 10, height - 10);
+                assert.equal(await inside(), 'hidden', `${width}: the pointer gone`);
+                await icon.focus();
+                assert.equal(await inside(), 'inside', `${width}: focus`);
+                await page.keyboard.press('Escape');
+                assert.equal(await inside(), 'hidden', `${width}: Escape`);
+            }
+            assert.deepEqual(problems, []);
+        });
+
         test('a resize, a reload and Retry never start a transition', async () => {
             const page = await open();
             await still(page);

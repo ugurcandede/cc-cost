@@ -302,17 +302,43 @@ test('the credit at the bottom of every screen: the logo, name and version; the 
     assert.equal($$('.credit a').length, 0);
 });
 
-test('one account: a line says the others show up too and where plans are set; none with two or more', () => {
+test('one account: an "i" by the Accounts heading, its tooltip saying the others show up too and where plans are set: shown on hover, focus and tap, hidden on leaving, blur and Escape; none with two or more, nor in the rail', async () => {
     const one: Loaded = { ...LOADED, snaps: [snap('mac', '2026-12-20T09:00:00Z', [row('2026-12-18', 'api', 'claude-opus-5-5', 'acc-p')], { accounts: { 'acc-p': { name: 'Personal', plan: 'max5x' } } })] };
+    const fire = async (type: string) => {
+        $('.info-btn')!.dispatchEvent(type === 'Escape'
+            ? new win.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }) as unknown as Event
+            : new win.Event(type, { bubbles: false }) as unknown as Event);
+        await tick();
+    };
+    const shown = () => !$('#acct-hint')!.hasAttribute('hidden');
     show({ loaded: one });
-    assert.equal(text('.acct-hint'), 'Another Claude account shows up here once a machine syncs its folder; folders and plans are set in cc-cost config.');
-    assert.equal(text('.acct-hint code'), 'cc-cost config');
+    assert.equal(!!$('.acct-hint'), false, 'no line under the accounts');
+    assert.equal($('.side-accounts h2 .info-btn')!.getAttribute('aria-label'), 'About accounts');
+    assert.equal($('.info-btn')!.getAttribute('type'), 'button');
+    assert.equal($('.info-btn')!.getAttribute('aria-describedby'), 'acct-hint');
+    assert.equal($('#acct-hint')!.getAttribute('role'), 'tooltip');
+    assert.equal(text('#acct-hint'), 'Another Claude account shows up here once a machine syncs its folder; folders and plans are set in cc-cost config.');
+    assert.equal(text('#acct-hint code'), 'cc-cost config');
+    assert.equal(shown(), false);
+    for (const [on, off] of [['mouseenter', 'mouseleave'], ['focus', 'blur'], ['click', 'Escape']]) {
+        await fire(on!);
+        assert.equal(shown(), true, on);
+        assert.match($('#acct-hint')!.getAttribute('style')!, /left: \d+px; top: \d+px/);
+        await fire(off!);
+        assert.equal(shown(), false, off);
+    }
+    // a key other than Escape leaves it shown
+    await fire('focus');
+    $('.info-btn')!.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'a', bubbles: true }) as unknown as Event);
+    await tick();
+    assert.equal(shown(), true);
     show({ loaded: one, lang: 'tr' });
-    assert.equal(text('.acct-hint'), 'Başka bir Claude hesabı, bir makine onun klasörünü senkronlayınca burada görünür; klasörler ve planlar cc-cost config ile ayarlanır.');
+    assert.equal($('.info-btn')!.getAttribute('aria-label'), 'Hesaplar hakkında');
+    assert.equal(text('#acct-hint'), 'Başka bir Claude hesabı, bir makine onun klasörünü senkronlayınca burada görünür; klasörler ve planlar cc-cost config ile ayarlanır.');
     show({ loaded: one, collapsed: true });
-    assert.equal(!!$('.acct-hint'), false);
+    assert.equal(!!$('.info-btn'), false, 'not in the rail');
     show();
-    assert.equal(!!$('.acct-hint'), false);
+    assert.equal(!!$('.info-btn') || !!$('#acct-hint'), false, 'two accounts or more');
 });
 
 test('accounts: all of them first, each with its plan, price and multiple (a dot in every language, as the terminal writes it); a Team seat is beta unless it has a price of its own, as cc-cost accounts marks it', () => {

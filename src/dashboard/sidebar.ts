@@ -4,7 +4,7 @@
 // is pinned to the window; on a narrow window it starts as icons and opens over the page; on a phone, folded, it is a
 // strip of the logo and its button.
 import { h, type ComponentChildren } from 'preact';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { byCost, groupBy, localClock, totals } from '../core/aggregate.ts';
 import { PLAN_NAMES, isBetaPlan } from '../core/plans.ts';
 import { sourceName } from '../core/pricing.ts';
@@ -190,6 +190,27 @@ export interface SidebarProps {
     onLang(lang: Lang): void;
 }
 
+// One account: an "i" by the heading whose tooltip says the others show up too, and where their plans are set. Shown on
+// hover, on focus and on a tap; hidden on leaving, on blur and on Escape. Fixed under the icon, kept inside the window
+// (the sidebar clips what sticks out of it).
+function AccountsHint({ t }: { t: Texts }) {
+    const [at, setAt] = useState<{ left: number; top: number }>();
+    const btn = useRef<HTMLButtonElement>(null);
+    const show = () => {
+        const b = btn.current!.getBoundingClientRect();
+        const room = btn.current!.ownerDocument.documentElement.clientWidth;
+        setAt({ left: Math.max(8, Math.min(b.left, room - 268)), top: b.bottom + 6 });
+    };
+    const hide = () => setAt(undefined);
+    return h('span', { class: 'acct-info' },
+        h('button', { type: 'button', class: 'info-btn', ref: btn, 'aria-label': t.aboutAccounts, 'aria-describedby': 'acct-hint',
+            onMouseEnter: show, onMouseLeave: hide, onFocus: show, onBlur: hide, onClick: show, onKeyDown: (e: KeyboardEvent) => e.key === 'Escape' && hide() },
+        h('svg', { viewBox: '0 0 24 24', width: 16, height: 16, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'aria-hidden': 'true' },
+            h('circle', { cx: 12, cy: 12, r: 9 }), h('path', { d: 'M12 11v6M12 7.5v.01' }))),
+        h('span', { id: 'acct-hint', role: 'tooltip', class: 'tooltip', hidden: !at, style: at && { left: `${at.left}px`, top: `${at.top}px` } },
+            withNode(t.oneAccount, 'cmd', h('code', null, 'cc-cost config'))));
+}
+
 function Language({ t, lang, open, onLang }: { t: Texts; lang: Lang; open: boolean; onLang(lang: Lang): void }) {
     const menu = useMenu();
     const label = fill(t.languageOf, { name: langName(lang) });
@@ -249,7 +270,7 @@ export function Sidebar(p: SidebarProps) {
                 SCREENS.map((s) => h('a', { href: `#${s}`, 'aria-current': p.route === s ? 'page' : undefined, 'aria-label': t.screens[s], title: t.screens[s] },
                     svg(18, ICONS[s]), open && h('span', null, t.screens[s])))),
             h('div', { class: 'side-accounts' },
-                open && h('h2', null, t.accounts),
+                open && h('h2', null, t.accounts, choices.length === 2 && h(AccountsHint, { t })),
                 choices.map((c, i) => {
                     const label = `${c.name}, ${c.plan}, ${c.multiple}, ${c.cost}`;
                     const on = p.account === c.id;
@@ -260,9 +281,7 @@ export function Sidebar(p: SidebarProps) {
                         h('span', { class: 'acct-plan' }, c.plan, c.beta && h('span', { class: 'beta', title: t.betaTitle }, t.beta)),
                         h('span', { class: 'acct-cost' }, c.cost),
                     ] : h('span', { class: 'acct-initial' }, mark[i]));
-                }),
-                // one account: that the others show up too, and where their plans are set
-                open && choices.length === 2 && h('p', { class: 'acct-hint' }, withNode(t.oneAccount, 'cmd', h('code', null, 'cc-cost config'))))),
+                }))),
             h('div', { class: 'side-foot' },
                 data && h('section', { class: 'data-card', 'aria-label': t.data },
                     h('h2', null, t.data),
