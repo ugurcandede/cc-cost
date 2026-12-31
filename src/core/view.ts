@@ -370,6 +370,7 @@ export function select(data: ViewData, period: Period, filters: Filters, now: Da
         limits: limitsInRange(keptLimits, timezone, since, end),
         previous,
         todayRows: kept.filter((r) => r.d === today), // the "right now" strip's, whatever the period
+        monthRows: kept.filter((r) => r.d >= today.slice(0, 7) + '-01' && r.d <= today), // this calendar month's so far, whatever the period
         // the hours and limits the filters keep, every date: what the 5-hour windows add up (windowsOf)
         blockHours: keptHours,
         blockLimits: keptLimits,
@@ -467,7 +468,8 @@ export function overview(sel: Selection, split: Split = 'model') {
             days: days.length,
             perDay,
             perWorkday: workdays.length ? costOf(soFar.filter((r) => isWeekday(r.d))) / workdays.length : 0,
-            projected: endsToday ? perDay * daysInMonth(sel.today) : undefined, // this calendar month at the period's pace
+            // this calendar month: what it has cost so far, and the days after today at the period's pace
+            projected: endsToday ? costOf(sel.monthRows) + perDay * (daysInMonth(sel.today) - +sel.today.slice(8)) : undefined,
             change: before ? (costOf(soFar) - before) / before : undefined, // against the same span just before
             // the days with usage, of the calendar days from the first to the last, as the terminal's insights count them
             active: dates.length,

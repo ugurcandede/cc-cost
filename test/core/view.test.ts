@@ -335,12 +335,14 @@ test('overview: the receipt, pace, daily series, today and highlights', () => {
     // pace: per calendar day of the span since the first record (28 November), per weekday, and at this pace for December's 31 days
     assert.equal(o.pace.days, 23);
     close(o.pace.perDay, o.total / 23);
-    // it ends today: the month at this pace, whatever its start
-    close(o.pace.projected!, o.pace.perDay * 31);
+    // it ends today: what December has cost up to the 20th, and its 11 days left at the period's pace, whatever its start
+    const december = (f: Filters = {}) => sel('all', f).rows.filter((r) => r.d >= '2026-12-01' && r.d <= '2026-12-20').reduce((a, r) => a + r.cost, 0);
+    close(o.pace.projected!, december() + o.pace.perDay * 11);
     const all = overview(sel('all'));
-    close(all.pace.projected!, all.pace.perDay * 31);
+    close(all.pace.projected!, december() + all.pace.perDay * 11);
     const month = overview(sel('month'));
-    close(month.pace.projected!, month.pace.perDay * 31);
+    close(month.pace.projected!, december() + month.pace.perDay * 11);
+    close(month.pace.projected!, (december() / 20) * 31, 'over this month, the same as its pace for 31 days');
     // the days with usage of the calendar days from the first to the last, as the terminal's insights count them
     assert.deepEqual([o.pace.active, o.pace.calendar], [6, 23]);
     const weekdays = s.rows.filter((r) => ![0, 6].includes(new Date(r.d + 'T00:00:00Z').getUTCDay())).reduce((a, r) => a + r.cost, 0);
@@ -389,6 +391,27 @@ test('overview: a day recorded after today (a machine east of this one) still ha
     close(o.pace.perWorkday, soFar.filter((r) => ![0, 6].includes(new Date(r.d + 'T00:00:00Z').getUTCDay())).reduce((a, r) => a + r.cost, 0) / 5, 'perWorkday');
     const before = sel7.previous!.reduce((a, r) => a + r.cost, 0);
     close(o.pace.change!, (soFar.reduce((a, r) => a + r.cost, 0) - before) / before, 'change');
+});
+
+test('overview: the month-end estimate never falls below what the month has cost, under the filters', () => {
+    // an expensive 1 December, a cheap 20th: the pace of today alone for 31 days would undershoot the month so far
+    const snap = (rows: Row[]): Snapshot => ({ ...pc, timezone: IST, rows, hourly: [] });
+    const rows = [row('2026-12-01', 'api', 's1', 'claude-opus-5-5', 'acc-w', tokens(100, 100_000)), row('2026-12-20', 'api', 's2', 'claude-opus-5-5', 'acc-w', tokens(1, 100_000))];
+    const data = viewData([snap(rows)], TABLE);
+    const today = overview(select(data, 'today', {}, NOW, IST));
+    const [first, twentieth] = data.rows.map((r) => r.cost) as [number, number];
+    assert.ok(twentieth * 31 < first + twentieth, 'the old estimate undershot');
+    close(today.pace.projected!, first + twentieth + twentieth * 11);
+    // a machine east of this one that recorded tomorrow changes neither the month so far nor the pace
+    const east = viewData([snap(rows), { ...pc, machine: 'east', rows: [row('2026-12-21', 'api', 's3', 'claude-opus-5-5', 'acc-w', tokens(50, 100_000))], hourly: [] }], TABLE);
+    close(overview(select(east, 'today', {}, NOW, IST)).pace.projected!, today.pace.projected!);
+    // a filter applies to the month so far as to the pace
+    const december = (f: Filters) => sel('all', f).rows.filter((r) => r.d >= '2026-12-01' && r.d <= '2026-12-20').reduce((a, r) => a + r.cost, 0);
+    for (const f of [{ account: 'acc-p' }, { machine: ['pc'] }, { model: ['claude-opus-5-5'] }, { project: ['web'] }] as Filters[]) {
+        const x = overview(sel('7d', f));
+        close(x.pace.projected!, december(f) + x.pace.perDay * 11, JSON.stringify(f));
+        assert.ok(x.pace.projected! >= december(f), JSON.stringify(f));
+    }
 });
 
 test('overview: the open 5-hour window of each account', () => {
