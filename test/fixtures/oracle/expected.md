@@ -199,9 +199,12 @@ dashboard counts its periods and ranges in the browser's time zone"):
   costing 2.4828675 → **0.112858**. (First reading: total / weekdays = 0.133363.)
 - Active days: 9 of **24** calendar days (definition confirmed: from the first to the last day with usage, Oct 20 – Nov
   12, as the terminal's insights count them).
-- Month-end estimate (definition confirmed, with a recommendation below): the whole month at the period's pace, shown
-  when the period ends today: 30 days 0.0977993 × 30 = **2.933979**; This month 2.253968 / 12 × 30 = **5.634919**.
-  (First reading: this month so far + the pace × the days after today = 4.014356 for 30 days.)
+- Month-end estimate (adopted after the first run, cc-cost 6b51042): this calendar month's cost so far, with the same
+  filters, plus the period's daily pace × the days of the month after today (18: Nov 13 – 30); shown for every period
+  that ends today, All included. 30 days: 2.253968 + 0.0977993 × 18 = 2.253968 + 1.7603874 = **4.014355**; This month:
+  2.253968 + 0.1878307 × 18 = **5.634920**; All: 2.253968 + (3.0862115 / 34 = 0.0907709) × 18 = **3.887844**; Work picked:
+  November 1.5324985 − 0.1446405 (Oct 30) = 1.387858, + (1.5324985 / 14 = 0.1094642) × 18 = **3.358213**; opus filter:
+  November's Opus calls 1.727664 + (2.178776 / 30 = 0.0726259) × 18 = **3.034930**.
 - Against the days before (definition confirmed: the same span just before the period, only when the record covers all
   of it): 30 days would compare with Sep 14 – Oct 13, before the first record (Oct 10), so "nothing recorded to compare
   with"; This month against Oct 20 – 31 = 0.084259 + 0.300040 + 0.151072 + 0.1446405 = 0.6800115 → **+231.5%**.
@@ -225,7 +228,7 @@ dashboard counts its periods and ranges in the browser's time zone"):
   Nov 2 at 12:30 CET on desk.
 - Calls by context size (Sessions screen): calls exact (33 / 4 / 1 / 1); the cost per size is cc-cost's documented
   estimate, each archived row whole in the bucket of its mean context, so c23's 522,011-token call sits in a row averaging
-  151,645 and the 500K+ bucket shows "1 calls, 0.0% of the cost" (72.0 / 28.0 / 0.0 / 0.0); by call it would be 85.0 /
+  151,645 and the 500K+ bucket shows "1 call, 0.0% of the cost" (72.0 / 28.0 / 0.0 / 0.0); by call it would be 85.0 /
   9.3 / 0.9 / 4.8.
 - Data card: last sync today 15:00 (laptop's), desk 14:10; records cover Oct 10 – Nov 12.
 - Account Work picked, 30 days: 1.5324985, 21 calls; the pace from its first day, Oct 30 (14 days); its multiple against

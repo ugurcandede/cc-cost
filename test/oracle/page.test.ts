@@ -282,7 +282,9 @@ test('models: the prices in use', async () => {
 test('sessions: calls by context size, over all of it', async () => {
     await show('sessions', { period: 'all' });
     assert.deepEqual(d.$$('.bucket').map((b) => text(b.querySelector('.soft'))),
-        E.page.periods.all.bucketsByRow.map((b: any) => fill(en.dash.ss.bucket, { calls: int(b.calls), pct: pct(b.costShare) })));
+        E.page.periods.all.bucketsByRow.map((b: any) => fill(b.calls === 1 ? en.dash.ss.bucket.one : en.dash.ss.bucket.other, { n: int(b.calls), pct: pct(b.costShare) })));
+    // the top two sizes hold one call each (c27, c23): singular
+    assert.ok(d.$$('.bucket').slice(2).every((b) => text(b.querySelector('.soft')).startsWith('1 call,')), 'one call reads singular');
 });
 
 test('machines: days with data, over all of it; the accounts card', async () => {

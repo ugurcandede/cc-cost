@@ -373,10 +373,9 @@ function pagePeriod(cs, [since, to], name, accountsInView) {
         since, from, to, span, days, total: t.cost, calls: t.calls, perCall: t.calls ? t.cost / t.calls : null,
         activeDays: active.length, calendar: active.length ? daysBetween(active[0], active.at(-1)) : 0,
         dailyAvg, workdays: weekdays.length, perWorkday: sum(g.filter((c) => weekdays.includes(c.date)), (c) => c.cost) / weekdays.length,
-        // cc-cost's month-end estimate: the whole month at the period's pace (definition confirmed, expected.md §9, with a
-        // recommendation); this month so far plus the days after today at that pace is kept beside it for the record
-        monthEnd: dailyAvg * daysBetween(TODAY.slice(0, 8) + '01', monthEnd),
-        monthEndFromMonthSoFar: mtd + dailyAvg * (daysBetween(TODAY, monthEnd) - 1),
+        // the month-end estimate (expected.md §9): this calendar month's cost so far, with the same filters, then the
+        // period's daily pace for each day of the month after today
+        monthEnd: mtd + dailyAvg * (daysBetween(TODAY, monthEnd) - 1),
         prevFrom: prev ? prevFrom : null, prevCost, change: prevCost ? (t.cost - prevCost) / prevCost : null,
         cache: Object.fromEntries(Object.entries(it).map(([k, v]) => [k, { cost: v, share: t.cost ? v / t.cost : 0 }])),
         saved: sum(g, (c) => c.readAtInput - c.byType.read),
