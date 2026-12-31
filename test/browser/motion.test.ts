@@ -399,13 +399,19 @@ for (const name of names) {
             const toggle = (page: Page) => page.evaluate(async () => {
                 const side = document.querySelector('.side')!;
                 (side.querySelector('.side-head .icon-btn') as HTMLElement).click();
-                const frames: { left: number; right: number; width: number; height: number; cls: string; opacity: number; band: boolean }[] = [];
+                const frames: { left: number; right: number; width: number; height: number; cls: string; opacity: number; band: boolean; at: string }[] = [];
+                // the centres of the logo, the fold button and the first screen's icon
+                const centre = (sel: string) => {
+                    const b = side.querySelector(sel)?.getBoundingClientRect();
+                    return b ? `${Math.round(b.left + b.width / 2)},${Math.round(b.top + b.height / 2)}` : '-';
+                };
                 const start = performance.now();
                 while (performance.now() - start < 400) {
                     await new Promise((r) => requestAnimationFrame(r));
                     const box = side.getBoundingClientRect();
                     frames.push({ left: box.left, right: box.right, width: box.width, height: box.height, cls: side.className, opacity: Number(getComputedStyle(side).opacity),
-                        band: getComputedStyle(document.querySelector('.main')!, '::before').content !== 'none' });
+                        band: getComputedStyle(document.querySelector('.main')!, '::before').content !== 'none',
+                        at: ['.brand-link svg', '.side-head .icon-btn', '.side-nav a svg'].map(centre).join(' ') });
                 }
                 return frames;
             });
@@ -426,6 +432,9 @@ for (const name of names) {
                     }
                     assert.equal(Math.round(frames.at(-1)!.width), opening ? 272 : 72, where);
                     assert.equal(frames.at(-1)!.cls, opening ? 'side overlay' : 'side collapsed reveal', where);
+                    // closing, the rail's layout from the start: in the last frame over the page, the logo, the fold
+                    // button and the first icon already where the rail has them
+                    if (!opening) assert.equal(frames.filter((f) => f.cls.includes('closing')).at(-1)!.at, frames.at(-1)!.at, `${where}: nothing moves at the end`);
                     if (calm) assert.equal(frames.some((f) => between(f.width)), false, `${where}: no width animation`);
                     else if (name === 'chromium') assert.ok(frames.some((f) => between(f.width)), `${where}: mid-way ${frames.map((x) => Math.round(x.width)).join(' ')}`);
                 }

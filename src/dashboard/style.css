@@ -560,14 +560,20 @@ code, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 @starting-style { .more-menu, .lang-menu, .popover, .range-form { opacity: 0; translate: 0 -6px; } }
 @media (prefers-reduced-motion: reduce) { .more-menu, .lang-menu, .popover, .range-form { translate: none; } }
 /* The sidebar over the page. On a narrow window it widens from the rail's 72 px to 272 and narrows back when it closes
-   (sidebar.ts keeps it over the page until then), its margin giving the room back so the page under it stays put, its
-   content at its final layout, clipped (below): the rail's place is covered at every frame. On a phone it slides in
-   from the left and back out over the strip's place, kept painted under it, and the strip fades in once it has closed
-   (the phone's rules at the end of the file). Under reduced motion: fades only. */
+   (sidebar.ts keeps it over the page until then, in the rail's layout from the start), its margin giving the room back
+   so the page under it stays put, its content at its final layout, clipped (below): the rail's place is covered at
+   every frame and nothing in it moves at the end. On a phone it slides in from the left and back out over the strip's
+   place, kept painted under it, and the strip fades in once it has closed (the phone's rules at the end of the file).
+   Under reduced motion: fades only; closing on a narrow window, the rail at once, its shadow fading. */
 .side.overlay { animation: side-widen .18s cubic-bezier(.2,.7,.2,1) both; }
 .side.overlay.closing { animation: side-narrow .18s cubic-bezier(.2,.7,.2,1) both; }
+.side.collapsed.overlay { margin-right: 0; }
 @keyframes side-widen { from { width: 72px; margin-right: 0; padding-left: 12px; padding-right: 12px; } }
-@keyframes side-narrow { to { width: 72px; margin-right: 0; padding-left: 12px; padding-right: 12px; } }
+@keyframes side-narrow {
+  from { width: 272px; margin-right: -200px; padding-left: 16px; padding-right: 16px; }
+  to { width: 72px; margin-right: 0; padding-left: 12px; padding-right: 12px; }
+}
+@keyframes side-shadow-out { to { box-shadow: none; } }
 @media (max-width: 599px) {
   .side.overlay { animation: motion-slide .2s cubic-bezier(.2,.7,.2,1) both; }
   .side.overlay.closing { animation: motion-slide-out .18s cubic-bezier(.2,.7,.2,1) both; }
@@ -576,6 +582,7 @@ code, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 @media (prefers-reduced-motion: reduce) {
   .side.overlay { animation: motion-fade .12s ease-out both; }
   .side.overlay.closing { animation: motion-out .12s ease-out both; }
+  .side.collapsed.overlay.closing { animation: side-shadow-out .12s ease-out both; }
 }
 /* the sidebar's accounts and buttons change colour softly as the pointer or the keyboard reaches them and leaves, never
    as the result of a pick: a pick runs under <html data-motion> (motion.ts), so the chosen screen or account is marked

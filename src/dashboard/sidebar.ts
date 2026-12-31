@@ -205,9 +205,9 @@ function Language({ t, lang, open, onLang }: { t: Texts; lang: Lang; open: boole
 
 export function Sidebar(p: SidebarProps) {
     const { t, lang } = p;
-    // The overlay as drawn: closed back to the rail or the strip, it stays open over the page while it narrows or slides
-    // out (style.css), until that animation ends or 260 ms have passed, and the strip then fades in (reveal); opened, or
-    // the window wide again, it follows at once
+    // The overlay as drawn: closed back to the rail or the strip, it stays over the page while it narrows or slides out
+    // (style.css), until that animation ends or 260 ms have passed, and the strip then fades in (reveal); opened, or the
+    // window wide again, it follows at once
     const [shown, setShown] = useState(p.overlay);
     const [reveal, setReveal] = useState(false);
     if (p.overlay !== shown && (p.overlay || !p.collapsed)) {
@@ -224,7 +224,9 @@ export function Sidebar(p: SidebarProps) {
         const later = setTimeout(closed, 260);
         return () => clearTimeout(later);
     }, [closing]);
-    const collapsed = p.collapsed && !closing;
+    // closing on a narrow window it takes the rail's layout at once, the width narrowing around it (style.css); on a
+    // phone it slides out whole
+    const collapsed = p.collapsed && !(closing && p.phone);
     const open = !collapsed;
     const side = collapsed ? t.expand : t.collapse;
     const { about } = p;
