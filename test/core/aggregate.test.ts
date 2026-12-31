@@ -7,7 +7,7 @@ import {
 } from '../../src/core/aggregate.ts';
 import { emptySnapshot } from '../../src/core/months.ts';
 import { BUNDLED, type PriceTable } from '../../src/core/pricing.ts';
-import { T, T_LEN, UNKNOWN, type Row, type Snapshot } from '../../src/core/types.ts';
+import { T, T_LEN, UNKNOWN, type LimitEvent, type Row, type Snapshot } from '../../src/core/types.ts';
 
 const pricedRow = (over: Partial<PricedRow>): PricedRow => ({
     d: '2026-09-10', p: 'app', s: 'abcdef12-0000', m: 'claude-opus-5', machine: 'work-pc', account: 'a1', accountName: 'work',
@@ -267,4 +267,27 @@ test('minute sets: 15 hex digits per UTC hour, bit i for minute i, hours ascendi
     assert.ok(um.every((p) => /^[0-9a-f]{15}$/.test(p[1])));
     assert.deepEqual(minutesOf(um), [h10 * 60 - 15, h10 * 60, h10 * 60 + 7, h10 * 60 + 59]);
     assert.deepEqual(minutesOf([]), []);
+});
+
+test('limit hits: one period of one account seen by several machines counts once, the earliest copy', () => {
+    const hit = (ts: string, over: Partial<LimitEvent> = {}): LimitEvent => ({ ts, type: 'five_hour', status: 'rejected', resetsAt: 1789228800, ac: 'a1', ...over });
+    const a = { ...emptySnapshot('mac', 'UTC'), limits: [hit('2026-09-12T08:31:00Z'), hit('2026-09-12T08:40:00Z', { resetsAt: undefined }), hit('2026-09-12T09:00:00Z', { status: 'allowed_warning' })] };
+    const b = { ...emptySnapshot('pc', 'UTC'), limits: [
+        hit('2026-09-12T08:30:00Z'), // the same period, seen first here
+        hit('2026-09-12T08:40:00Z', { resetsAt: undefined }), // no reset time: the same moment is the same hit
+        hit('2026-09-12T08:45:00Z', { resetsAt: undefined }), // another moment
+        hit('2026-09-12T08:30:00Z', { ac: 'a2' }), // another account
+        hit('2026-09-12T08:30:00Z', { type: 'seven_day' }), // another limit
+    ] };
+    const { limits } = priceRows([a, b], BUNDLED);
+    assert.deepEqual(limits.map((l) => [l.machine, l.account, l.type, l.status, l.ts]).sort(), [
+        ['mac', 'a1', 'five_hour', 'allowed_warning', '2026-09-12T09:00:00Z'],
+        ['mac', 'a1', 'five_hour', 'rejected', '2026-09-12T08:40:00Z'],
+        ['pc', 'a1', 'five_hour', 'rejected', '2026-09-12T08:30:00Z'],
+        ['pc', 'a1', 'five_hour', 'rejected', '2026-09-12T08:45:00Z'],
+        ['pc', 'a1', 'seven_day', 'rejected', '2026-09-12T08:30:00Z'],
+        ['pc', 'a2', 'five_hour', 'rejected', '2026-09-12T08:30:00Z'],
+    ]);
+    // the later copy first, then the earlier: the earlier still wins
+    assert.deepEqual(priceRows([b, a], BUNDLED).limits.filter((l) => l.resetsAt && l.type === 'five_hour' && l.account === 'a1' && l.status === 'rejected').map((l) => l.machine), ['pc']);
 });

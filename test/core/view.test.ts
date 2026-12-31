@@ -5,7 +5,7 @@ import { addMinute, applyFilter, avgContext, localClock, totals, type MachineLim
 import { storedTable } from '../../src/core/pricing.ts';
 import { T, T_LEN, UNKNOWN, type HourRow, type LimitEvent, type Row, type Snapshot } from '../../src/core/types.ts';
 import {
-    attribution, blocksOf, cacheSaving, colorOf, coverage, firstOfLast, GRAY, hoursLeft, limits, limitsInRange, machines, models, ORDER, OTHER, overview, PALETTE, PERIODS,
+    attribution, blocksOf, cacheSaving, insightFigures, colorOf, coverage, firstOfLast, GRAY, hoursLeft, limits, limitsInRange, machines, models, ORDER, OTHER, overview, PALETTE, PERIODS,
     minuteLabel, periodRange, projects, select, seriesColor, sessions, shiftDay, SPLITS, viewData, type Filters, type Period,
 } from '../../src/core/view.ts';
 import { texts } from '../../src/i18n/index.ts';
@@ -838,4 +838,22 @@ test('limits: today\'s windows placed to the minute on the day', () => {
     assert.deepEqual(l.lanes.map((x) => [x.name, x.blocks.map((b) => [r4(b.from), r4(b.to), b.calls, b.open])]), [
         ['Work', [[r4(8 + 52 / 60), r4(13 + 52 / 60), 3, true], [r4(13 + 55 / 60), r4(18 + 55 / 60), 1, false]]],
     ]);
+});
+
+test('limit hits: the same hit on two machines counts once in the windows, the Limits screen, the plan and the insights', () => {
+    const hit = { ts: ist('2026-12-20 12:00'), type: 'five_hour', status: 'rejected', resetsAt: Date.parse(ist('2026-12-20 15:00')) / 1000, ac: 'acc-w' };
+    const snap = (machine: string, ts: string): Snapshot => ({
+        schema: 4, machine, updated: '2026-12-20T09:00:00Z', timezone: IST, accounts: { 'acc-w': { name: 'Work', plan: 'max5x' } },
+        rows: [row('2026-12-20', 'api', 's-' + machine, 'claude-opus-5-5', 'acc-w', tokens(1, 60_000))],
+        hourly: [{ d: '2026-12-20', h: 11, m: 'claude-opus-5-5', ac: 'acc-w', t: tokens(1, 60_000), um: minutes([ist('2026-12-20 11:00')]) }],
+        sessions: {}, limits: [{ ...hit, ts }],
+    });
+    const s = select(viewData([snap('mac', hit.ts), snap('pc', ist('2026-12-20 12:02'))], TABLE), 'today', {}, NOW, IST);
+    assert.deepEqual(blocksOf(s.data.hours, s.data.limits, IST).map((b) => b.hits), [1]);
+    const l = limits(s);
+    assert.deepEqual(l.hits.map((h) => [h.machine, h.time]), [['mac', '12:00']]);
+    assert.deepEqual(l.lanes.flatMap((x) => x.blocks.map((b) => b.hits)), [1]);
+    assert.deepEqual([l.plan.total.hits, l.plan.months[0]!.hits, l.plan.accounts[0]!.hits], [1, 1, 1]);
+    assert.equal(overview(s).highlights.hits.count, 1);
+    assert.equal(insightFigures({ rows: s.rows, hours: s.hours, limits: s.limits, table: TABLE, timezone: IST }).hits.length, 1);
 });

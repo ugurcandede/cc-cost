@@ -126,7 +126,7 @@ const sum = (c: Cost) => c[0] + c[1] + c[2] + c[3] + c[4];
 export function priceRows(snaps: Snapshot[], table: PriceTable) {
     const rows: PricedRow[] = [];
     const hours: PricedHour[] = [];
-    const limits: MachineLimit[] = [];
+    const limits = new Map<string, MachineLimit>();
     const unknown = new Set<string>();
     const accounts = accountsOf(snaps);
     for (const snap of snaps) {
@@ -148,9 +148,14 @@ export function priceRows(snaps: Snapshot[], table: PriceTable) {
             const p = priceFor(table, h.m, !!h.f);
             if (p) hours.push({ ...h, ...owner(h.ac), cost: sum(costOf(h.t, p, table.webSearch, bucketsOf(table, h))) });
         }
-        for (const l of snap.limits) limits.push({ ...l, ...owner(l.ac) });
+        for (const l of snap.limits) {
+            // one limit period of one account, as the scan keys it: several machines may have seen it; the earliest counts
+            const ml = { ...l, ...owner(l.ac) }, key = `${ml.account}|${l.type}|${l.status}|${l.resetsAt ?? l.ts}`;
+            const seen = limits.get(key);
+            if (!seen || ml.ts < seen.ts) limits.set(key, ml);
+        }
     }
-    return { rows, hours, limits, unknown, accounts };
+    return { rows, hours, limits: [...limits.values()], unknown, accounts };
 }
 
 // What the same tokens would cost on another model at standard speed: a rough comparison at its ordinary price,
