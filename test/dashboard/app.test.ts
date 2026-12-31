@@ -311,6 +311,18 @@ test('one account: an "i" by the Accounts heading, its tooltip saying the others
         await tick();
     };
     const shown = () => !$('#acct-hint')!.hasAttribute('hidden');
+    // the document's pointerdown listeners added (+) and removed (-), from the start
+    const listening: string[] = [];
+    const doc = win.document as unknown as Document;
+    const [add, remove] = [doc.addEventListener, doc.removeEventListener];
+    doc.addEventListener = function (type: string, ...rest: unknown[]) {
+        if (type === 'pointerdown') listening.push('+');
+        return (add as (...a: unknown[]) => void).call(this, type, ...rest);
+    } as typeof doc.addEventListener;
+    doc.removeEventListener = function (type: string, ...rest: unknown[]) {
+        if (type === 'pointerdown') listening.push('-');
+        return (remove as (...a: unknown[]) => void).call(this, type, ...rest);
+    } as typeof doc.removeEventListener;
     show({ loaded: one });
     assert.equal(!!$('.acct-hint'), false, 'no line under the accounts');
     assert.equal($('.side-accounts h2 .info-btn')!.getAttribute('aria-label'), 'About accounts');
@@ -332,6 +344,39 @@ test('one account: an "i" by the Accounts heading, its tooltip saying the others
     $('.info-btn')!.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'a', bubbles: true }) as unknown as Event);
     await tick();
     assert.equal(shown(), true);
+    // a press anywhere else hides it (a tap elsewhere on a phone does not blur the button); one on the icon or the
+    // tooltip does not; the document is listened to only while it shows (Preact runs effects a while after drawing:
+    // waited for)
+    const press = async (el: Element) => {
+        el.dispatchEvent(new win.Event('pointerdown', { bubbles: true }) as unknown as Event);
+        await tick();
+    };
+    const until = async (ok: () => boolean) => {
+        for (let i = 0; i < 300 && !ok(); i++) await new Promise((r) => setTimeout(r, 10));
+    };
+    await until(() => listening.at(-1) === '+');
+    const base = listening.length;
+    const seen = () => listening.slice(base);
+    await fire('mouseleave');
+    await until(() => seen().length === 1);
+    await press($('.side-nav a')!);
+    await new Promise((r) => setTimeout(r, 150));
+    assert.deepEqual(seen(), ['-'], 'hidden: no longer listened to');
+    await fire('click');
+    await until(() => seen().length === 2);
+    await press($('.info-btn')!);
+    await press($('#acct-hint code')!);
+    assert.equal(shown(), true, 'a press on the icon or the tooltip');
+    await press($('.side-nav a')!);
+    assert.equal(shown(), false, 'a press elsewhere');
+    await until(() => seen().length === 3);
+    await fire('click');
+    await until(() => seen().length === 4);
+    show();
+    await until(() => seen().length === 5);
+    assert.deepEqual(seen(), ['-', '+', '-', '+', '-'], 'removed when hidden and when it goes');
+    doc.addEventListener = add;
+    doc.removeEventListener = remove;
     show({ loaded: one, lang: 'tr' });
     assert.equal($('.info-btn')!.getAttribute('aria-label'), 'Hesaplar hakkında');
     assert.equal(text('#acct-hint'), 'Başka bir Claude hesabı, bir makine onun klasörünü senkronlayınca burada görünür; klasörler ve planlar cc-cost config ile ayarlanır.');

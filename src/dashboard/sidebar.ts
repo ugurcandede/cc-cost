@@ -191,18 +191,27 @@ export interface SidebarProps {
 }
 
 // One account: an "i" by the heading whose tooltip says the others show up too, and where their plans are set. Shown on
-// hover, on focus and on a tap; hidden on leaving, on blur and on Escape. Fixed under the icon, kept inside the window
-// (the sidebar clips what sticks out of it).
+// hover, on focus and on a tap; hidden on leaving, on blur, on Escape and on a press anywhere else (a tap elsewhere on
+// a phone, which does not blur the button). Fixed under the icon, kept inside the window (the sidebar clips what sticks
+// out of it).
 function AccountsHint({ t }: { t: Texts }) {
     const [at, setAt] = useState<{ left: number; top: number }>();
     const btn = useRef<HTMLButtonElement>(null);
+    const box = useRef<HTMLSpanElement>(null);
+    useEffect(() => {
+        if (!at) return;
+        const doc = box.current!.ownerDocument;
+        const away = (e: Event) => !box.current!.contains(e.target as Node) && setAt(undefined);
+        doc.addEventListener('pointerdown', away);
+        return () => doc.removeEventListener('pointerdown', away);
+    }, [!at]);
     const show = () => {
         const b = btn.current!.getBoundingClientRect();
         const room = btn.current!.ownerDocument.documentElement.clientWidth;
         setAt({ left: Math.max(8, Math.min(b.left, room - 268)), top: b.bottom + 6 });
     };
     const hide = () => setAt(undefined);
-    return h('span', { class: 'acct-info' },
+    return h('span', { class: 'acct-info', ref: box },
         h('button', { type: 'button', class: 'info-btn', ref: btn, 'aria-label': t.aboutAccounts, 'aria-describedby': 'acct-hint',
             onMouseEnter: show, onMouseLeave: hide, onFocus: show, onBlur: hide, onClick: show, onKeyDown: (e: KeyboardEvent) => e.key === 'Escape' && hide() },
         h('svg', { viewBox: '0 0 24 24', width: 16, height: 16, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'aria-hidden': 'true' },
