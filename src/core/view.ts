@@ -169,10 +169,11 @@ export function blocksOf(hours: PricedHour[], limits: MachineLimit[], timezone: 
             .filter((r) => r.at >= r.end - WINDOW && r.at < r.end);
         const mine: Block[] = [];
         for (const m of [...new Set([...own.flatMap((x) => x.at), ...resets.map((r) => r.at)])].sort((a, b) => a - b)) {
+            // a minute inside a reset's 5 hours belongs to that window, whatever an earlier call opened; else to the open one
             const last = mine[mine.length - 1];
-            if (last && m < last.end) continue;
             const reset = resets.find((r) => m >= r.end - WINDOW && m < r.end);
             const start = reset ? reset.end - WINDOW : m;
+            if (last && (reset ? start <= last.start : m < last.end)) continue;
             if (last && last.end > start) last.end = start;
             mine.push({ account, name: own[0]!.h.accountName, start, end: start + WINDOW, cost: 0, calls: 0, tokens: 0, hits: 0 });
         }

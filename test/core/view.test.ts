@@ -745,6 +745,28 @@ test('windows: a rejected 5-hour limit\'s reset time fixes its window; one outsi
     ]);
 });
 
+test('windows: a reset inside a window an earlier call opened cuts that window where its own begins', () => {
+    const resets = (local: string) => Date.parse(ist(local)) / 1000;
+    const hours = [calls(['2026-12-20 08:55']), calls(['2026-12-20 11:00'])];
+    const hit = hitAt('2026-12-20 13:00', { resetsAt: resets('2026-12-20 15:00') });
+    assert.deepEqual(spans(hours, [hit]), [
+        ['Work', '2026-12-20 08:55', '2026-12-20 10:00', 1, 1, 0],
+        ['Work', '2026-12-20 10:00', '2026-12-20 15:00', 1, 1, 1],
+    ]);
+    // a call after the cut and before the reset's start stays in the cut window; one after the reset opens the next
+    assert.deepEqual(spans([...hours, calls(['2026-12-20 09:30']), calls(['2026-12-20 15:00'])], [hit]).map((b) => [b[1], b[2], b[3]]), [
+        ['2026-12-20 08:55', '2026-12-20 10:00', 2], ['2026-12-20 10:00', '2026-12-20 15:00', 1], ['2026-12-20 15:00', '2026-12-20 20:00', 1],
+    ]);
+    // retries in one period: one window, each hit counted
+    const retry = hitAt('2026-12-20 13:30', { resetsAt: resets('2026-12-20 15:00') });
+    assert.deepEqual(spans(hours, [hit, retry]).map((b) => [b[1], b[2], b[5]]), [['2026-12-20 08:55', '2026-12-20 10:00', 0], ['2026-12-20 10:00', '2026-12-20 15:00', 2]]);
+    // a reset with no call in its 5 hours still makes its window, after a cut
+    const quiet = hitAt('2026-12-20 12:00', { resetsAt: resets('2026-12-20 16:00') });
+    assert.deepEqual(spans([calls(['2026-12-20 08:55'])], [quiet]).map((b) => [b[1], b[2], b[3], b[5]]), [
+        ['2026-12-20 08:55', '2026-12-20 11:00', 1, 0], ['2026-12-20 11:00', '2026-12-20 16:00', 0, 1],
+    ]);
+});
+
 test('windows: across the clocks going back (02:30 twice) and forward (02:00 skipped)', () => {
     const BERLIN = 'Europe/Berlin';
     const utc = (iso: string, h: number, over: Partial<PricedHour> = {}): PricedHour =>
