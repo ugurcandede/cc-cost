@@ -191,9 +191,11 @@ export interface SidebarProps {
 }
 
 // One account: an "i" by the heading whose tooltip says the others show up too, and where their plans are set. Shown on
-// hover, on focus and on a tap; hidden on leaving, on blur, on Escape and on a press anywhere else (a tap elsewhere on
-// a phone, which does not blur the button). Fixed under the icon, kept inside the window (the sidebar clips what sticks
-// out of it).
+// hover, on focus and on a tap; hidden on blur, on Escape and on a press anywhere else (a tap elsewhere on a phone, which
+// does not blur the button), and a moment after the pointer leaves the icon or the tooltip, so it can cross the gap onto
+// the tooltip and stay (WCAG 1.4.13). Fixed under the icon, kept inside the window (the sidebar clips what sticks out of
+// it).
+const HINT_LINGER = 300; // ms the hint stays after the pointer leaves the icon or the hint
 function AccountsHint({ t }: { t: Texts }) {
     const [at, setAt] = useState<{ left: number; top: number }>();
     const btn = useRef<HTMLButtonElement>(null);
@@ -210,13 +212,26 @@ function AccountsHint({ t }: { t: Texts }) {
         const room = btn.current!.ownerDocument.documentElement.clientWidth;
         setAt({ left: Math.max(8, Math.min(b.left, room - 268)), top: b.bottom + 6 });
     };
-    const hide = () => setAt(undefined);
+    const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+    const stay = () => clearTimeout(timer.current);
+    const hide = () => {
+        stay();
+        setAt(undefined);
+    };
+    const leave = () => {
+        stay();
+        timer.current = setTimeout(hide, HINT_LINGER);
+    };
     return h('span', { class: 'acct-info', ref: box },
         h('button', { type: 'button', class: 'info-btn', ref: btn, 'aria-label': t.aboutAccounts, 'aria-describedby': 'acct-hint',
-            onMouseEnter: show, onMouseLeave: hide, onFocus: show, onBlur: hide, onClick: show, onKeyDown: (e: KeyboardEvent) => e.key === 'Escape' && hide() },
+            onMouseEnter: () => {
+                stay();
+                show();
+            },
+            onMouseLeave: leave, onFocus: show, onBlur: hide, onClick: show, onKeyDown: (e: KeyboardEvent) => e.key === 'Escape' && hide() },
         h('svg', { viewBox: '0 0 24 24', width: 16, height: 16, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'aria-hidden': 'true' },
             h('circle', { cx: 12, cy: 12, r: 9 }), h('path', { d: 'M12 11v6M12 7.5v.01' }))),
-        h('span', { id: 'acct-hint', role: 'tooltip', class: 'tooltip', hidden: !at, style: at && { left: `${at.left}px`, top: `${at.top}px` } },
+        h('span', { id: 'acct-hint', role: 'tooltip', class: 'tooltip', hidden: !at, style: at && { left: `${at.left}px`, top: `${at.top}px` }, onMouseEnter: stay, onMouseLeave: leave },
             withNode(t.oneAccount, 'cmd', h('code', null, 'cc-cost config'))));
 }
 

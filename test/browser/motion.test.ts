@@ -371,7 +371,7 @@ for (const name of names) {
             t.diagnostic(`${name}: fold in ${folded.widths.findIndex((w) => w === 72) + 1} frames; the chart ${folded.charts.join(' → ')} px`);
         });
 
-        test('one account: the "i" by the Accounts heading shows its tooltip on hover and on focus, whole inside the window, on a wide window and in the narrow overlay; Escape hides it', async () => {
+        test('one account: the "i" by the Accounts heading shows its tooltip on hover and on focus, whole inside the window, on a wide window and in the narrow overlay; the pointer can rest on it; Escape hides it', async () => {
             const page = await open();
             const inside = () => page.evaluate(() => {
                 const tip = document.querySelector('#acct-hint')!;
@@ -394,7 +394,12 @@ for (const name of names) {
                 const icon = page.locator('.side-accounts .info-btn');
                 await icon.hover();
                 assert.equal(await inside(), 'inside', `${width}: hover`);
+                // the pointer crosses onto the tooltip and it stays (WCAG 1.4.13); gone, it hides a moment later
+                await page.locator('#acct-hint').hover();
+                await page.waitForTimeout(400);
+                assert.equal(await inside(), 'inside', `${width}: the pointer on the tooltip`);
                 await page.mouse.move(width - 10, height - 10);
+                await page.waitForTimeout(400);
                 assert.equal(await inside(), 'hidden', `${width}: the pointer gone`);
                 await icon.focus();
                 assert.equal(await inside(), 'inside', `${width}: focus`);

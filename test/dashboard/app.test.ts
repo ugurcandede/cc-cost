@@ -312,6 +312,7 @@ test('one account: an "i" by the Accounts heading, its tooltip saying the others
         await tick();
     };
     const shown = () => !$('#acct-hint')!.hasAttribute('hidden');
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
     // the document's pointerdown listeners added (+) and removed (-), from the start
     const listening: string[] = [];
     const doc = win.document as unknown as Document;
@@ -338,8 +339,30 @@ test('one account: an "i" by the Accounts heading, its tooltip saying the others
         assert.equal(shown(), true, on);
         assert.match($('#acct-hint')!.getAttribute('style')!, /left: \d+px; top: \d+px/);
         await fire(off!);
+        // the pointer gone: a moment later
+        if (off === 'mouseleave') {
+            assert.equal(shown(), true, 'still, just after leaving');
+            await wait(350);
+        }
         assert.equal(shown(), false, off);
     }
+    // the pointer crossing from the icon onto the tooltip keeps it; leaving the tooltip hides it a moment later
+    const hover = async (el: Element, type: string) => {
+        el.dispatchEvent(new win.Event(type, { bubbles: false }) as unknown as Event);
+        await tick();
+    };
+    await fire('mouseenter');
+    await fire('mouseleave');
+    await hover($('#acct-hint')!, 'mouseenter');
+    await wait(350);
+    assert.equal(shown(), true, 'on the tooltip');
+    await hover($('#acct-hint')!, 'mouseleave');
+    await fire('mouseenter');
+    await wait(350);
+    assert.equal(shown(), true, 'back on the icon');
+    await hover($('#acct-hint')!, 'mouseleave');
+    await wait(350);
+    assert.equal(shown(), false, 'the pointer gone from the tooltip');
     // a key other than Escape leaves it shown
     await fire('focus');
     $('.info-btn')!.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'a', bubbles: true }) as unknown as Event);
@@ -358,7 +381,7 @@ test('one account: an "i" by the Accounts heading, its tooltip saying the others
     await until(() => listening.at(-1) === '+');
     const base = listening.length;
     const seen = () => listening.slice(base);
-    await fire('mouseleave');
+    await fire('blur');
     await until(() => seen().length === 1);
     await press($('.side-nav a')!);
     await new Promise((r) => setTimeout(r, 150));
@@ -584,7 +607,7 @@ test('the notices hidden by their button: a fade, the focus on the heading, reme
     assert.equal($('.notices')!.className, 'notices hiding', 'fading');
     await until(() => !$('.notices'));
     assert.ok(!$('.notices'));
-    assert.equal(win.document.activeElement, win.document.querySelector('.head h1'));
+    assert.ok(win.document.activeElement === win.document.querySelector('.head h1'));
     assert.deepEqual(saved, [['notices', noticeKey(one, false)]]);
     const key = saved[0]![1];
     // the page opened again with the same notices: hidden; another set (a new machine in the old form): shown
