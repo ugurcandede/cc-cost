@@ -21,11 +21,13 @@ export const IDS: Record<string, string> = {
     Personal: accountId(uuid(0xa1), uuid(0xb1)),
     Work: accountId(uuid(0xa2), uuid(0xb2)),
     Club: accountId(uuid(0xa3), uuid(0xb3)),
+    Solo: accountId(uuid(0xa4), uuid(0xb4)), // the resets/ fixture's
 };
 const META: Record<string, { name: string; plan: string }> = {
     Personal: { name: 'Personal', plan: 'max5x' },
     Work: { name: 'Work', plan: 'teamPremium' },
     Club: { name: 'Club', plan: 'free' },
+    Solo: { name: 'Solo', plan: 'max5x' },
 };
 const accounts = (...names: string[]): Config['accounts'] => Object.fromEntries(names.map((n) => [IDS[n]!, META[n]!]));
 
@@ -56,6 +58,25 @@ export async function oracle(deps?: CliOptions['deps']): Promise<Oracle> {
     };
     const synced = { desk: await sync(desk, E.meta.syncs.desk), laptop: await sync(laptop, E.meta.syncs.laptop) };
     return { data, desk, laptop, synced };
+}
+
+// The second, small fixture (expected.md §10): one machine, one account, limit resets and an unevenly shared hour
+export const RESETS_NOW = new Date(E.resets.meta.now);
+export async function resetsOracle(deps?: CliOptions['deps']) {
+    const root = tempDir('cc-cost-oracle-resets-');
+    fs.cpSync(path.join(FIXTURE, 'resets', 'solo'), path.join(root, 'solo'), { recursive: true });
+    const data = path.join(root, 'data');
+    fs.mkdirSync(data);
+    const claudeDirs = [path.join(root, 'solo', 'claude')];
+    const w = world({ data, claude: claudeDirs, config: { machine: 'solo', timezone: TZ, claudeDirs, accounts: accounts('Solo'), setup: true } });
+    const r = await cli(w, ['--offline'], { io: { now: () => new Date(E.resets.meta.sync) }, deps });
+    if (r.code !== 0) throw new Error(`sync failed: ${r.err}`);
+    const run = async (args: string[]) => {
+        const out = await cli(w, [...args, '--no-sync', '--offline'], { io: { now: () => RESETS_NOW } });
+        if (out.code !== 0) throw new Error(`${args.join(' ')} failed: ${out.err}`);
+        return out.out;
+    };
+    return { data, w, run };
 }
 
 // A report at the oracle's now, from the data as synced

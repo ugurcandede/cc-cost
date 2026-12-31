@@ -9,7 +9,7 @@ import { en } from '../../src/i18n/en.ts';
 import { tr } from '../../src/i18n/tr.ts';
 import { dom, tick } from '../dashboard/fixture.ts';
 import { fill, hm, int, pct, plural, times, tokens, usd } from './show.ts';
-import { E, IDS, NOW, oracle, TZ } from './world.ts';
+import { E, IDS, NOW, oracle, resetsOracle, RESETS_NOW, TZ } from './world.ts';
 
 // Every figure of the page on the oracle's data against test/fixtures/oracle/expected.json. The data folder is the one
 // the two machines' syncs wrote; the page's own loader reads it, each file run as a script as the browser does; App is
@@ -316,3 +316,28 @@ describe('the sidebar', () => {
     });
 });
 
+
+// ---------- the second, small fixture: limit resets (expected.md §10)
+
+describe('limit resets on the page', () => {
+    let resets: Loaded;
+    before(async () => {
+        resets = await load((await resetsOracle()).data);
+    });
+    const lane = (b: any) => [`${b.account}, ${b.start.slice(11)}–${b.end.slice(11)}`, usd(b.cost),
+        fill(b.calls === 1 ? en.dash.at.calls.one : en.dash.at.calls.other, { n: int(b.calls) }),
+        ...(b.hits ? [plural(T.lm.hitCount, b.hits)] : []), ...(b.active ? [T.lm.open] : [])].join(', ');
+
+    test('today\'s blocks: the window cut at the reset\'s start, the reset\'s own window with its hit, the open one', async () => {
+        d.page({ loaded: resets, now: RESETS_NOW, timezone: TZ, route: 'limits', lang: 'en', initial: { period: '30d' }, width: 640, room: 1280 });
+        await tick();
+        assert.deepEqual(d.$$('.lanes .blk').map((b) => b.getAttribute('aria-label')), E.resets.todayBlocks.map(lane));
+    });
+
+    test('right now: the open block\'s time left and cost', async () => {
+        d.page({ loaded: resets, now: RESETS_NOW, timezone: TZ, route: 'overview', lang: 'en', initial: { period: '30d' }, width: 640, room: 1280 });
+        await tick();
+        assert.deepEqual(d.$$('.now .block').map((b) => [...b.children].map((c) => text(c))), E.resets.rightNow.map((b: any) =>
+            [fill(T.ov.block, { name: b.account }), fill(T.ov.blockLeft, { left: hm(b.minutesLeft), cost: usd(b.cost) })]));
+    });
+});

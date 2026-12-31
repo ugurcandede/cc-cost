@@ -57,6 +57,20 @@ is a git repository, so the project is the folder's name (docs/how-it-works.md, 
 User lines carry the timestamp of the call after them, so a session's first and last time are the same whether or not
 they are counted.
 
+## The second fixture: limit resets (`resets/`)
+
+One machine `solo` (folder `claude`, logged in to "Solo", Max 5x, ids …164 / …180), ten Sonnet 5.5 calls r01–r10 on
+Nov 18–20 and two rejected five_hour hits, synced at 2026-11-20 18:45 UTC, reports at 19:00 UTC (20:00 CET). Kept apart so
+the main fixture's figures stay as they are. It checks the reset rules of docs/how-it-works.md "5-hour windows":
+
+| Day | What | Expected windows (local) |
+|---|---|---|
+| Nov 18 | a hit at 20:10 resetting at 22:00, no call between 15:00 and 23:30 | 10:00–15:00, **17:00–22:00 with no call and 1 hit**, 23:30–04:30 |
+| Nov 19 | local hour 14 holds two calls at 14:05, one at 14:30, one at 14:40; the next window starts at 14:30 | 09:20–14:20 (2 whole calls), 14:30–19:30 (3): minute shares 1/3 and 2/3 of 4 calls, by the largest remainder |
+| Nov 20 | calls at 08:55 and 11:00, a hit at 13:00 resetting at 15:00, a call at 18:30 | **08:55–10:00** (cut at the reset's start), **10:00–15:00** (1 hit), 18:30–23:30 open, 3h 30m left |
+
+expected.md §10 works each by hand.
+
 ## What it does not cover
 
 - Totals are a few dollars, so thousands separators and amounts in K are not exercised on the page.

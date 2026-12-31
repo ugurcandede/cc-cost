@@ -16637,5 +16637,327 @@
    "recordsFirst": "2026-10-10",
    "recordsLast": "2026-11-12"
   }
+ },
+ "resets": {
+  "meta": {
+   "now": "2026-11-20T19:00:00.000Z",
+   "sync": "2026-11-20T18:45:00.000Z",
+   "account": {
+    "name": "Solo",
+    "plan": "max5x"
+   },
+   "today": "2026-11-20"
+  },
+  "calls": [
+   {
+    "id": "r01",
+    "ts": "2026-11-18T09:00:00.000Z",
+    "date": "2026-11-18",
+    "hour": 10,
+    "cost": 0.02102,
+    "tokens": 4510
+   },
+   {
+    "id": "r02",
+    "ts": "2026-11-18T22:30:00.000Z",
+    "date": "2026-11-18",
+    "hour": 23,
+    "cost": 0.019540000000000002,
+    "tokens": 8720
+   },
+   {
+    "id": "r03",
+    "ts": "2026-11-19T08:20:00.000Z",
+    "date": "2026-11-19",
+    "hour": 9,
+    "cost": 0.03306,
+    "tokens": 6930
+   },
+   {
+    "id": "r04",
+    "ts": "2026-11-19T13:05:00.000Z",
+    "date": "2026-11-19",
+    "hour": 14,
+    "cost": 0.00761,
+    "tokens": 7305
+   },
+   {
+    "id": "r05",
+    "ts": "2026-11-19T13:05:40.000Z",
+    "date": "2026-11-19",
+    "hour": 14,
+    "cost": 0.007214,
+    "tokens": 7957
+   },
+   {
+    "id": "r06",
+    "ts": "2026-11-19T13:30:00.000Z",
+    "date": "2026-11-19",
+    "hour": 14,
+    "cost": 0.010158,
+    "tokens": 8924
+   },
+   {
+    "id": "r07",
+    "ts": "2026-11-19T13:40:00.000Z",
+    "date": "2026-11-19",
+    "hour": 14,
+    "cost": 0.005842,
+    "tokens": 8986
+   },
+   {
+    "id": "r08",
+    "ts": "2026-11-20T07:55:00.000Z",
+    "date": "2026-11-20",
+    "hour": 8,
+    "cost": 0.028024,
+    "tokens": 5812
+   },
+   {
+    "id": "r09",
+    "ts": "2026-11-20T10:00:00.000Z",
+    "date": "2026-11-20",
+    "hour": 11,
+    "cost": 0.014317999999999999,
+    "tokens": 6809
+   },
+   {
+    "id": "r10",
+    "ts": "2026-11-20T17:30:00.000Z",
+    "date": "2026-11-20",
+    "hour": 18,
+    "cost": 0.016030000000000003,
+    "tokens": 3115
+   }
+  ],
+  "limits": [
+   {
+    "machine": "solo",
+    "ts": "2026-11-18T19:10:00.000Z",
+    "type": "five_hour",
+    "status": "rejected",
+    "resetsAt": 1795035600,
+    "account": "Solo"
+   },
+   {
+    "machine": "solo",
+    "ts": "2026-11-20T12:00:00.000Z",
+    "type": "five_hour",
+    "status": "rejected",
+    "resetsAt": 1795183200,
+    "account": "Solo"
+   }
+  ],
+  "blocks": [
+   {
+    "account": "Solo",
+    "start": "2026-11-18 10:00",
+    "end": "2026-11-18 15:00",
+    "startUtc": "2026-11-18T09:00:00.000Z",
+    "endUtc": "2026-11-18T14:00:00.000Z",
+    "cost": 0.02102,
+    "calls": 1,
+    "tokens": 4510,
+    "callsInside": [
+     "r01"
+    ],
+    "costInside": 0.02102,
+    "active": false,
+    "minutesLeft": 0,
+    "fromLimit": false,
+    "hits": 0
+   },
+   {
+    "account": "Solo",
+    "start": "2026-11-18 17:00",
+    "end": "2026-11-18 22:00",
+    "startUtc": "2026-11-18T16:00:00.000Z",
+    "endUtc": "2026-11-18T21:00:00.000Z",
+    "cost": 0,
+    "calls": 0,
+    "tokens": 0,
+    "callsInside": [],
+    "costInside": 0,
+    "active": false,
+    "minutesLeft": 0,
+    "fromLimit": true,
+    "hits": 1
+   },
+   {
+    "account": "Solo",
+    "start": "2026-11-18 23:30",
+    "end": "2026-11-19 04:30",
+    "startUtc": "2026-11-18T22:30:00.000Z",
+    "endUtc": "2026-11-19T03:30:00.000Z",
+    "cost": 0.019540000000000002,
+    "calls": 1,
+    "tokens": 8720,
+    "callsInside": [
+     "r02"
+    ],
+    "costInside": 0.019540000000000002,
+    "active": false,
+    "minutesLeft": 0,
+    "fromLimit": false,
+    "hits": 0
+   },
+   {
+    "account": "Solo",
+    "start": "2026-11-19 09:20",
+    "end": "2026-11-19 14:20",
+    "startUtc": "2026-11-19T08:20:00.000Z",
+    "endUtc": "2026-11-19T13:20:00.000Z",
+    "cost": 0.04333466666666667,
+    "calls": 2,
+    "tokens": 17987,
+    "callsInside": [
+     "r03",
+     "r04",
+     "r05"
+    ],
+    "costInside": 0.047883999999999996,
+    "active": false,
+    "minutesLeft": 0,
+    "fromLimit": false,
+    "hits": 0
+   },
+   {
+    "account": "Solo",
+    "start": "2026-11-19 14:30",
+    "end": "2026-11-19 19:30",
+    "startUtc": "2026-11-19T13:30:00.000Z",
+    "endUtc": "2026-11-19T18:30:00.000Z",
+    "cost": 0.020549333333333333,
+    "calls": 3,
+    "tokens": 22115,
+    "callsInside": [
+     "r06",
+     "r07"
+    ],
+    "costInside": 0.016,
+    "active": false,
+    "minutesLeft": 0,
+    "fromLimit": false,
+    "hits": 0
+   },
+   {
+    "account": "Solo",
+    "start": "2026-11-20 08:55",
+    "end": "2026-11-20 10:00",
+    "startUtc": "2026-11-20T07:55:00.000Z",
+    "endUtc": "2026-11-20T09:00:00.000Z",
+    "cost": 0.028024,
+    "calls": 1,
+    "tokens": 5812,
+    "callsInside": [
+     "r08"
+    ],
+    "costInside": 0.028024,
+    "active": false,
+    "minutesLeft": 0,
+    "fromLimit": false,
+    "hits": 0
+   },
+   {
+    "account": "Solo",
+    "start": "2026-11-20 10:00",
+    "end": "2026-11-20 15:00",
+    "startUtc": "2026-11-20T09:00:00.000Z",
+    "endUtc": "2026-11-20T14:00:00.000Z",
+    "cost": 0.014317999999999999,
+    "calls": 1,
+    "tokens": 6809,
+    "callsInside": [
+     "r09"
+    ],
+    "costInside": 0.014317999999999999,
+    "active": false,
+    "minutesLeft": 0,
+    "fromLimit": true,
+    "hits": 1
+   },
+   {
+    "account": "Solo",
+    "start": "2026-11-20 18:30",
+    "end": "2026-11-20 23:30",
+    "startUtc": "2026-11-20T17:30:00.000Z",
+    "endUtc": "2026-11-20T22:30:00.000Z",
+    "cost": 0.016030000000000003,
+    "calls": 1,
+    "tokens": 3115,
+    "callsInside": [
+     "r10"
+    ],
+    "costInside": 0.016030000000000003,
+    "active": true,
+    "minutesLeft": 210,
+    "fromLimit": false,
+    "hits": 0
+   }
+  ],
+  "rightNow": [
+   {
+    "account": "Solo",
+    "left": "3h 30m",
+    "minutesLeft": 210,
+    "cost": 0.016030000000000003
+   }
+  ],
+  "todayBlocks": [
+   {
+    "account": "Solo",
+    "start": "2026-11-20 08:55",
+    "end": "2026-11-20 10:00",
+    "startUtc": "2026-11-20T07:55:00.000Z",
+    "endUtc": "2026-11-20T09:00:00.000Z",
+    "cost": 0.028024,
+    "calls": 1,
+    "tokens": 5812,
+    "callsInside": [
+     "r08"
+    ],
+    "costInside": 0.028024,
+    "active": false,
+    "minutesLeft": 0,
+    "fromLimit": false,
+    "hits": 0
+   },
+   {
+    "account": "Solo",
+    "start": "2026-11-20 10:00",
+    "end": "2026-11-20 15:00",
+    "startUtc": "2026-11-20T09:00:00.000Z",
+    "endUtc": "2026-11-20T14:00:00.000Z",
+    "cost": 0.014317999999999999,
+    "calls": 1,
+    "tokens": 6809,
+    "callsInside": [
+     "r09"
+    ],
+    "costInside": 0.014317999999999999,
+    "active": false,
+    "minutesLeft": 0,
+    "fromLimit": true,
+    "hits": 1
+   },
+   {
+    "account": "Solo",
+    "start": "2026-11-20 18:30",
+    "end": "2026-11-20 23:30",
+    "startUtc": "2026-11-20T17:30:00.000Z",
+    "endUtc": "2026-11-20T22:30:00.000Z",
+    "cost": 0.016030000000000003,
+    "calls": 1,
+    "tokens": 3115,
+    "callsInside": [
+     "r10"
+    ],
+    "costInside": 0.016030000000000003,
+    "active": true,
+    "minutesLeft": 210,
+    "fromLimit": false,
+    "hits": 0
+   }
+  ]
  }
 }

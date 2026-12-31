@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { before, test } from 'node:test';
 import { en } from '../../src/i18n/en.ts';
 import { fill } from '../../src/i18n/index.ts';
-import { E, json, near, oracle, report, same, type Oracle } from './world.ts';
+import { E, json, near, oracle, report, resetsOracle, same, type Oracle } from './world.ts';
 
 // Every terminal report on the oracle's data against test/fixtures/oracle/expected.json, which was worked out without
 // cc-cost's code (expected.md says how). The reports run in process, at the oracle's now, from the data folder the two
@@ -216,8 +216,9 @@ function sameBlock(r: any, e: any, what: string, several: boolean) {
     if (several) same(r[C.account], e.account, `${what} account`);
     same(r.start, e.start, `${what} start`);
     same(r.end, e.end, `${what} end`);
-    near(r[C.calls], e.calls, `${what} calls`);
-    near(r[C.tokens], e.tokens, `${what} tokens`);
+    // whole calls and tokens: a shared hour's are split by the largest remainder (expected.md §10)
+    same(r[C.calls], e.calls, `${what} calls`);
+    same(r[C.tokens], e.tokens, `${what} tokens`);
     near(r[C.cost], e.cost, `${what} cost`);
     same(r[C.limitHits], e.hits, `${what} limit hits`);
     same(r[C.state], e.active ? fill(en.blocks.active, { left: `${Math.floor(e.minutesLeft / 60)}h ${e.minutesLeft % 60}m` }) : '', `${what} state`);
@@ -273,4 +274,16 @@ test('the Turkish terminal: the daily table\'s total row', async () => {
     const { out } = await report(from(), ['daily', '--lang', 'tr']);
     const { tr } = await import('../../src/i18n/tr.ts');
     assert.ok(out.includes(tr.col.total) && out.includes('$' + E.cli.totals.cost.toFixed(2)), out);
+});
+
+// ---------- the second, small fixture: limit resets and an unevenly shared hour (expected.md §10)
+
+test('limit resets: a window from a reset with no calls, a window cut by a reset, a shared hour in whole calls', async () => {
+    const { run } = await resetsOracle();
+    const j = JSON.parse(await run(['blocks', '--json']));
+    assert.deepEqual(j.map((r: any) => `${r.start} – ${r.end}`), E.resets.blocks.map((b: any) => `${b.start} – ${b.end}`), 'the windows');
+    j.forEach((r: any, i: number) => sameBlock(r, E.resets.blocks[i], `window ${r.start}`, false));
+    const text = await run(['blocks']);
+    const open = E.resets.rightNow[0];
+    assert.ok(text.includes(fill(en.blocks.active, { left: open.left })), text);
 });

@@ -21,7 +21,9 @@ const ACCOUNTS = [
     { name: 'Club', uuid: U(0xa3), org: U(0xb3), plan: 'free' },
 ];
 const PLAN_PRICE = { pro: 20, max5x: 100, max20x: 200, teamStandard: 25, teamPremium: 125 }; // rates.md; free: none
-const nameOf = (uuid, org) => ACCOUNTS.find((a) => a.uuid === uuid && a.org === org)?.name ?? '?';
+// the account of the second, small fixture (resets/, expected.md §10)
+const SOLO = { name: 'Solo', uuid: U(0xa4), org: U(0xb4), plan: 'max5x' };
+const nameOf = (uuid, org) => [...ACCOUNTS, SOLO].find((a) => a.uuid === uuid && a.org === org)?.name ?? '?';
 
 // ---------- rates.md, $/MTok: input, write 5m, write 1h, read, output
 const RATES = {
@@ -61,15 +63,17 @@ function filesUnder(dir) {
     return out;
 }
 
+// The calls (deduplicated, each with its account and cost) and the limit hits of some machines' Claude Code folders
+function readMachines(base, machines) {
 const calls = [];
 const limits = [];
 const scanned = {};
-for (const [machine, folders] of Object.entries(FOLDERS)) {
+for (const [machine, folders] of Object.entries(machines)) {
     const kept = new Map(); // message id + request id → the copy kept (most output; the first on a tie)
     let files = 0, lines = 0;
     const machineLimits = [];
     for (const folder of folders) {
-        const root = path.join(HERE, machine, folder);
+        const root = path.join(base, machine, folder);
         const login = JSON.parse(fs.readFileSync(path.join(root, '.claude.json'), 'utf8')).oauthAccount;
         const folderAccount = nameOf(login.accountUuid, login.organizationUuid);
         const all = filesUnder(path.join(root, 'projects')).map((f) => ({ f, lines: fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) }));
@@ -134,6 +138,9 @@ for (const [machine, folders] of Object.entries(FOLDERS)) {
     }
 }
 calls.sort((a, b) => (a.ts < b.ts ? -1 : a.ts > b.ts ? 1 : a.id < b.id ? -1 : 1));
+return { calls, limits, scanned };
+}
+const { calls, limits, scanned } = readMachines(HERE, FOLDERS);
 
 // ---------- aggregation helpers
 const sum = (cs, f) => cs.reduce((s, c) => s + f(c), 0);
@@ -174,46 +181,65 @@ const FIRST_DAY = calls[0].date;
 // ---------- 5-hour windows (Task 1 rules, see README.md): UTC minutes, per account across every machine and folder,
 // background calls included; start at the first call's minute, 300 minutes long, the next at the first call at or after
 // the end; a rejected five_hour hit with resetsAt fixes the window it falls in to [resetsAt − 5 h, resetsAt).
-function windows() {
+// expected.md §8 and §10: UTC minutes; per account across every machine and folder, background calls included. A rejected
+// five_hour hit (its event inside [resetsAt − 5 h, resetsAt)) makes that window, with or without calls in it; otherwise a
+// window opens at the first call at or after the last one's end and lasts 300 minutes, cut where a hit's window starts;
+// each call goes by its minute to the window holding it. An hourly record (one machine, local hour, model, account) split
+// between windows gives each the exact minute share of its cost, and whole calls and tokens by the largest remainder.
+function windowsOf(calls, limits, now) {
     const out = [];
+    const minuteOf = (c) => Math.floor(Date.parse(c.ts) / 60000);
+    const nowMin = Date.parse(now) / 60000;
     for (const [account, cs] of group(calls, (c) => c.account)) {
-        const minutes = cs.map((c) => Math.floor(Date.parse(c.ts) / 60000)).sort((a, b) => a - b);
-        const ws = [];
-        for (const m of minutes) {
-            const last = ws.at(-1);
-            if (last && m < last.end) continue;
-            ws.push({ start: m, end: m + 300 });
+        const own = limits.filter((l) => l.account === account);
+        const fixed = [...new Map(own.filter((l) => l.type === 'five_hour' && l.status === 'rejected' && l.resetsAt)
+            .map((l) => [l.resetsAt, { start: l.resetsAt / 60 - 300, end: l.resetsAt / 60, at: Math.floor(Date.parse(l.ts) / 60000) }])).values()]
+            .filter((f) => f.at >= f.start && f.at < f.end).map((f) => ({ start: f.start, end: f.end, fixed: true })).sort((a, b) => a.start - b.start);
+        const ws = [...fixed];
+        let cur;
+        for (const m of [...new Set(cs.map(minuteOf))].sort((a, b) => a - b)) {
+            if (fixed.some((f) => m >= f.start && m < f.end) || (cur && m < cur.end)) continue;
+            const next = fixed.find((f) => f.start > m);
+            cur = { start: m, end: Math.min(m + 300, next ? next.start : Infinity) };
+            ws.push(cur);
         }
-        for (const hit of limits.filter((l) => l.account === account && l.type === 'five_hour' && l.status === 'rejected' && l.resetsAt)) {
-            const at = Math.floor(Date.parse(hit.ts) / 60000);
-            const w = ws.find((x) => at >= x.start && at < x.end);
-            if (w) Object.assign(w, { end: hit.resetsAt / 60, start: hit.resetsAt / 60 - 300, fixed: true });
+        ws.sort((a, b) => a.start - b.start);
+        const inW = (w, m) => m >= w.start && m < w.end;
+        // each hourly record's part in each window
+        const parts = new Map(ws.map((w) => [w, { cost: 0, calls: 0, tokens: 0 }]));
+        for (const g of group(cs, (c) => [c.machine, c.date, c.hour, c.model].join('|')).values()) {
+            const minutes = [...new Set(g.map(minuteOf))];
+            const shares = ws.map((w) => minutes.filter((m) => inW(w, m)).length / minutes.length).map((x, i) => [ws[i], x]).filter(([, x]) => x > 0);
+            const whole = (total) => {
+                const raw = shares.map(([, x]) => x * total);
+                const got = raw.map(Math.floor);
+                let left = total - got.reduce((a, b) => a + b, 0);
+                for (const i of raw.map((r, i) => i).sort((a, b) => (raw[b] - Math.floor(raw[b])) - (raw[a] - Math.floor(raw[a])))) if (left-- > 0) got[i]++;
+                return got;
+            };
+            const cost = sum(g, (c) => c.cost), n = whole(g.length), tk = whole(sum(g, (c) => c.input + c.write5m + c.write1h + c.read + c.output));
+            shares.forEach(([w, x], i) => {
+                const p = parts.get(w);
+                p.cost += x * cost; p.calls += n[i]; p.tokens += tk[i];
+            });
         }
-        // docs/how-it-works.md "5-hour windows": "An hour whose calls fall on both sides of a window's start is shared
-        // between the two windows by its minutes." An hour is one hourly record: one machine, local hour, model (fast
-        // apart) and account; its cost, calls and tokens go to each window in proportion to its active minutes there.
-        const minuteOf = (c) => Math.floor(Date.parse(c.ts) / 60000);
-        const hourRows = [...group(cs, (c) => [c.machine, c.date, c.hour, c.model].join('|')).values()].map((g) => ({ g, minutes: [...new Set(g.map(minuteOf))] }));
         for (const w of ws) {
-            const inside = cs.filter((c) => minuteOf(c) >= w.start && minuteOf(c) < w.end);
-            const share = (r) => r.minutes.filter((m) => m >= w.start && m < w.end).length / r.minutes.length;
-            const part = (f) => sum(hourRows, (r) => share(r) * sum(r.g, f));
-            const nowMin = Date.parse(NOW) / 60000;
+            const inside = cs.filter((c) => inW(w, minuteOf(c)));
             const active = nowMin >= w.start && nowMin < w.end;
             out.push({
                 account, start: localHM(w.start * 60000), end: localHM(w.end * 60000), startUtc: new Date(w.start * 60000).toISOString(), endUtc: new Date(w.end * 60000).toISOString(),
-                cost: part((c) => c.cost), calls: part(() => 1), tokens: part((c) => c.input + c.write5m + c.write1h + c.read + c.output),
+                ...parts.get(w),
                 // the calls whose own minute is inside, for reference: they differ only where an hour is shared
                 callsInside: inside.map((c) => c.id), costInside: sum(inside, (c) => c.cost),
                 active, minutesLeft: active ? w.end - nowMin : 0, fromLimit: !!w.fixed,
                 // rejected hits of the account inside the window
-                hits: limits.filter((l) => l.account === account && l.status === 'rejected' && Date.parse(l.ts) / 60000 >= w.start && Date.parse(l.ts) / 60000 < w.end).length,
+                hits: own.filter((l) => l.status === 'rejected' && inW(w, Date.parse(l.ts) / 60000)).length,
             });
         }
     }
     return out.sort((a, b) => (a.startUtc < b.startUtc ? -1 : 1));
 }
-const BLOCKS = windows();
+const BLOCKS = windowsOf(calls, limits, NOW);
 const hm = (min) => `${Math.floor(min / 60)}h ${min % 60}m`;
 
 // ---------- the reports
@@ -451,6 +477,20 @@ const expected = {
     filters: { ...filters, blocksPersonal: BLOCKS.filter((b) => b.account === 'Personal') },
     page,
 };
+// ---------- the second, small fixture: limit resets and a shared hour (resets/, expected.md §10)
+const RESETS_NOW = '2026-11-20T19:00:00.000Z', RESETS_SYNC = '2026-11-20T18:45:00.000Z';
+const R = readMachines(path.join(HERE, 'resets'), { solo: ['claude'] });
+const RB = windowsOf(R.calls, R.limits, RESETS_NOW);
+const rToday = parts(RESETS_NOW).date;
+expected.resets = {
+    meta: { now: RESETS_NOW, sync: RESETS_SYNC, account: { name: SOLO.name, plan: SOLO.plan }, today: rToday },
+    calls: R.calls.map((c) => ({ id: c.id, ts: c.ts, date: c.date, hour: c.hour, cost: c.cost, tokens: c.input + c.write5m + c.write1h + c.read + c.output })),
+    limits: R.limits,
+    blocks: RB,
+    rightNow: RB.filter((b) => b.active).map((b) => ({ account: b.account, left: hm(b.minutesLeft), minutesLeft: b.minutesLeft, cost: b.cost })),
+    todayBlocks: RB.filter((b) => b.start < addDays(rToday, 1) + ' 00:00' && b.end > rToday + ' 00:00'),
+};
+
 fs.writeFileSync(path.join(HERE, 'expected.json'), JSON.stringify(expected, null, 1) + '\n');
 
 // how many values a test compares (numbers and strings at the leaves, the per-call list and its inputs left out)

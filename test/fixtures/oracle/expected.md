@@ -235,3 +235,68 @@ dashboard counts its periods and ranges in the browser's time zone"):
   Team Premium alone: 1.5324985 / 14 × 30 / 125 = 0.026271.
 - Model filter `opus`, 30 days: every Opus 5.5 call and the fast one minus c01 c02 (Oct 10): 2.102608 + 0.228400 −
   0.152232 = **2.178776**, 17 calls.
+
+## 10. Limit resets and whole calls (`resets/`, a second, small fixture)
+
+The rules (docs/how-it-works.md "5-hour windows", and the review of 2026-12-31):
+- a rejected five_hour hit makes the window [resetsAt − 5 h, resetsAt), even with no call in it (its event time must lie
+  inside); an earlier window that would overlap it is cut at resetsAt − 5 h; each call goes by its minute to the window
+  holding it; the next window opens at the first call at or after a window's end;
+- an hourly record whose minutes fall in two windows is shared by its minutes: each window takes the exact minute share
+  of its cost, and whole calls and tokens: the minute shares rounded down, the units left over going to the larger
+  remainder, so the two parts add up to the record's totals.
+
+Setting: one machine `solo`, folder `claude`, one account "Solo" (Max 5x; login ids …164 / …180), Europe/Berlin (CET,
+UTC+1 on these days), synced once at 2026-11-20 18:45 UTC, reports at **2026-11-20 19:00 UTC = 20:00 CET**. Every call is
+Sonnet 5.5 (2 / 2.50 / 4 / 0.10 / 10), cache writes 1 h. Times below are local.
+
+| Call | When | Input, write 1h, read, output | Arithmetic (millionths of $) | Cost | Tokens |
+|---|---|---|---|---|---|
+| r01 | Nov 18 10:00 | 10, 4,000, 0, 500 | 20 + 16,000 + 5,000 | 0.021020 | 4,510 |
+| r02 | Nov 18 23:30 | 20, 3,000, 5,000, 700 | 40 + 12,000 + 500 + 7,000 | 0.019540 | 8,720 |
+| r03 | Nov 19 09:20 | 30, 6,000, 0, 900 | 60 + 24,000 + 9,000 | 0.033060 | 6,930 |
+| r04 | Nov 19 14:05:00 | 5, 1,000, 6,000, 300 | 10 + 4,000 + 600 + 3,000 | 0.007610 | 7,305 |
+| r05 | Nov 19 14:05:40 | 7, 500, 7,000, 450 | 14 + 2,000 + 700 + 4,500 | 0.007214 | 7,957 |
+| r06 | Nov 19 14:30 | 4, 800, 7,500, 620 | 8 + 3,200 + 750 + 6,200 | 0.010158 | 8,924 |
+| r07 | Nov 19 14:40 | 6, 300, 8,300, 380 | 12 + 1,200 + 830 + 3,800 | 0.005842 | 8,986 |
+| r08 | Nov 20 08:55 | 12, 5,000, 0, 800 | 24 + 20,000 + 8,000 | 0.028024 | 5,812 |
+| r09 | Nov 20 11:00 | 9, 700, 5,000, 1,100 | 18 + 2,800 + 500 + 11,000 | 0.014318 | 6,809 |
+| r10 | Nov 20 18:30 | 15, 2,500, 0, 600 | 30 + 10,000 + 6,000 | 0.016030 | 3,115 |
+
+Hits: Nov 18 20:10 with resetsAt 22:00; Nov 20 13:00 with resetsAt 15:00.
+
+- **A reset with no call in its window.** Nov 18: r01 opens 10:00 – 15:00. The hit at 20:10 resets at 22:00, so its window
+  is 17:00 – 22:00, holding no call (0 calls, $0, 0 tokens, 1 hit). r02 at 23:30 is the first call after it: 23:30 –
+  04:30.
+- **Shared hour, uneven.** Nov 19: r03 opens 09:20 – 14:20. Local hour 14's record holds r04 and r05 (minute 14:05), r06
+  (14:30) and r07 (14:40): minutes {05, 30, 40}. r06 at 14:30 is the first call after 14:20, so the next window is 14:30 –
+  19:30; minute 05 falls in the first window, 30 and 40 in the second: shares 1/3 and 2/3. The record: 4 calls, 33,172
+  tokens, 0.030824.
+  - calls 4/3 = 1.333 and 8/3 = 2.667 → 1 and 2, one left over → to 0.667: **1 and 3** (by their own minutes r04 and r05
+    would be 2 and 2);
+  - tokens 11,057.33 and 22,114.67 → 11,057 and 22,114, one left over → **11,057 and 22,115**;
+  - cost 0.030824 / 3 = 0.0102747 and 0.0205493.
+  - First window: r03 + its share = 0.033060 + 0.0102747 = **0.0433347**, 1 + 1 = **2 calls**, 6,930 + 11,057 = **17,987
+    tokens**. Second: **0.0205493**, **3 calls**, **22,115 tokens**.
+- **A reset that cuts an earlier window.** Nov 20: r08 at 08:55 would open 08:55 – 13:55, holding r09 and the hit at
+  13:00. The hit resets at 15:00, so its window is **10:00 – 15:00** (r09: 0.014318, 1 call, 6,809 tokens, 1 hit), and the
+  window r08 opened is cut at 10:00: **08:55 – 10:00** (r08: 0.028024, 1 call, 5,812 tokens). The first call at or after
+  15:00 is r10: **18:30 – 23:30**, open at 20:00 with **3h 30m** left, 0.016030.
+
+| Window | Calls | Tokens | Cost | Hits | State |
+|---|---|---|---|---|---|
+| Nov 18 10:00 – 15:00 | 1 | 4,510 | 0.021020 | 0 | |
+| Nov 18 17:00 – 22:00 | 0 | 0 | 0 | 1 | |
+| Nov 18 23:30 – Nov 19 04:30 | 1 | 8,720 | 0.019540 | 0 | |
+| Nov 19 09:20 – 14:20 | 2 | 17,987 | 0.0433347 | 0 | |
+| Nov 19 14:30 – 19:30 | 3 | 22,115 | 0.0205493 | 0 | |
+| Nov 20 08:55 – 10:00 | 1 | 5,812 | 0.028024 | 0 | |
+| Nov 20 10:00 – 15:00 | 1 | 6,809 | 0.014318 | 1 | |
+| Nov 20 18:30 – 23:30 | 1 | 3,115 | 0.016030 | 0 | active, 3h 30m left |
+
+The page on Nov 20: today's lane for Solo holds 08:55–10:00 ($0.03, 1 call), 10:00–15:00 ($0.01, 1 call, 1 limit hit) and
+18:30–23:30 ($0.02, 1 call, open); "Right now": Solo, 3h 30m left, $0.02 in this block.
+
+The main fixture under the same rules: Work's shared hour on Nov 12 (laptop's 13:00 record: c32 at minute 12:30 UTC, c33 at
+12:52) splits 1/2 and 1/2: 1 call each, 28,270 / 2 = 14,135 tokens each, cost exact halves: unchanged. Personal's Nov 2
+window (09:00 – 14:00 from its hit) holds all of c11–c13, which come after its start: unchanged.
