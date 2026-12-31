@@ -1483,7 +1483,14 @@
    "thinking": 1500,
    "webSearch": 3,
    "webFetch": 2,
-   "maxContext": 522011
+   "maxContext": 522011,
+   "costs": {
+    "input": 0.04021650000000001,
+    "cacheWrite": 1.8276500000000002,
+    "cacheRead": 0.21710000000000004,
+    "output": 0.9712450000000002,
+    "webSearch": 0.03
+   }
   },
   "daily": [
    {
@@ -1499,6 +1506,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 13505,
+    "costs": {
+     "input": 0.000032000000000000005,
+     "cacheWrite": 0.108,
+     "cacheRead": 0.0024,
+     "output": 0.041800000000000004,
+     "webSearch": 0
+    },
     "cacheWrite": 13500
    },
    {
@@ -1514,6 +1528,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 30012,
+    "costs": {
+     "input": 0.00035400000000000004,
+     "cacheWrite": 0.0414,
+     "cacheRead": 0.00493,
+     "output": 0.037575,
+     "webSearch": 0
+    },
     "cacheWrite": 17000
    },
    {
@@ -1529,6 +1550,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 30010,
+    "costs": {
+     "input": 0.00004,
+     "cacheWrite": 0.24,
+     "cacheRead": 0,
+     "output": 0.06,
+     "webSearch": 0
+    },
     "cacheWrite": 30000
    },
    {
@@ -1544,6 +1572,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 33504,
+    "costs": {
+     "input": 0.000072,
+     "cacheWrite": 0.028,
+     "cacheRead": 0.019000000000000003,
+     "output": 0.104,
+     "webSearch": 0
+    },
     "cacheWrite": 3500
    },
    {
@@ -1559,6 +1594,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 240000,
+    "costs": {
+     "input": 0.0014405000000000002,
+     "cacheWrite": 0.09920000000000001,
+     "cacheRead": 0.0169,
+     "output": 0.0271,
+     "webSearch": 0
+    },
     "cacheWrite": 44000
    },
    {
@@ -1574,6 +1616,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 54010,
+    "costs": {
+     "input": 0.000268,
+     "cacheWrite": 0.6000000000000001,
+     "cacheRead": 0.022000000000000002,
+     "output": 0.241,
+     "webSearch": 0
+    },
     "cacheWrite": 102000
    },
    {
@@ -1589,6 +1638,13 @@
     "webSearch": 3,
     "webFetch": 2,
     "maxContext": 18000,
+    "costs": {
+     "input": 0.03686,
+     "cacheWrite": 0.08024999999999999,
+     "cacheRead": 0.0018,
+     "output": 0.06215,
+     "webSearch": 0.03
+    },
     "cacheWrite": 12000
    },
    {
@@ -1604,6 +1660,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 39207,
+    "costs": {
+     "input": 0.000564,
+     "cacheWrite": 0.2196,
+     "cacheRead": 0.0288,
+     "output": 0.12299999999999998,
+     "webSearch": 0
+    },
     "cacheWrite": 19700
    },
    {
@@ -1619,6 +1682,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 15025,
+    "costs": {
+     "input": 0.00005,
+     "cacheWrite": 0.06,
+     "cacheRead": 0,
+     "output": 0.013,
+     "webSearch": 0
+    },
     "cacheWrite": 15000
    },
    {
@@ -1634,6 +1704,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 522011,
+    "costs": {
+     "input": 0.000536,
+     "cacheWrite": 0.35120000000000007,
+     "cacheRead": 0.12127,
+     "output": 0.2616200000000001,
+     "webSearch": 0
+    },
     "cacheWrite": 56300
    }
   ],
@@ -1651,7 +1728,14 @@
     "thinking": 300,
     "webSearch": 0,
     "webFetch": 0,
-    "maxContext": 13505
+    "maxContext": 13505,
+    "costs": {
+     "input": 0.000032000000000000005,
+     "cacheWrite": 0.108,
+     "cacheRead": 0.0024,
+     "output": 0.041800000000000004,
+     "webSearch": 0
+    }
    },
    {
     "date": "2026-10-20",
@@ -1666,7 +1750,14 @@
     "thinking": 0,
     "webSearch": 0,
     "webFetch": 0,
-    "maxContext": 12000
+    "maxContext": 12000,
+    "costs": {
+     "input": 0.00025,
+     "cacheWrite": 0.0014,
+     "cacheRead": 0.00013000000000000002,
+     "output": 0.000575,
+     "webSearch": 0
+    }
    },
    {
     "date": "2026-10-20",
@@ -1681,7 +1772,14 @@
     "thinking": 0,
     "webSearch": 0,
     "webFetch": 0,
-    "maxContext": 30012
+    "maxContext": 30012,
+    "costs": {
+     "input": 0.00010400000000000001,
+     "cacheWrite": 0.04,
+     "cacheRead": 0.0048000000000000004,
+     "output": 0.037000000000000005,
+     "webSearch": 0
+    }
    },
    {
     "date": "2026-10-24",
@@ -1696,7 +1794,14 @@
     "thinking": 0,
     "webSearch": 0,
     "webFetch": 0,
-    "maxContext": 30010
+    "maxContext": 30010,
+    "costs": {
+     "input": 0.00004,
+     "cacheWrite": 0.24,
+     "cacheRead": 0,
+     "output": 0.06,
+     "webSearch": 0
+    }
    },
    {
     "date": "2026-10-25",
@@ -1711,7 +1816,14 @@
     "thinking": 0,
     "webSearch": 0,
     "webFetch": 0,
-    "maxContext": 33504
+    "maxContext": 33504,
+    "costs": {
+     "input": 0.000072,
+     "cacheWrite": 0.028,
+     "cacheRead": 0.019000000000000003,
+     "output": 0.104,
+     "webSearch": 0
+    }
    },
    {
     "date": "2026-10-30",
@@ -1726,7 +1838,14 @@
     "thinking": 0,
     "webSearch": 0,
     "webFetch": 0,
-    "maxContext": 240000
+    "maxContext": 240000,
+    "costs": {
+     "input": 0.0014005,
+     "cacheWrite": 0.019200000000000002,
+     "cacheRead": 0.0169,
+     "output": 0.0091,
+     "webSearch": 0
+    }
    },
    {
     "date": "2026-10-30",
@@ -1741,7 +1860,14 @@
     "thinking": 0,
     "webSearch": 0,
     "webFetch": 0,
-    "maxContext": 20020
+    "maxContext": 20020,
+    "costs": {
+     "input": 0.00004,
+     "cacheWrite": 0.08,
+     "cacheRead": 0,
+     "output": 0.018,
+     "webSearch": 0
+    }
    },
    {
     "date": "2026-11-02",
@@ -1756,7 +1882,14 @@
     "thinking": 0,
     "webSearch": 0,
     "webFetch": 0,
-    "maxContext": 48012
+    "maxContext": 48012,
+    "costs": {
+     "input": 0.00018800000000000002,
+     "cacheWrite": 0.384,
+     "cacheRead": 0.017,
+     "output": 0.194,
+     "webSearch": 0
+    }
    },
    {
     "date": "2026-11-02",
@@ -1771,7 +1904,14 @@
     "thinking": 0,
     "webSearch": 0,
     "webFetch": 0,
-    "maxContext": 54010
+    "maxContext": 54010,
+    "costs": {
+     "input": 0.00008,
+     "cacheWrite": 0.21600000000000003,
+     "cacheRead": 0.005,
+     "output": 0.047,
+     "webSearch": 0
+    }
    },
    {
     "date": "2026-11-06",
@@ -1786,7 +1926,14 @@
     "thinking": 0,
     "webSearch": 0,
     "webFetch": 0,
-    "maxContext": 2600
+    "maxContext": 2600,
+    "costs": {
+     "input": 0.00006,
+     "cacheWrite": 0.00025,
+     "cacheRead": 0,
+     "output": 0.00015,
+     "webSearch": 0
+    }
    },
    {
     "date": "2026-11-06",
@@ -1801,7 +1948,14 @@
     "thinking": 0,
     "webSearch": 3,
     "webFetch": 2,
-    "maxContext": 18000
+    "maxContext": 18000,
+    "costs": {
+     "input": 0.0368,
+     "cacheWrite": 0.07999999999999999,
+     "cacheRead": 0.0018,
+     "output": 0.062,
+     "webSearch": 0.03
+    }
    },
    {
     "date": "2026-11-09",
@@ -1816,7 +1970,14 @@
     "thinking": 0,
     "webSearch": 0,
     "webFetch": 0,
-    "maxContext": 39207
+    "maxContext": 39207,
+    "costs": {
+     "input": 0.000164,
+     "cacheWrite": 0.0596,
+     "cacheRead": 0.0208,
+     "output": 0.063,
+     "webSearch": 0
+    }
    },
    {
     "date": "2026-11-09",
@@ -1831,7 +1992,14 @@
     "thinking": 0,
     "webSearch": 0,
     "webFetch": 0,
-    "maxContext": 30050
+    "maxContext": 30050,
+    "costs": {
+     "input": 0.0004,
+     "cacheWrite": 0.16,
+     "cacheRead": 0.008,
+     "output": 0.06,
+     "webSearch": 0
+    }
    },
    {
     "date": "2026-11-11",
@@ -1846,7 +2014,14 @@
     "thinking": 0,
     "webSearch": 0,
     "webFetch": 0,
-    "maxContext": 15025
+    "maxContext": 15025,
+    "costs": {
+     "input": 0.00005,
+     "cacheWrite": 0.06,
+     "cacheRead": 0,
+     "output": 0.013,
+     "webSearch": 0
+    }
    },
    {
     "date": "2026-11-12",
@@ -1861,7 +2036,14 @@
     "thinking": 0,
     "webSearch": 0,
     "webFetch": 0,
-    "maxContext": 300
+    "maxContext": 300,
+    "costs": {
+     "input": 0.00003,
+     "cacheWrite": 0,
+     "cacheRead": 0,
+     "output": 0.00002,
+     "webSearch": 0
+    }
    },
    {
     "date": "2026-11-12",
@@ -1876,7 +2058,14 @@
     "thinking": 1200,
     "webSearch": 0,
     "webFetch": 0,
-    "maxContext": 522011
+    "maxContext": 522011,
+    "costs": {
+     "input": 0.000312,
+     "cacheWrite": 0.252,
+     "cacheRead": 0.115,
+     "output": 0.1826,
+     "webSearch": 0
+    }
    },
    {
     "date": "2026-11-12",
@@ -1891,7 +2080,14 @@
     "thinking": 0,
     "webSearch": 0,
     "webFetch": 0,
-    "maxContext": 16010
+    "maxContext": 16010,
+    "costs": {
+     "input": 0.000194,
+     "cacheWrite": 0.0992,
+     "cacheRead": 0.0062699999999999995,
+     "output": 0.079,
+     "webSearch": 0
+    }
    }
   ],
   "weekly": [
@@ -1908,6 +2104,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 13505,
+    "costs": {
+     "input": 0.000032000000000000005,
+     "cacheWrite": 0.108,
+     "cacheRead": 0.0024,
+     "output": 0.041800000000000004,
+     "webSearch": 0
+    },
     "cacheWrite": 13500
    },
    {
@@ -1923,6 +2126,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 33504,
+    "costs": {
+     "input": 0.00046600000000000005,
+     "cacheWrite": 0.3094,
+     "cacheRead": 0.02393,
+     "output": 0.201575,
+     "webSearch": 0
+    },
     "cacheWrite": 50500
    },
    {
@@ -1938,6 +2148,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 240000,
+    "costs": {
+     "input": 0.0014405000000000002,
+     "cacheWrite": 0.09920000000000001,
+     "cacheRead": 0.0169,
+     "output": 0.0271,
+     "webSearch": 0
+    },
     "cacheWrite": 44000
    },
    {
@@ -1953,6 +2170,13 @@
     "webSearch": 3,
     "webFetch": 2,
     "maxContext": 54010,
+    "costs": {
+     "input": 0.037128,
+     "cacheWrite": 0.68025,
+     "cacheRead": 0.0238,
+     "output": 0.30315,
+     "webSearch": 0.03
+    },
     "cacheWrite": 114000
    },
    {
@@ -1968,6 +2192,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 522011,
+    "costs": {
+     "input": 0.0011500000000000002,
+     "cacheWrite": 0.6308,
+     "cacheRead": 0.15007,
+     "output": 0.39762000000000003,
+     "webSearch": 0
+    },
     "cacheWrite": 91000
    }
   ],
@@ -1985,6 +2216,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 240000,
+    "costs": {
+     "input": 0.0019385000000000001,
+     "cacheWrite": 0.5166000000000001,
+     "cacheRead": 0.043230000000000005,
+     "output": 0.270475,
+     "webSearch": 0
+    },
     "cacheWrite": 108000
    },
    {
@@ -2000,6 +2238,13 @@
     "webSearch": 3,
     "webFetch": 2,
     "maxContext": 522011,
+    "costs": {
+     "input": 0.03827800000000001,
+     "cacheWrite": 1.31105,
+     "cacheRead": 0.17387000000000002,
+     "output": 0.7007700000000001,
+     "webSearch": 0.03
+    },
     "cacheWrite": 205000
    }
   ],
@@ -2017,8 +2262,16 @@
     "webSearch": 3,
     "webFetch": 2,
     "maxContext": 522011,
+    "costs": {
+     "input": 0.03760800000000001,
+     "cacheWrite": 1.1516000000000002,
+     "cacheRead": 0.176,
+     "output": 0.7074000000000001,
+     "webSearch": 0.03
+    },
     "share": 0.6812909614263312,
-    "avgContext": 57533.444444444445
+    "avgContext": 57533.444444444445,
+    "sessions": 6
    },
    {
     "model": "claude-sonnet-5-5",
@@ -2033,8 +2286,16 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 54010,
+    "costs": {
+     "input": 0.000468,
+     "cacheWrite": 0.49520000000000003,
+     "cacheRead": 0.01607,
+     "output": 0.19400000000000006,
+     "webSearch": 0
+    },
     "share": 0.22867454158601896,
-    "avgContext": 21902.615384615383
+    "avgContext": 21902.615384615383,
+    "sessions": 6
    },
    {
     "model": "claude-opus-5-5-fast",
@@ -2049,8 +2310,16 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 30050,
+    "costs": {
+     "input": 0.0004,
+     "cacheWrite": 0.16,
+     "cacheRead": 0.008,
+     "output": 0.06,
+     "webSearch": 0
+    },
     "share": 0.07400659352089123,
-    "avgContext": 30050
+    "avgContext": 30050,
+    "sessions": 1
    },
    {
     "model": "claude-haiku-5-5",
@@ -2065,8 +2334,16 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 240000,
+    "costs": {
+     "input": 0.0017405,
+     "cacheWrite": 0.02085,
+     "cacheRead": 0.01703,
+     "output": 0.009845,
+     "webSearch": 0
+    },
     "share": 0.016027903466758513,
-    "avgContext": 66485.85714285714
+    "avgContext": 66485.85714285714,
+    "sessions": 4
    }
   ],
   "machines": [
@@ -2083,8 +2360,16 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 522011,
+    "costs": {
+     "input": 0.0016720000000000003,
+     "cacheWrite": 1.489,
+     "cacheRead": 0.19213,
+     "output": 0.7899950000000002,
+     "webSearch": 0
+    },
     "share": 0.8012402908873871,
     "avgContext": 50931,
+    "sessions": 7,
     "accounts": [
      {
       "account": "Personal",
@@ -2099,8 +2384,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 48012,
+      "costs": {
+       "input": 0.000686,
+       "cacheWrite": 0.8014000000000001,
+       "cacheRead": 0.04333,
+       "output": 0.437375,
+       "webSearch": 0
+      },
       "share": 0.5187611437574536,
-      "avgContext": 28279.615384615383
+      "avgContext": 28279.615384615383,
+      "sessions": 4
      },
      {
       "account": "Work",
@@ -2115,8 +2408,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.000986,
+       "cacheWrite": 0.6876000000000001,
+       "cacheRead": 0.1488,
+       "output": 0.35262,
+       "webSearch": 0
+      },
       "share": 0.4812388562425465,
-      "avgContext": 77700.81818181818
+      "avgContext": 77700.81818181818,
+      "sessions": 4
      }
     ]
    },
@@ -2133,8 +2434,16 @@
     "webSearch": 3,
     "webFetch": 2,
     "maxContext": 240000,
+    "costs": {
+     "input": 0.038544499999999995,
+     "cacheWrite": 0.33865000000000006,
+     "cacheRead": 0.02497,
+     "output": 0.18125000000000002,
+     "webSearch": 0.03
+    },
     "share": 0.19875970911261265,
     "avgContext": 39562.86666666667,
+    "sessions": 5,
     "accounts": [
      {
       "account": "Work",
@@ -2149,8 +2458,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 240000,
+      "costs": {
+       "input": 0.0016225,
+       "cacheWrite": 0.22,
+       "cacheRead": 0.022269999999999998,
+       "output": 0.0986,
+       "webSearch": 0
+      },
       "share": 0.5583377960579673,
-      "avgContext": 54401.2
+      "avgContext": 54401.2,
+      "sessions": 3
      },
      {
       "account": "Club",
@@ -2165,8 +2482,16 @@
       "webSearch": 3,
       "webFetch": 2,
       "maxContext": 18000,
+      "costs": {
+       "input": 0.036921999999999996,
+       "cacheWrite": 0.11864999999999999,
+       "cacheRead": 0.0027,
+       "output": 0.08265,
+       "webSearch": 0.03
+      },
       "share": 0.4416622039420326,
-      "avgContext": 9886.2
+      "avgContext": 9886.2,
+      "sessions": 2
      }
     ]
    }
@@ -2185,8 +2510,16 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 522011,
+    "costs": {
+     "input": 0.0026085000000000006,
+     "cacheWrite": 0.9076000000000003,
+     "cacheRead": 0.17107000000000003,
+     "output": 0.45122000000000007,
+     "webSearch": 0
+    },
     "share": 0.49656301909315015,
-    "avgContext": 66605.76190476191
+    "avgContext": 66605.76190476191,
+    "sessions": 7
    },
    {
     "account": "Personal",
@@ -2201,8 +2534,16 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 48012,
+    "costs": {
+     "input": 0.000686,
+     "cacheWrite": 0.8014000000000001,
+     "cacheRead": 0.04333,
+     "output": 0.437375,
+     "webSearch": 0
+    },
     "share": 0.4156523297252958,
-    "avgContext": 28279.615384615383
+    "avgContext": 28279.615384615383,
+    "sessions": 4
    },
    {
     "account": "Club",
@@ -2217,8 +2558,16 @@
     "webSearch": 3,
     "webFetch": 2,
     "maxContext": 18000,
+    "costs": {
+     "input": 0.036921999999999996,
+     "cacheWrite": 0.11864999999999999,
+     "cacheRead": 0.0027,
+     "output": 0.08265,
+     "webSearch": 0.03
+    },
     "share": 0.0877846511815538,
-    "avgContext": 9886.2
+    "avgContext": 9886.2,
+    "sessions": 2
    }
   ],
   "accountsByMachine": [
@@ -2235,7 +2584,14 @@
     "thinking": 300,
     "webSearch": 0,
     "webFetch": 0,
-    "maxContext": 48012
+    "maxContext": 48012,
+    "costs": {
+     "input": 0.000686,
+     "cacheWrite": 0.8014000000000001,
+     "cacheRead": 0.04333,
+     "output": 0.437375,
+     "webSearch": 0
+    }
    },
    {
     "machine": "desk",
@@ -2250,7 +2606,14 @@
     "thinking": 1200,
     "webSearch": 0,
     "webFetch": 0,
-    "maxContext": 522011
+    "maxContext": 522011,
+    "costs": {
+     "input": 0.000986,
+     "cacheWrite": 0.6876000000000001,
+     "cacheRead": 0.1488,
+     "output": 0.35262,
+     "webSearch": 0
+    }
    },
    {
     "machine": "laptop",
@@ -2265,7 +2628,14 @@
     "thinking": 0,
     "webSearch": 0,
     "webFetch": 0,
-    "maxContext": 240000
+    "maxContext": 240000,
+    "costs": {
+     "input": 0.0016225,
+     "cacheWrite": 0.22,
+     "cacheRead": 0.022269999999999998,
+     "output": 0.0986,
+     "webSearch": 0
+    }
    },
    {
     "machine": "laptop",
@@ -2280,7 +2650,14 @@
     "thinking": 0,
     "webSearch": 3,
     "webFetch": 2,
-    "maxContext": 18000
+    "maxContext": 18000,
+    "costs": {
+     "input": 0.036921999999999996,
+     "cacheWrite": 0.11864999999999999,
+     "cacheRead": 0.0027,
+     "output": 0.08265,
+     "webSearch": 0.03
+    }
    }
   ],
   "projects": [
@@ -2297,8 +2674,16 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 522011,
+    "costs": {
+     "input": 0.001058,
+     "cacheWrite": 1.0398,
+     "cacheRead": 0.14523000000000003,
+     "output": 0.523495,
+     "webSearch": 0
+    },
     "share": 0.5539422687006381,
-    "avgContext": 53814.22222222222
+    "avgContext": 53814.22222222222,
+    "sessions": 6
    },
    {
     "project": "web",
@@ -2313,8 +2698,16 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 240000,
+    "costs": {
+     "input": 0.0021865,
+     "cacheWrite": 0.43960000000000005,
+     "cacheRead": 0.051070000000000004,
+     "output": 0.22160000000000007,
+     "webSearch": 0
+    },
     "share": 0.2314995261990307,
-    "avgContext": 49128.78571428572
+    "avgContext": 49128.78571428572,
+    "sessions": 4
    },
    {
     "project": "a-very-long-project-name-for-layout-checks-0123456789",
@@ -2329,8 +2722,16 @@
     "webSearch": 3,
     "webFetch": 2,
     "maxContext": 33504,
+    "costs": {
+     "input": 0.036972,
+     "cacheWrite": 0.34825,
+     "cacheRead": 0.020800000000000003,
+     "output": 0.22614999999999996,
+     "webSearch": 0.03
+    },
     "share": 0.21455820510033088,
-    "avgContext": 22761.14285714286
+    "avgContext": 22761.14285714286,
+    "sessions": 2
    }
   ],
   "sessions": [
@@ -2349,6 +2750,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 54010,
+    "costs": {
+     "input": 0.000268,
+     "cacheWrite": 0.6000000000000001,
+     "cacheRead": 0.022000000000000002,
+     "output": 0.241,
+     "webSearch": 0
+    },
     "avgContext": 47417.4,
     "first": "2026-11-02T08:40:00.000Z",
     "last": "2026-11-02T12:10:00.000Z",
@@ -2369,6 +2777,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 522011,
+    "costs": {
+     "input": 0.000312,
+     "cacheWrite": 0.252,
+     "cacheRead": 0.115,
+     "output": 0.1826,
+     "webSearch": 0
+    },
     "avgContext": 151644.5,
     "first": "2026-11-12T08:05:00.000Z",
     "last": "2026-11-12T12:55:00.000Z",
@@ -2389,6 +2804,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 33504,
+    "costs": {
+     "input": 0.000112,
+     "cacheWrite": 0.268,
+     "cacheRead": 0.019000000000000003,
+     "output": 0.16399999999999998,
+     "webSearch": 0
+    },
     "avgContext": 32132,
     "first": "2026-10-24T21:30:00.000Z",
     "last": "2026-10-25T01:30:00.000Z",
@@ -2409,6 +2831,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 39207,
+    "costs": {
+     "input": 0.000564,
+     "cacheWrite": 0.2196,
+     "cacheRead": 0.0288,
+     "output": 0.12299999999999998,
+     "webSearch": 0
+    },
     "avgContext": 35947.75,
     "first": "2026-11-09T13:00:00.000Z",
     "last": "2026-11-09T14:00:00.000Z",
@@ -2429,6 +2858,13 @@
     "webSearch": 3,
     "webFetch": 2,
     "maxContext": 18000,
+    "costs": {
+     "input": 0.03686,
+     "cacheWrite": 0.08024999999999999,
+     "cacheRead": 0.0018,
+     "output": 0.06215,
+     "webSearch": 0.03
+    },
     "avgContext": 10266.666666666666,
     "first": "2026-11-06T15:00:00.000Z",
     "last": "2026-11-06T15:45:00.000Z",
@@ -2449,6 +2885,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 13505,
+    "costs": {
+     "input": 0.000032000000000000005,
+     "cacheWrite": 0.108,
+     "cacheRead": 0.0024,
+     "output": 0.041800000000000004,
+     "webSearch": 0
+    },
     "avgContext": 12754,
     "first": "2026-10-10T10:15:00.000Z",
     "last": "2026-10-10T10:40:00.000Z",
@@ -2469,6 +2912,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 240000,
+    "costs": {
+     "input": 0.0014405000000000002,
+     "cacheWrite": 0.09920000000000001,
+     "cacheRead": 0.0169,
+     "output": 0.0271,
+     "webSearch": 0
+    },
     "avgContext": 115005.25,
     "first": "2026-10-30T09:00:00.000Z",
     "last": "2026-10-30T10:00:00.000Z",
@@ -2489,6 +2939,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 14206,
+    "costs": {
+     "input": 0.00011200000000000001,
+     "cacheWrite": 0.0568,
+     "cacheRead": 0.0038699999999999993,
+     "output": 0.041499999999999995,
+     "webSearch": 0
+    },
     "avgContext": 13239,
     "first": "2026-11-12T10:15:00.000Z",
     "last": "2026-11-12T13:40:00.000Z",
@@ -2509,6 +2966,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 16010,
+    "costs": {
+     "input": 0.00007000000000000001,
+     "cacheWrite": 0.064,
+     "cacheRead": 0.0015,
+     "output": 0.03,
+     "webSearch": 0
+    },
     "avgContext": 15517.5,
     "first": "2026-11-11T22:40:00.000Z",
     "last": "2026-11-11T23:10:00.000Z",
@@ -2529,6 +2993,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 30012,
+    "costs": {
+     "input": 0.00035400000000000004,
+     "cacheWrite": 0.0414,
+     "cacheRead": 0.00493,
+     "output": 0.037575,
+     "webSearch": 0
+    },
     "avgContext": 20138,
     "first": "2026-10-20T08:05:00.000Z",
     "last": "2026-10-20T08:20:00.000Z",
@@ -2549,6 +3020,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 9609,
+    "costs": {
+     "input": 0.000062,
+     "cacheWrite": 0.0384,
+     "cacheRead": 0.0009,
+     "output": 0.0205,
+     "webSearch": 0
+    },
     "avgContext": 9315.5,
     "first": "2026-11-12T13:05:00.000Z",
     "last": "2026-11-12T13:30:00.000Z",
@@ -2569,6 +3047,13 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 300,
+    "costs": {
+     "input": 0.00003,
+     "cacheWrite": 0,
+     "cacheRead": 0,
+     "output": 0.00002,
+     "webSearch": 0
+    },
     "avgContext": 300,
     "first": "2026-11-12T07:52:10.000Z",
     "last": "2026-11-12T07:52:10.000Z",
@@ -2589,8 +3074,16 @@
     "webSearch": 3,
     "webFetch": 2,
     "maxContext": 522011,
+    "costs": {
+     "input": 0.03996650000000001,
+     "cacheWrite": 1.8262500000000002,
+     "cacheRead": 0.21697000000000002,
+     "output": 0.9706700000000003,
+     "webSearch": 0.03
+    },
     "share": 0.9992369285125144,
-    "avgContext": 48467.21621621621
+    "avgContext": 48467.21621621621,
+    "sessions": 12
    },
    {
     "agent": "Explore",
@@ -2605,8 +3098,16 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 12000,
+    "costs": {
+     "input": 0.00025,
+     "cacheWrite": 0.0014,
+     "cacheRead": 0.00013000000000000002,
+     "output": 0.000575,
+     "webSearch": 0
+    },
     "share": 0.0007630714874855465,
-    "avgContext": 11250
+    "avgContext": 11250,
+    "sessions": 1
    }
   ],
   "skills": [
@@ -2623,8 +3124,16 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 28040,
+    "costs": {
+     "input": 0.00008,
+     "cacheWrite": 0.032,
+     "cacheRead": 0.002,
+     "output": 0.021,
+     "webSearch": 0
+    },
     "share": 0.017847124216859408,
-    "avgContext": 28040
+    "avgContext": 28040,
+    "sessions": 1
    }
   ],
   "mcp": [
@@ -2641,8 +3150,16 @@
     "webSearch": 0,
     "webFetch": 0,
     "maxContext": 30012,
+    "costs": {
+     "input": 0.000024,
+     "cacheWrite": 0.008,
+     "cacheRead": 0.0028,
+     "output": 0.016,
+     "webSearch": 0
+    },
     "share": 0.008691562454485052,
-    "avgContext": 30012
+    "avgContext": 30012,
+    "sessions": 1
    }
   ],
   "insights": {
@@ -2699,10 +3216,19 @@
     "thinking": 0,
     "webSearch": 0,
     "webFetch": 0,
-    "maxContext": 30050
+    "maxContext": 30050,
+    "costs": {
+     "input": 0.0004,
+     "cacheWrite": 0.16,
+     "cacheRead": 0.008,
+     "output": 0.06,
+     "webSearch": 0
+    }
    },
    "busiestWeekday": "Mon",
+   "busiestWeekdayCost": 1.235232,
    "busiestHour": 9,
+   "busiestHourCost": 0.65224,
    "limits": {
     "hits": 2,
     "types": [
@@ -2755,28 +3281,51 @@
      "account": "Personal",
      "plan": "max5x",
      "price": 100,
+     "days": 34,
      "cost": 1.282791,
-     "multiple": 0.011318744117647057
+     "per30": 1.1318744117647057,
+     "multiple": 0.011318744117647057,
+     "hits": 1
     },
     {
      "account": "Work",
      "plan": "teamPremium",
      "price": 125,
+     "days": 34,
      "cost": 1.5324984999999998,
-     "multiple": 0.010817636470588234
+     "per30": 1.3522045588235292,
+     "multiple": 0.010817636470588234,
+     "hits": 0
     },
     {
      "account": "Club",
      "plan": "free",
      "price": null,
+     "days": 34,
      "cost": 0.270922,
-     "multiple": null
+     "per30": 0.23904882352941179,
+     "multiple": null,
+     "hits": 1
     }
    ],
+   "total": {
+    "days": 34,
+    "cost": 3.0862115000000006,
+    "per30": 2.7231277941176475,
+    "multiples": {
+     "pro": 0.13615638970588237,
+     "max5x": 0.027231277941176475,
+     "max20x": 0.013615638970588238,
+     "teamStandard": 0.1089251117647059,
+     "teamPremium": 0.02178502235294118
+    },
+    "hits": 2
+   },
    "combined": {
     "n": 2,
     "price": 225,
     "cost": 2.8152894999999996,
+    "per30": 2.484078970588235,
     "multiple": 0.011040350980392155
    },
    "sponsored": [
@@ -2792,19 +3341,16 @@
     "endUtc": "2026-10-10T15:15:00.000Z",
     "cost": 0.152232,
     "calls": 2,
-    "input": 8,
-    "write5m": 0,
-    "write1h": 13500,
-    "read": 12000,
-    "output": 2090,
-    "thinking": 300,
-    "webSearch": 0,
-    "webFetch": 0,
-    "maxContext": 13505,
     "tokens": 27598,
+    "callsInside": [
+     "c01",
+     "c02"
+    ],
+    "costInside": 0.152232,
     "active": false,
     "minutesLeft": 0,
-    "fromLimit": false
+    "fromLimit": false,
+    "hits": 0
    },
    {
     "account": "Personal",
@@ -2814,19 +3360,18 @@
     "endUtc": "2026-10-20T13:05:00.000Z",
     "cost": 0.084259,
     "calls": 4,
-    "input": 2552,
-    "write5m": 0,
-    "write1h": 17000,
-    "read": 61000,
-    "output": 4850,
-    "thinking": 0,
-    "webSearch": 0,
-    "webFetch": 0,
-    "maxContext": 30012,
     "tokens": 85402,
+    "callsInside": [
+     "c03",
+     "c05",
+     "c06",
+     "c04"
+    ],
+    "costInside": 0.084259,
     "active": false,
     "minutesLeft": 0,
-    "fromLimit": false
+    "fromLimit": false,
+    "hits": 0
    },
    {
     "account": "Personal",
@@ -2836,19 +3381,18 @@
     "endUtc": "2026-10-25T02:30:00.000Z",
     "cost": 0.45111199999999996,
     "calls": 4,
-    "input": 28,
-    "write5m": 0,
-    "write1h": 33500,
-    "read": 95000,
-    "output": 8200,
-    "thinking": 0,
-    "webSearch": 0,
-    "webFetch": 0,
-    "maxContext": 33504,
     "tokens": 136728,
+    "callsInside": [
+     "c07",
+     "c08",
+     "c09",
+     "c10"
+    ],
+    "costInside": 0.45111199999999996,
     "active": false,
     "minutesLeft": 0,
-    "fromLimit": false
+    "fromLimit": false,
+    "hits": 0
    },
    {
     "account": "Work",
@@ -2858,19 +3402,18 @@
     "endUtc": "2026-10-30T14:00:00.000Z",
     "cost": 0.1446405,
     "calls": 4,
-    "input": 6021,
-    "write5m": 0,
-    "write1h": 44000,
-    "read": 410000,
-    "output": 6400,
-    "thinking": 0,
-    "webSearch": 0,
-    "webFetch": 0,
-    "maxContext": 240000,
     "tokens": 466421,
+    "callsInside": [
+     "c25",
+     "c26",
+     "c27",
+     "c28"
+    ],
+    "costInside": 0.1446405,
     "active": false,
     "minutesLeft": 0,
-    "fromLimit": false
+    "fromLimit": false,
+    "hits": 0
    },
    {
     "account": "Personal",
@@ -2880,19 +3423,17 @@
     "endUtc": "2026-11-02T13:00:00.000Z",
     "cost": 0.595188,
     "calls": 3,
-    "input": 47,
-    "write5m": 0,
-    "write1h": 48000,
-    "read": 85000,
-    "output": 9700,
-    "thinking": 0,
-    "webSearch": 0,
-    "webFetch": 0,
-    "maxContext": 48012,
     "tokens": 142747,
+    "callsInside": [
+     "c11",
+     "c12",
+     "c13"
+    ],
+    "costInside": 0.595188,
     "active": false,
     "minutesLeft": 0,
-    "fromLimit": true
+    "fromLimit": true,
+    "hits": 1
    },
    {
     "account": "Work",
@@ -2902,19 +3443,16 @@
     "endUtc": "2026-11-02T16:45:00.000Z",
     "cost": 0.26808,
     "calls": 2,
-    "input": 40,
-    "write5m": 0,
-    "write1h": 54000,
-    "read": 50000,
-    "output": 4700,
-    "thinking": 0,
-    "webSearch": 0,
-    "webFetch": 0,
-    "maxContext": 54010,
     "tokens": 108740,
+    "callsInside": [
+     "c14",
+     "c15"
+    ],
+    "costInside": 0.26808,
     "active": false,
     "minutesLeft": 0,
-    "fromLimit": false
+    "fromLimit": false,
+    "hits": 0
    },
    {
     "account": "Club",
@@ -2924,19 +3462,17 @@
     "endUtc": "2026-11-06T20:00:00.000Z",
     "cost": 0.21106,
     "calls": 3,
-    "input": 9800,
-    "write5m": 2000,
-    "write1h": 10000,
-    "read": 9000,
-    "output": 3400,
-    "thinking": 0,
-    "webSearch": 3,
-    "webFetch": 2,
-    "maxContext": 18000,
     "tokens": 34200,
+    "callsInside": [
+     "c35",
+     "c36",
+     "c37"
+    ],
+    "costInside": 0.21106,
     "active": false,
     "minutesLeft": 0,
-    "fromLimit": false
+    "fromLimit": false,
+    "hits": 1
    },
    {
     "account": "Work",
@@ -2946,19 +3482,18 @@
     "endUtc": "2026-11-09T18:00:00.000Z",
     "cost": 0.371964,
     "calls": 4,
-    "input": 91,
-    "write5m": 6000,
-    "write1h": 13700,
-    "read": 124000,
-    "output": 4650,
-    "thinking": 0,
-    "webSearch": 0,
-    "webFetch": 0,
-    "maxContext": 39207,
     "tokens": 148441,
+    "callsInside": [
+     "c16",
+     "c17",
+     "c18",
+     "c19"
+    ],
+    "costInside": 0.371964,
     "active": false,
     "minutesLeft": 0,
-    "fromLimit": false
+    "fromLimit": false,
+    "hits": 0
    },
    {
     "account": "Work",
@@ -2968,19 +3503,16 @@
     "endUtc": "2026-11-12T03:40:00.000Z",
     "cost": 0.09557,
     "calls": 2,
-    "input": 35,
-    "write5m": 0,
-    "write1h": 16000,
-    "read": 15000,
-    "output": 3000,
-    "thinking": 0,
-    "webSearch": 0,
-    "webFetch": 0,
-    "maxContext": 16010,
     "tokens": 34035,
+    "callsInside": [
+     "c29",
+     "c30"
+    ],
+    "costInside": 0.09557,
     "active": false,
     "minutesLeft": 0,
-    "fromLimit": false
+    "fromLimit": false,
+    "hits": 0
    },
    {
     "account": "Work",
@@ -2988,21 +3520,22 @@
     "end": "2026-11-12 13:52",
     "startUtc": "2026-11-12T07:52:00.000Z",
     "endUtc": "2026-11-12T12:52:00.000Z",
-    "cost": 0.56921,
+    "cost": 0.567406,
     "calls": 6,
-    "input": 411,
-    "write5m": 0,
-    "write1h": 43000,
-    "read": 557000,
-    "output": 9570,
-    "thinking": 1200,
-    "webSearch": 0,
-    "webFetch": 0,
-    "maxContext": 522011,
-    "tokens": 609981,
+    "tokens": 610204,
+    "callsInside": [
+     "c20",
+     "c21",
+     "c22",
+     "c31",
+     "c23",
+     "c32"
+    ],
+    "costInside": 0.56921,
     "active": false,
     "minutesLeft": 0,
-    "fromLimit": false
+    "fromLimit": false,
+    "hits": 0
    },
    {
     "account": "Work",
@@ -3010,21 +3543,19 @@
     "end": "2026-11-12 18:52",
     "startUtc": "2026-11-12T12:52:00.000Z",
     "endUtc": "2026-11-12T17:52:00.000Z",
-    "cost": 0.083034,
+    "cost": 0.084838,
     "calls": 3,
-    "input": 23,
-    "write5m": 0,
-    "write1h": 2700,
-    "read": 56700,
-    "output": 3750,
-    "thinking": 0,
-    "webSearch": 0,
-    "webFetch": 0,
-    "maxContext": 31509,
-    "tokens": 63173,
+    "tokens": 62950,
+    "callsInside": [
+     "c33",
+     "c24",
+     "c34"
+    ],
+    "costInside": 0.083034,
     "active": true,
     "minutesLeft": 212,
-    "fromLimit": false
+    "fromLimit": false,
+    "hits": 0
    },
    {
     "account": "Club",
@@ -3034,19 +3565,16 @@
     "endUtc": "2026-11-12T18:05:00.000Z",
     "cost": 0.059862000000000005,
     "calls": 2,
-    "input": 31,
-    "write5m": 0,
-    "write1h": 9600,
-    "read": 9000,
-    "output": 2050,
-    "thinking": 0,
-    "webSearch": 0,
-    "webFetch": 0,
-    "maxContext": 9609,
     "tokens": 20681,
+    "callsInside": [
+     "c38",
+     "c39"
+    ],
+    "costInside": 0.059862000000000005,
     "active": true,
     "minutesLeft": 225,
-    "fromLimit": false
+    "fromLimit": false,
+    "hits": 0
    }
   ]
  },
@@ -3063,7 +3591,14 @@
     "thinking": 1200,
     "webSearch": 0,
     "webFetch": 0,
-    "maxContext": 522011
+    "maxContext": 522011,
+    "costs": {
+     "input": 0.0026085000000000006,
+     "cacheWrite": 0.9076000000000003,
+     "cacheRead": 0.17107000000000003,
+     "output": 0.45122000000000007,
+     "webSearch": 0
+    }
    },
    "daily": [
     {
@@ -3079,6 +3614,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 240000,
+     "costs": {
+      "input": 0.0014405000000000002,
+      "cacheWrite": 0.09920000000000001,
+      "cacheRead": 0.0169,
+      "output": 0.0271,
+      "webSearch": 0
+     },
      "cacheWrite": 44000
     },
     {
@@ -3094,6 +3636,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 54010,
+     "costs": {
+      "input": 0.00008,
+      "cacheWrite": 0.21600000000000003,
+      "cacheRead": 0.005,
+      "output": 0.047,
+      "webSearch": 0
+     },
      "cacheWrite": 54000
     },
     {
@@ -3109,6 +3658,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 39207,
+     "costs": {
+      "input": 0.000564,
+      "cacheWrite": 0.2196,
+      "cacheRead": 0.0288,
+      "output": 0.12299999999999998,
+      "webSearch": 0
+     },
      "cacheWrite": 19700
     },
     {
@@ -3124,6 +3680,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 15025,
+     "costs": {
+      "input": 0.00005,
+      "cacheWrite": 0.06,
+      "cacheRead": 0,
+      "output": 0.013,
+      "webSearch": 0
+     },
      "cacheWrite": 15000
     },
     {
@@ -3139,6 +3702,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.00047400000000000003,
+      "cacheWrite": 0.3128000000000001,
+      "cacheRead": 0.12037,
+      "output": 0.24112000000000006,
+      "webSearch": 0
+     },
      "cacheWrite": 46700
     }
    ],
@@ -3156,7 +3726,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 240000
+     "maxContext": 240000,
+     "costs": {
+      "input": 0.0014005,
+      "cacheWrite": 0.019200000000000002,
+      "cacheRead": 0.0169,
+      "output": 0.0091,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-10-30",
@@ -3171,7 +3748,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 20020
+     "maxContext": 20020,
+     "costs": {
+      "input": 0.00004,
+      "cacheWrite": 0.08,
+      "cacheRead": 0,
+      "output": 0.018,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-02",
@@ -3186,7 +3770,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 54010
+     "maxContext": 54010,
+     "costs": {
+      "input": 0.00008,
+      "cacheWrite": 0.21600000000000003,
+      "cacheRead": 0.005,
+      "output": 0.047,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-09",
@@ -3201,7 +3792,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 39207
+     "maxContext": 39207,
+     "costs": {
+      "input": 0.000164,
+      "cacheWrite": 0.0596,
+      "cacheRead": 0.0208,
+      "output": 0.063,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-09",
@@ -3216,7 +3814,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 30050
+     "maxContext": 30050,
+     "costs": {
+      "input": 0.0004,
+      "cacheWrite": 0.16,
+      "cacheRead": 0.008,
+      "output": 0.06,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-11",
@@ -3231,7 +3836,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 15025
+     "maxContext": 15025,
+     "costs": {
+      "input": 0.00005,
+      "cacheWrite": 0.06,
+      "cacheRead": 0,
+      "output": 0.013,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-12",
@@ -3246,7 +3858,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 300
+     "maxContext": 300,
+     "costs": {
+      "input": 0.00003,
+      "cacheWrite": 0,
+      "cacheRead": 0,
+      "output": 0.00002,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-12",
@@ -3261,7 +3880,14 @@
      "thinking": 1200,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 522011
+     "maxContext": 522011,
+     "costs": {
+      "input": 0.000312,
+      "cacheWrite": 0.252,
+      "cacheRead": 0.115,
+      "output": 0.1826,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-12",
@@ -3276,7 +3902,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 16010
+     "maxContext": 16010,
+     "costs": {
+      "input": 0.000132,
+      "cacheWrite": 0.06080000000000001,
+      "cacheRead": 0.00537,
+      "output": 0.058499999999999996,
+      "webSearch": 0
+     }
     }
    ],
    "weekly": [
@@ -3293,6 +3926,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 240000,
+     "costs": {
+      "input": 0.0014405000000000002,
+      "cacheWrite": 0.09920000000000001,
+      "cacheRead": 0.0169,
+      "output": 0.0271,
+      "webSearch": 0
+     },
      "cacheWrite": 44000
     },
     {
@@ -3308,6 +3948,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 54010,
+     "costs": {
+      "input": 0.00008,
+      "cacheWrite": 0.21600000000000003,
+      "cacheRead": 0.005,
+      "output": 0.047,
+      "webSearch": 0
+     },
      "cacheWrite": 54000
     },
     {
@@ -3323,6 +3970,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.0010880000000000002,
+      "cacheWrite": 0.5924,
+      "cacheRead": 0.14917,
+      "output": 0.37712,
+      "webSearch": 0
+     },
      "cacheWrite": 81400
     }
    ],
@@ -3340,6 +3994,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 240000,
+     "costs": {
+      "input": 0.0014405000000000002,
+      "cacheWrite": 0.09920000000000001,
+      "cacheRead": 0.0169,
+      "output": 0.0271,
+      "webSearch": 0
+     },
      "cacheWrite": 44000
     },
     {
@@ -3355,6 +4016,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.001168,
+      "cacheWrite": 0.8084000000000001,
+      "cacheRead": 0.15417,
+      "output": 0.42412000000000005,
+      "webSearch": 0
+     },
      "cacheWrite": 135400
     }
    ],
@@ -3372,8 +4040,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.000476,
+      "cacheWrite": 0.31160000000000004,
+      "cacheRead": 0.1358,
+      "output": 0.24559999999999998,
+      "webSearch": 0
+     },
      "share": 0.4525133303556252,
-     "avgContext": 102902.71428571429
+     "avgContext": 102902.71428571429,
+     "sessions": 2
     },
     {
      "model": "claude-sonnet-5-5",
@@ -3388,8 +4064,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 54010,
+     "costs": {
+      "input": 0.000302,
+      "cacheWrite": 0.41680000000000006,
+      "cacheRead": 0.01037,
+      "output": 0.1365,
+      "webSearch": 0
+     },
      "share": 0.368008190546353,
-     "avgContext": 23116.777777777777
+     "avgContext": 23116.777777777777,
+     "sessions": 4
     },
     {
      "model": "claude-opus-5-5-fast",
@@ -3404,8 +4088,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 30050,
+     "costs": {
+      "input": 0.0004,
+      "cacheWrite": 0.16,
+      "cacheRead": 0.008,
+      "output": 0.06,
+      "webSearch": 0
+     },
      "share": 0.14903766626851514,
-     "avgContext": 30050
+     "avgContext": 30050,
+     "sessions": 1
     },
     {
      "model": "claude-haiku-5-5",
@@ -3420,8 +4112,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 240000,
+     "costs": {
+      "input": 0.0014305000000000001,
+      "cacheWrite": 0.019200000000000002,
+      "cacheRead": 0.0169,
+      "output": 0.00912,
+      "webSearch": 0
+     },
      "share": 0.030440812829506857,
-     "avgContext": 110075.25
+     "avgContext": 110075.25,
+     "sessions": 2
     }
    ],
    "machines": [
@@ -3438,8 +4138,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.000986,
+      "cacheWrite": 0.6876000000000001,
+      "cacheRead": 0.1488,
+      "output": 0.35262,
+      "webSearch": 0
+     },
      "share": 0.7765136474848101,
      "avgContext": 77700.81818181818,
+     "sessions": 4,
      "accounts": [
       {
        "account": "Work",
@@ -3454,8 +4162,16 @@
        "webSearch": 0,
        "webFetch": 0,
        "maxContext": 522011,
+       "costs": {
+        "input": 0.000986,
+        "cacheWrite": 0.6876000000000001,
+        "cacheRead": 0.1488,
+        "output": 0.35262,
+        "webSearch": 0
+       },
        "share": 1,
-       "avgContext": 77700.81818181818
+       "avgContext": 77700.81818181818,
+       "sessions": 4
       }
      ]
     },
@@ -3472,8 +4188,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 240000,
+     "costs": {
+      "input": 0.0016225,
+      "cacheWrite": 0.22,
+      "cacheRead": 0.022269999999999998,
+      "output": 0.0986,
+      "webSearch": 0
+     },
      "share": 0.2234863525151901,
      "avgContext": 54401.2,
+     "sessions": 3,
      "accounts": [
       {
        "account": "Work",
@@ -3488,8 +4212,16 @@
        "webSearch": 0,
        "webFetch": 0,
        "maxContext": 240000,
+       "costs": {
+        "input": 0.0016225,
+        "cacheWrite": 0.22,
+        "cacheRead": 0.022269999999999998,
+        "output": 0.0986,
+        "webSearch": 0
+       },
        "share": 1,
-       "avgContext": 54401.2
+       "avgContext": 54401.2,
+       "sessions": 3
       }
      ]
     }
@@ -3508,8 +4240,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.0026085000000000006,
+      "cacheWrite": 0.9076000000000003,
+      "cacheRead": 0.17107000000000003,
+      "output": 0.45122000000000007,
+      "webSearch": 0
+     },
      "share": 1,
-     "avgContext": 66605.76190476191
+     "avgContext": 66605.76190476191,
+     "sessions": 7
     }
    ],
    "accountsByMachine": [
@@ -3526,7 +4266,14 @@
      "thinking": 1200,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 522011
+     "maxContext": 522011,
+     "costs": {
+      "input": 0.000986,
+      "cacheWrite": 0.6876000000000001,
+      "cacheRead": 0.1488,
+      "output": 0.35262,
+      "webSearch": 0
+     }
     },
     {
      "machine": "laptop",
@@ -3541,7 +4288,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 240000
+     "maxContext": 240000,
+     "costs": {
+      "input": 0.0016225,
+      "cacheWrite": 0.22,
+      "cacheRead": 0.022269999999999998,
+      "output": 0.0986,
+      "webSearch": 0
+     }
     }
    ],
    "projects": [
@@ -3558,8 +4312,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.000422,
+      "cacheWrite": 0.4680000000000001,
+      "cacheRead": 0.12,
+      "output": 0.22962,
+      "webSearch": 0
+     },
      "share": 0.5337962810404057,
-     "avgContext": 101559.71428571429
+     "avgContext": 101559.71428571429,
+     "sessions": 3
     },
     {
      "project": "web",
@@ -3574,8 +4336,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 240000,
+     "costs": {
+      "input": 0.0021865,
+      "cacheWrite": 0.43960000000000005,
+      "cacheRead": 0.051070000000000004,
+      "output": 0.22160000000000007,
+      "webSearch": 0
+     },
      "share": 0.46620371895959445,
-     "avgContext": 49128.78571428572
+     "avgContext": 49128.78571428572,
+     "sessions": 4
     }
    ],
    "sessions": [
@@ -3594,6 +4364,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.000312,
+      "cacheWrite": 0.252,
+      "cacheRead": 0.115,
+      "output": 0.1826,
+      "webSearch": 0
+     },
      "avgContext": 151644.5,
      "first": "2026-11-12T08:05:00.000Z",
      "last": "2026-11-12T12:55:00.000Z",
@@ -3614,6 +4391,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 39207,
+     "costs": {
+      "input": 0.000564,
+      "cacheWrite": 0.2196,
+      "cacheRead": 0.0288,
+      "output": 0.12299999999999998,
+      "webSearch": 0
+     },
      "avgContext": 35947.75,
      "first": "2026-11-09T13:00:00.000Z",
      "last": "2026-11-09T14:00:00.000Z",
@@ -3634,6 +4418,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 54010,
+     "costs": {
+      "input": 0.00008,
+      "cacheWrite": 0.21600000000000003,
+      "cacheRead": 0.005,
+      "output": 0.047,
+      "webSearch": 0
+     },
      "avgContext": 52020,
      "first": "2026-11-02T11:45:00.000Z",
      "last": "2026-11-02T12:10:00.000Z",
@@ -3654,6 +4445,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 240000,
+     "costs": {
+      "input": 0.0014405000000000002,
+      "cacheWrite": 0.09920000000000001,
+      "cacheRead": 0.0169,
+      "output": 0.0271,
+      "webSearch": 0
+     },
      "avgContext": 115005.25,
      "first": "2026-10-30T09:00:00.000Z",
      "last": "2026-10-30T10:00:00.000Z",
@@ -3674,6 +4472,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 14206,
+     "costs": {
+      "input": 0.00011200000000000001,
+      "cacheWrite": 0.0568,
+      "cacheRead": 0.0038699999999999993,
+      "output": 0.041499999999999995,
+      "webSearch": 0
+     },
      "avgContext": 13239,
      "first": "2026-11-12T10:15:00.000Z",
      "last": "2026-11-12T13:40:00.000Z",
@@ -3694,6 +4499,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 16010,
+     "costs": {
+      "input": 0.00007000000000000001,
+      "cacheWrite": 0.064,
+      "cacheRead": 0.0015,
+      "output": 0.03,
+      "webSearch": 0
+     },
      "avgContext": 15517.5,
      "first": "2026-11-11T22:40:00.000Z",
      "last": "2026-11-11T23:10:00.000Z",
@@ -3714,6 +4526,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 300,
+     "costs": {
+      "input": 0.00003,
+      "cacheWrite": 0,
+      "cacheRead": 0,
+      "output": 0.00002,
+      "webSearch": 0
+     },
      "avgContext": 300,
      "first": "2026-11-12T07:52:10.000Z",
      "last": "2026-11-12T07:52:10.000Z",
@@ -3734,8 +4553,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.0026085000000000006,
+      "cacheWrite": 0.9076000000000003,
+      "cacheRead": 0.17107000000000003,
+      "output": 0.45122000000000007,
+      "webSearch": 0
+     },
      "share": 1,
-     "avgContext": 66605.76190476191
+     "avgContext": 66605.76190476191,
+     "sessions": 7
     }
    ],
    "skills": [],
@@ -3794,10 +4621,19 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 30050
+     "maxContext": 30050,
+     "costs": {
+      "input": 0.0004,
+      "cacheWrite": 0.16,
+      "cacheRead": 0.008,
+      "output": 0.06,
+      "webSearch": 0
+     }
     },
     "busiestWeekday": "Thu",
+    "busiestWeekdayCost": 0.674764,
     "busiestHour": 12,
+    "busiestHourCost": 0.376104,
     "limits": {
      "hits": 2,
      "types": [
@@ -3850,14 +4686,31 @@
       "account": "Work",
       "plan": "teamPremium",
       "price": 125,
+      "days": 34,
       "cost": 1.5324984999999998,
-      "multiple": 0.010817636470588234
+      "per30": 1.3522045588235292,
+      "multiple": 0.010817636470588234,
+      "hits": 0
      }
     ],
+    "total": {
+     "days": 34,
+     "cost": 1.5324984999999998,
+     "per30": 1.3522045588235292,
+     "multiples": {
+      "pro": 0.06761022794117647,
+      "max5x": 0.013522045588235292,
+      "max20x": 0.006761022794117646,
+      "teamStandard": 0.05408818235294117,
+      "teamPremium": 0.010817636470588234
+     },
+     "hits": 2
+    },
     "combined": {
      "n": 1,
      "price": 125,
      "cost": 1.5324984999999998,
+     "per30": 1.3522045588235292,
      "multiple": 0.010817636470588234
     },
     "sponsored": []
@@ -3875,7 +4728,14 @@
     "thinking": 0,
     "webSearch": 3,
     "webFetch": 2,
-    "maxContext": 240000
+    "maxContext": 240000,
+    "costs": {
+     "input": 0.038544499999999995,
+     "cacheWrite": 0.33865000000000006,
+     "cacheRead": 0.02497,
+     "output": 0.18125000000000002,
+     "webSearch": 0.03
+    }
    },
    "daily": [
     {
@@ -3891,6 +4751,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 240000,
+     "costs": {
+      "input": 0.0014405000000000002,
+      "cacheWrite": 0.09920000000000001,
+      "cacheRead": 0.0169,
+      "output": 0.0271,
+      "webSearch": 0
+     },
      "cacheWrite": 44000
     },
     {
@@ -3906,6 +4773,13 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 18000,
+     "costs": {
+      "input": 0.03686,
+      "cacheWrite": 0.08024999999999999,
+      "cacheRead": 0.0018,
+      "output": 0.06215,
+      "webSearch": 0.03
+     },
      "cacheWrite": 12000
     },
     {
@@ -3921,6 +4795,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 15025,
+     "costs": {
+      "input": 0.00005,
+      "cacheWrite": 0.06,
+      "cacheRead": 0,
+      "output": 0.013,
+      "webSearch": 0
+     },
      "cacheWrite": 15000
     },
     {
@@ -3936,6 +4817,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 16010,
+     "costs": {
+      "input": 0.000194,
+      "cacheWrite": 0.0992,
+      "cacheRead": 0.0062699999999999995,
+      "output": 0.079,
+      "webSearch": 0
+     },
      "cacheWrite": 24800
     }
    ],
@@ -3953,7 +4841,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 240000
+     "maxContext": 240000,
+     "costs": {
+      "input": 0.0014005,
+      "cacheWrite": 0.019200000000000002,
+      "cacheRead": 0.0169,
+      "output": 0.0091,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-10-30",
@@ -3968,7 +4863,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 20020
+     "maxContext": 20020,
+     "costs": {
+      "input": 0.00004,
+      "cacheWrite": 0.08,
+      "cacheRead": 0,
+      "output": 0.018,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-06",
@@ -3983,7 +4885,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 2600
+     "maxContext": 2600,
+     "costs": {
+      "input": 0.00006,
+      "cacheWrite": 0.00025,
+      "cacheRead": 0,
+      "output": 0.00015,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-06",
@@ -3998,7 +4907,14 @@
      "thinking": 0,
      "webSearch": 3,
      "webFetch": 2,
-     "maxContext": 18000
+     "maxContext": 18000,
+     "costs": {
+      "input": 0.0368,
+      "cacheWrite": 0.07999999999999999,
+      "cacheRead": 0.0018,
+      "output": 0.062,
+      "webSearch": 0.03
+     }
     },
     {
      "date": "2026-11-11",
@@ -4013,7 +4929,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 15025
+     "maxContext": 15025,
+     "costs": {
+      "input": 0.00005,
+      "cacheWrite": 0.06,
+      "cacheRead": 0,
+      "output": 0.013,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-12",
@@ -4028,7 +4951,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 16010
+     "maxContext": 16010,
+     "costs": {
+      "input": 0.000194,
+      "cacheWrite": 0.0992,
+      "cacheRead": 0.0062699999999999995,
+      "output": 0.079,
+      "webSearch": 0
+     }
     }
    ],
    "weekly": [
@@ -4045,6 +4975,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 240000,
+     "costs": {
+      "input": 0.0014405000000000002,
+      "cacheWrite": 0.09920000000000001,
+      "cacheRead": 0.0169,
+      "output": 0.0271,
+      "webSearch": 0
+     },
      "cacheWrite": 44000
     },
     {
@@ -4060,6 +4997,13 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 18000,
+     "costs": {
+      "input": 0.03686,
+      "cacheWrite": 0.08024999999999999,
+      "cacheRead": 0.0018,
+      "output": 0.06215,
+      "webSearch": 0.03
+     },
      "cacheWrite": 12000
     },
     {
@@ -4075,6 +5019,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 16010,
+     "costs": {
+      "input": 0.000244,
+      "cacheWrite": 0.1592,
+      "cacheRead": 0.0062699999999999995,
+      "output": 0.09199999999999998,
+      "webSearch": 0
+     },
      "cacheWrite": 39800
     }
    ],
@@ -4092,6 +5043,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 240000,
+     "costs": {
+      "input": 0.0014405000000000002,
+      "cacheWrite": 0.09920000000000001,
+      "cacheRead": 0.0169,
+      "output": 0.0271,
+      "webSearch": 0
+     },
      "cacheWrite": 44000
     },
     {
@@ -4107,6 +5065,13 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 18000,
+     "costs": {
+      "input": 0.037104,
+      "cacheWrite": 0.23945,
+      "cacheRead": 0.008069999999999999,
+      "output": 0.15415,
+      "webSearch": 0.03
+     },
      "cacheWrite": 51800
     }
    ],
@@ -4124,8 +5089,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 20020,
+     "costs": {
+      "input": 0.000284,
+      "cacheWrite": 0.23920000000000002,
+      "cacheRead": 0.0062699999999999995,
+      "output": 0.11,
+      "webSearch": 0
+     },
      "share": 0.5799569459150379,
-     "avgContext": 13626.888888888889
+     "avgContext": 13626.888888888889,
+     "sessions": 4
     },
     {
      "model": "claude-opus-5-5",
@@ -4140,8 +5113,16 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 18000,
+     "costs": {
+      "input": 0.0368,
+      "cacheWrite": 0.07999999999999999,
+      "cacheRead": 0.0018,
+      "output": 0.062,
+      "webSearch": 0.03
+     },
      "share": 0.34332413074682777,
-     "avgContext": 14100
+     "avgContext": 14100,
+     "sessions": 1
     },
     {
      "model": "claude-haiku-5-5",
@@ -4156,8 +5137,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 240000,
+     "costs": {
+      "input": 0.0014605,
+      "cacheWrite": 0.019450000000000002,
+      "cacheRead": 0.0169,
+      "output": 0.009250000000000001,
+      "webSearch": 0
+     },
      "share": 0.07671892333813432,
-     "avgContext": 110650.25
+     "avgContext": 110650.25,
+     "sessions": 2
     }
    ],
    "machines": [
@@ -4174,8 +5163,16 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 240000,
+     "costs": {
+      "input": 0.038544499999999995,
+      "cacheWrite": 0.33865000000000006,
+      "cacheRead": 0.02497,
+      "output": 0.18125000000000002,
+      "webSearch": 0.03
+     },
      "share": 1,
      "avgContext": 39562.86666666667,
+     "sessions": 5,
      "accounts": [
       {
        "account": "Work",
@@ -4190,8 +5187,16 @@
        "webSearch": 0,
        "webFetch": 0,
        "maxContext": 240000,
+       "costs": {
+        "input": 0.0016225,
+        "cacheWrite": 0.22,
+        "cacheRead": 0.022269999999999998,
+        "output": 0.0986,
+        "webSearch": 0
+       },
        "share": 0.5583377960579673,
-       "avgContext": 54401.2
+       "avgContext": 54401.2,
+       "sessions": 3
       },
       {
        "account": "Club",
@@ -4206,8 +5211,16 @@
        "webSearch": 3,
        "webFetch": 2,
        "maxContext": 18000,
+       "costs": {
+        "input": 0.036921999999999996,
+        "cacheWrite": 0.11864999999999999,
+        "cacheRead": 0.0027,
+        "output": 0.08265,
+        "webSearch": 0.03
+       },
        "share": 0.4416622039420326,
-       "avgContext": 9886.2
+       "avgContext": 9886.2,
+       "sessions": 2
       }
      ]
     }
@@ -4226,8 +5239,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 240000,
+     "costs": {
+      "input": 0.0016225,
+      "cacheWrite": 0.22,
+      "cacheRead": 0.022269999999999998,
+      "output": 0.0986,
+      "webSearch": 0
+     },
      "share": 0.5583377960579673,
-     "avgContext": 54401.2
+     "avgContext": 54401.2,
+     "sessions": 3
     },
     {
      "account": "Club",
@@ -4242,8 +5263,16 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 18000,
+     "costs": {
+      "input": 0.036921999999999996,
+      "cacheWrite": 0.11864999999999999,
+      "cacheRead": 0.0027,
+      "output": 0.08265,
+      "webSearch": 0.03
+     },
      "share": 0.4416622039420326,
-     "avgContext": 9886.2
+     "avgContext": 9886.2,
+     "sessions": 2
     }
    ],
    "accountsByMachine": [
@@ -4260,7 +5289,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 240000
+     "maxContext": 240000,
+     "costs": {
+      "input": 0.0016225,
+      "cacheWrite": 0.22,
+      "cacheRead": 0.022269999999999998,
+      "output": 0.0986,
+      "webSearch": 0
+     }
     },
     {
      "machine": "laptop",
@@ -4275,7 +5311,14 @@
      "thinking": 0,
      "webSearch": 3,
      "webFetch": 2,
-     "maxContext": 18000
+     "maxContext": 18000,
+     "costs": {
+      "input": 0.036921999999999996,
+      "cacheWrite": 0.11864999999999999,
+      "cacheRead": 0.0027,
+      "output": 0.08265,
+      "webSearch": 0.03
+     }
     }
    ],
    "projects": [
@@ -4292,8 +5335,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 240000,
+     "costs": {
+      "input": 0.0016225,
+      "cacheWrite": 0.22,
+      "cacheRead": 0.022269999999999998,
+      "output": 0.0986,
+      "webSearch": 0
+     },
      "share": 0.5583377960579673,
-     "avgContext": 54401.2
+     "avgContext": 54401.2,
+     "sessions": 3
     },
     {
      "project": "a-very-long-project-name-for-layout-checks-0123456789",
@@ -4308,8 +5359,16 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 18000,
+     "costs": {
+      "input": 0.03686,
+      "cacheWrite": 0.08024999999999999,
+      "cacheRead": 0.0018,
+      "output": 0.06215,
+      "webSearch": 0.03
+     },
      "share": 0.3440740315072434,
-     "avgContext": 10266.666666666666
+     "avgContext": 10266.666666666666,
+     "sessions": 1
     },
     {
      "project": "api",
@@ -4324,8 +5383,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 9609,
+     "costs": {
+      "input": 0.000062,
+      "cacheWrite": 0.0384,
+      "cacheRead": 0.0009,
+      "output": 0.0205,
+      "webSearch": 0
+     },
      "share": 0.09758817243478919,
-     "avgContext": 9315.5
+     "avgContext": 9315.5,
+     "sessions": 1
     }
    ],
    "sessions": [
@@ -4344,6 +5411,13 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 18000,
+     "costs": {
+      "input": 0.03686,
+      "cacheWrite": 0.08024999999999999,
+      "cacheRead": 0.0018,
+      "output": 0.06215,
+      "webSearch": 0.03
+     },
      "avgContext": 10266.666666666666,
      "first": "2026-11-06T15:00:00.000Z",
      "last": "2026-11-06T15:45:00.000Z",
@@ -4364,6 +5438,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 240000,
+     "costs": {
+      "input": 0.0014405000000000002,
+      "cacheWrite": 0.09920000000000001,
+      "cacheRead": 0.0169,
+      "output": 0.0271,
+      "webSearch": 0
+     },
      "avgContext": 115005.25,
      "first": "2026-10-30T09:00:00.000Z",
      "last": "2026-10-30T10:00:00.000Z",
@@ -4384,6 +5465,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 14206,
+     "costs": {
+      "input": 0.00011200000000000001,
+      "cacheWrite": 0.0568,
+      "cacheRead": 0.0038699999999999993,
+      "output": 0.041499999999999995,
+      "webSearch": 0
+     },
      "avgContext": 13239,
      "first": "2026-11-12T10:15:00.000Z",
      "last": "2026-11-12T13:40:00.000Z",
@@ -4404,6 +5492,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 16010,
+     "costs": {
+      "input": 0.00007000000000000001,
+      "cacheWrite": 0.064,
+      "cacheRead": 0.0015,
+      "output": 0.03,
+      "webSearch": 0
+     },
      "avgContext": 15517.5,
      "first": "2026-11-11T22:40:00.000Z",
      "last": "2026-11-11T23:10:00.000Z",
@@ -4424,6 +5519,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 9609,
+     "costs": {
+      "input": 0.000062,
+      "cacheWrite": 0.0384,
+      "cacheRead": 0.0009,
+      "output": 0.0205,
+      "webSearch": 0
+     },
      "avgContext": 9315.5,
      "first": "2026-11-12T13:05:00.000Z",
      "last": "2026-11-12T13:30:00.000Z",
@@ -4444,8 +5546,16 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 240000,
+     "costs": {
+      "input": 0.038544499999999995,
+      "cacheWrite": 0.33865000000000006,
+      "cacheRead": 0.02497,
+      "output": 0.18125000000000002,
+      "webSearch": 0.03
+     },
      "share": 1,
-     "avgContext": 39562.86666666667
+     "avgContext": 39562.86666666667,
+     "sessions": 5
     }
    ],
    "skills": [],
@@ -4504,10 +5614,19 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 0
+     "maxContext": 0,
+     "costs": {
+      "input": 0,
+      "cacheWrite": 0,
+      "cacheRead": 0,
+      "output": 0,
+      "webSearch": 0
+     }
     },
     "busiestWeekday": "Fri",
+    "busiestWeekdayCost": 0.35570050000000003,
     "busiestHour": 16,
+    "busiestHourCost": 0.21106,
     "limits": {
      "hits": 2,
      "types": [
@@ -4560,21 +5679,41 @@
       "account": "Work",
       "plan": "teamPremium",
       "price": 125,
+      "days": 34,
       "cost": 0.34249250000000003,
-      "multiple": 0.002417594117647059
+      "per30": 0.3021992647058824,
+      "multiple": 0.002417594117647059,
+      "hits": 0
      },
      {
       "account": "Club",
       "plan": "free",
       "price": null,
+      "days": 34,
       "cost": 0.270922,
-      "multiple": null
+      "per30": 0.23904882352941179,
+      "multiple": null,
+      "hits": 1
      }
     ],
+    "total": {
+     "days": 34,
+     "cost": 0.6134145000000001,
+     "per30": 0.5412480882352942,
+     "multiples": {
+      "pro": 0.02706240441176471,
+      "max5x": 0.005412480882352942,
+      "max20x": 0.002706240441176471,
+      "teamStandard": 0.02164992352941177,
+      "teamPremium": 0.004329984705882354
+     },
+     "hits": 2
+    },
     "combined": {
      "n": 1,
      "price": 125,
      "cost": 0.34249250000000003,
+     "per30": 0.3021992647058824,
      "multiple": 0.002417594117647059
     },
     "sponsored": [
@@ -4594,7 +5733,14 @@
     "thinking": 1200,
     "webSearch": 3,
     "webFetch": 2,
-    "maxContext": 522011
+    "maxContext": 522011,
+    "costs": {
+     "input": 0.03827800000000001,
+     "cacheWrite": 1.31105,
+     "cacheRead": 0.17387000000000002,
+     "output": 0.7007700000000001,
+     "webSearch": 0.03
+    }
    },
    "daily": [
     {
@@ -4610,6 +5756,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 54010,
+     "costs": {
+      "input": 0.000268,
+      "cacheWrite": 0.6000000000000001,
+      "cacheRead": 0.022000000000000002,
+      "output": 0.241,
+      "webSearch": 0
+     },
      "cacheWrite": 102000
     },
     {
@@ -4625,6 +5778,13 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 18000,
+     "costs": {
+      "input": 0.03686,
+      "cacheWrite": 0.08024999999999999,
+      "cacheRead": 0.0018,
+      "output": 0.06215,
+      "webSearch": 0.03
+     },
      "cacheWrite": 12000
     },
     {
@@ -4640,6 +5800,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 39207,
+     "costs": {
+      "input": 0.000564,
+      "cacheWrite": 0.2196,
+      "cacheRead": 0.0288,
+      "output": 0.12299999999999998,
+      "webSearch": 0
+     },
      "cacheWrite": 19700
     },
     {
@@ -4655,6 +5822,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 15025,
+     "costs": {
+      "input": 0.00005,
+      "cacheWrite": 0.06,
+      "cacheRead": 0,
+      "output": 0.013,
+      "webSearch": 0
+     },
      "cacheWrite": 15000
     },
     {
@@ -4670,6 +5844,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.000536,
+      "cacheWrite": 0.35120000000000007,
+      "cacheRead": 0.12127,
+      "output": 0.2616200000000001,
+      "webSearch": 0
+     },
      "cacheWrite": 56300
     }
    ],
@@ -4687,7 +5868,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 48012
+     "maxContext": 48012,
+     "costs": {
+      "input": 0.00018800000000000002,
+      "cacheWrite": 0.384,
+      "cacheRead": 0.017,
+      "output": 0.194,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-02",
@@ -4702,7 +5890,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 54010
+     "maxContext": 54010,
+     "costs": {
+      "input": 0.00008,
+      "cacheWrite": 0.21600000000000003,
+      "cacheRead": 0.005,
+      "output": 0.047,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-06",
@@ -4717,7 +5912,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 2600
+     "maxContext": 2600,
+     "costs": {
+      "input": 0.00006,
+      "cacheWrite": 0.00025,
+      "cacheRead": 0,
+      "output": 0.00015,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-06",
@@ -4732,7 +5934,14 @@
      "thinking": 0,
      "webSearch": 3,
      "webFetch": 2,
-     "maxContext": 18000
+     "maxContext": 18000,
+     "costs": {
+      "input": 0.0368,
+      "cacheWrite": 0.07999999999999999,
+      "cacheRead": 0.0018,
+      "output": 0.062,
+      "webSearch": 0.03
+     }
     },
     {
      "date": "2026-11-09",
@@ -4747,7 +5956,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 39207
+     "maxContext": 39207,
+     "costs": {
+      "input": 0.000164,
+      "cacheWrite": 0.0596,
+      "cacheRead": 0.0208,
+      "output": 0.063,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-09",
@@ -4762,7 +5978,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 30050
+     "maxContext": 30050,
+     "costs": {
+      "input": 0.0004,
+      "cacheWrite": 0.16,
+      "cacheRead": 0.008,
+      "output": 0.06,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-11",
@@ -4777,7 +6000,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 15025
+     "maxContext": 15025,
+     "costs": {
+      "input": 0.00005,
+      "cacheWrite": 0.06,
+      "cacheRead": 0,
+      "output": 0.013,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-12",
@@ -4792,7 +6022,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 300
+     "maxContext": 300,
+     "costs": {
+      "input": 0.00003,
+      "cacheWrite": 0,
+      "cacheRead": 0,
+      "output": 0.00002,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-12",
@@ -4807,7 +6044,14 @@
      "thinking": 1200,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 522011
+     "maxContext": 522011,
+     "costs": {
+      "input": 0.000312,
+      "cacheWrite": 0.252,
+      "cacheRead": 0.115,
+      "output": 0.1826,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-12",
@@ -4822,7 +6066,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 16010
+     "maxContext": 16010,
+     "costs": {
+      "input": 0.000194,
+      "cacheWrite": 0.0992,
+      "cacheRead": 0.0062699999999999995,
+      "output": 0.079,
+      "webSearch": 0
+     }
     }
    ],
    "weekly": [
@@ -4839,6 +6090,13 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 54010,
+     "costs": {
+      "input": 0.037128,
+      "cacheWrite": 0.68025,
+      "cacheRead": 0.0238,
+      "output": 0.30315,
+      "webSearch": 0.03
+     },
      "cacheWrite": 114000
     },
     {
@@ -4854,6 +6112,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.0011500000000000002,
+      "cacheWrite": 0.6308,
+      "cacheRead": 0.15007,
+      "output": 0.39762000000000003,
+      "webSearch": 0
+     },
      "cacheWrite": 91000
     }
    ],
@@ -4871,6 +6136,13 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.03827800000000001,
+      "cacheWrite": 1.31105,
+      "cacheRead": 0.17387000000000002,
+      "output": 0.7007700000000001,
+      "webSearch": 0.03
+     },
      "cacheWrite": 205000
     }
    ],
@@ -4888,8 +6160,16 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.03746400000000001,
+      "cacheWrite": 0.7756000000000001,
+      "cacheRead": 0.15460000000000002,
+      "output": 0.5016,
+      "webSearch": 0.03
+     },
      "share": 0.6651664974835488,
-     "avgContext": 73463.83333333333
+     "avgContext": 73463.83333333333,
+     "sessions": 4
     },
     {
      "model": "claude-sonnet-5-5",
@@ -4904,8 +6184,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 54010,
+     "costs": {
+      "input": 0.000324,
+      "cacheWrite": 0.37520000000000003,
+      "cacheRead": 0.01127,
+      "output": 0.139,
+      "webSearch": 0
+     },
      "share": 0.23327482910138914,
-     "avgContext": 20666.2
+     "avgContext": 20666.2,
+     "sessions": 4
     },
     {
      "model": "claude-opus-5-5-fast",
@@ -4920,8 +6208,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 30050,
+     "costs": {
+      "input": 0.0004,
+      "cacheWrite": 0.16,
+      "cacheRead": 0.008,
+      "output": 0.06,
+      "webSearch": 0
+     },
      "share": 0.10133240578393302,
-     "avgContext": 30050
+     "avgContext": 30050,
+     "sessions": 1
     },
     {
      "model": "claude-haiku-5-5",
@@ -4936,8 +6232,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 2600,
+     "costs": {
+      "input": 0.00009,
+      "cacheWrite": 0.00025,
+      "cacheRead": 0,
+      "output": 0.00016999999999999999,
+      "webSearch": 0
+     },
      "share": 0.0002262676311287471,
-     "avgContext": 1450
+     "avgContext": 1450,
+     "sessions": 2
     }
    ],
    "machines": [
@@ -4954,8 +6258,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.0011740000000000001,
+      "cacheWrite": 1.0716000000000003,
+      "cacheRead": 0.1658,
+      "output": 0.5466200000000001,
+      "webSearch": 0
+     },
      "share": 0.7920227793828482,
      "avgContext": 70554,
+     "sessions": 4,
      "accounts": [
       {
        "account": "Work",
@@ -4970,8 +6282,16 @@
        "webSearch": 0,
        "webFetch": 0,
        "maxContext": 522011,
+       "costs": {
+        "input": 0.000986,
+        "cacheWrite": 0.6876000000000001,
+        "cacheRead": 0.1488,
+        "output": 0.35262,
+        "webSearch": 0
+       },
        "share": 0.6665975798708712,
-       "avgContext": 77700.81818181818
+       "avgContext": 77700.81818181818,
+       "sessions": 4
       },
       {
        "account": "Personal",
@@ -4986,8 +6306,16 @@
        "webSearch": 0,
        "webFetch": 0,
        "maxContext": 48012,
+       "costs": {
+        "input": 0.00018800000000000002,
+        "cacheWrite": 0.384,
+        "cacheRead": 0.017,
+        "output": 0.194,
+        "webSearch": 0
+       },
        "share": 0.3334024201291288,
-       "avgContext": 44349
+       "avgContext": 44349,
+       "sessions": 1
       }
      ]
     },
@@ -5004,8 +6332,16 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 18000,
+     "costs": {
+      "input": 0.037104,
+      "cacheWrite": 0.23945,
+      "cacheRead": 0.008069999999999999,
+      "output": 0.15415,
+      "webSearch": 0.03
+     },
      "share": 0.20797722061715151,
      "avgContext": 12129.272727272728,
+     "sessions": 4,
      "accounts": [
       {
        "account": "Club",
@@ -5020,8 +6356,16 @@
        "webSearch": 3,
        "webFetch": 2,
        "maxContext": 18000,
+       "costs": {
+        "input": 0.036921999999999996,
+        "cacheWrite": 0.11864999999999999,
+        "cacheRead": 0.0027,
+        "output": 0.08265,
+        "webSearch": 0.03
+       },
        "share": 0.5779373429413748,
-       "avgContext": 9886.2
+       "avgContext": 9886.2,
+       "sessions": 2
       },
       {
        "account": "Work",
@@ -5036,8 +6380,16 @@
        "webSearch": 0,
        "webFetch": 0,
        "maxContext": 16010,
+       "costs": {
+        "input": 0.000182,
+        "cacheWrite": 0.1208,
+        "cacheRead": 0.00537,
+        "output": 0.0715,
+        "webSearch": 0
+       },
        "share": 0.4220626570586252,
-       "avgContext": 13998.5
+       "avgContext": 13998.5,
+       "sessions": 2
       }
      ]
     }
@@ -5056,8 +6408,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.001168,
+      "cacheWrite": 0.8084000000000001,
+      "cacheRead": 0.15417,
+      "output": 0.42412000000000005,
+      "webSearch": 0
+     },
      "share": 0.6157398862805502,
-     "avgContext": 55217.64705882353
+     "avgContext": 55217.64705882353,
+     "sessions": 6
     },
     {
      "account": "Personal",
@@ -5072,8 +6432,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 48012,
+     "costs": {
+      "input": 0.00018800000000000002,
+      "cacheWrite": 0.384,
+      "cacheRead": 0.017,
+      "output": 0.194,
+      "webSearch": 0
+     },
      "share": 0.2640623114436407,
-     "avgContext": 44349
+     "avgContext": 44349,
+     "sessions": 1
     },
     {
      "account": "Club",
@@ -5088,8 +6456,16 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 18000,
+     "costs": {
+      "input": 0.036921999999999996,
+      "cacheWrite": 0.11864999999999999,
+      "cacheRead": 0.0027,
+      "output": 0.08265,
+      "webSearch": 0.03
+     },
      "share": 0.12019780227580866,
-     "avgContext": 9886.2
+     "avgContext": 9886.2,
+     "sessions": 2
     }
    ],
    "accountsByMachine": [
@@ -5106,7 +6482,14 @@
      "thinking": 1200,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 522011
+     "maxContext": 522011,
+     "costs": {
+      "input": 0.000986,
+      "cacheWrite": 0.6876000000000001,
+      "cacheRead": 0.1488,
+      "output": 0.35262,
+      "webSearch": 0
+     }
     },
     {
      "machine": "desk",
@@ -5121,7 +6504,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 48012
+     "maxContext": 48012,
+     "costs": {
+      "input": 0.00018800000000000002,
+      "cacheWrite": 0.384,
+      "cacheRead": 0.017,
+      "output": 0.194,
+      "webSearch": 0
+     }
     },
     {
      "machine": "laptop",
@@ -5136,7 +6526,14 @@
      "thinking": 0,
      "webSearch": 3,
      "webFetch": 2,
-     "maxContext": 18000
+     "maxContext": 18000,
+     "costs": {
+      "input": 0.036921999999999996,
+      "cacheWrite": 0.11864999999999999,
+      "cacheRead": 0.0027,
+      "output": 0.08265,
+      "webSearch": 0.03
+     }
     },
     {
      "machine": "laptop",
@@ -5151,7 +6548,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 16010
+     "maxContext": 16010,
+     "costs": {
+      "input": 0.000182,
+      "cacheWrite": 0.1208,
+      "cacheRead": 0.00537,
+      "output": 0.0715,
+      "webSearch": 0
+     }
     }
    ],
    "projects": [
@@ -5168,8 +6572,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.0006720000000000001,
+      "cacheWrite": 0.8904000000000001,
+      "cacheRead": 0.13790000000000002,
+      "output": 0.44412,
+      "webSearch": 0
+     },
      "share": 0.6535549750484477,
-     "avgContext": 71883
+     "avgContext": 71883,
+     "sessions": 4
     },
     {
      "project": "web",
@@ -5184,8 +6596,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 39207,
+     "costs": {
+      "input": 0.0007460000000000001,
+      "cacheWrite": 0.3404,
+      "cacheRead": 0.034170000000000006,
+      "output": 0.1945,
+      "webSearch": 0
+     },
      "share": 0.2528057186259964,
-     "avgContext": 22778.2
+     "avgContext": 22778.2,
+     "sessions": 3
     },
     {
      "project": "a-very-long-project-name-for-layout-checks-0123456789",
@@ -5200,8 +6620,16 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 18000,
+     "costs": {
+      "input": 0.03686,
+      "cacheWrite": 0.08024999999999999,
+      "cacheRead": 0.0018,
+      "output": 0.06215,
+      "webSearch": 0.03
+     },
      "share": 0.0936393063255556,
-     "avgContext": 10266.666666666666
+     "avgContext": 10266.666666666666,
+     "sessions": 1
     }
    ],
    "sessions": [
@@ -5220,6 +6648,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 54010,
+     "costs": {
+      "input": 0.000268,
+      "cacheWrite": 0.6000000000000001,
+      "cacheRead": 0.022000000000000002,
+      "output": 0.241,
+      "webSearch": 0
+     },
      "avgContext": 47417.4,
      "first": "2026-11-02T08:40:00.000Z",
      "last": "2026-11-02T12:10:00.000Z",
@@ -5240,6 +6675,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.000312,
+      "cacheWrite": 0.252,
+      "cacheRead": 0.115,
+      "output": 0.1826,
+      "webSearch": 0
+     },
      "avgContext": 151644.5,
      "first": "2026-11-12T08:05:00.000Z",
      "last": "2026-11-12T12:55:00.000Z",
@@ -5260,6 +6702,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 39207,
+     "costs": {
+      "input": 0.000564,
+      "cacheWrite": 0.2196,
+      "cacheRead": 0.0288,
+      "output": 0.12299999999999998,
+      "webSearch": 0
+     },
      "avgContext": 35947.75,
      "first": "2026-11-09T13:00:00.000Z",
      "last": "2026-11-09T14:00:00.000Z",
@@ -5280,6 +6729,13 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 18000,
+     "costs": {
+      "input": 0.03686,
+      "cacheWrite": 0.08024999999999999,
+      "cacheRead": 0.0018,
+      "output": 0.06215,
+      "webSearch": 0.03
+     },
      "avgContext": 10266.666666666666,
      "first": "2026-11-06T15:00:00.000Z",
      "last": "2026-11-06T15:45:00.000Z",
@@ -5300,6 +6756,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 14206,
+     "costs": {
+      "input": 0.00011200000000000001,
+      "cacheWrite": 0.0568,
+      "cacheRead": 0.0038699999999999993,
+      "output": 0.041499999999999995,
+      "webSearch": 0
+     },
      "avgContext": 13239,
      "first": "2026-11-12T10:15:00.000Z",
      "last": "2026-11-12T13:40:00.000Z",
@@ -5320,6 +6783,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 16010,
+     "costs": {
+      "input": 0.00007000000000000001,
+      "cacheWrite": 0.064,
+      "cacheRead": 0.0015,
+      "output": 0.03,
+      "webSearch": 0
+     },
      "avgContext": 15517.5,
      "first": "2026-11-11T22:40:00.000Z",
      "last": "2026-11-11T23:10:00.000Z",
@@ -5340,6 +6810,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 9609,
+     "costs": {
+      "input": 0.000062,
+      "cacheWrite": 0.0384,
+      "cacheRead": 0.0009,
+      "output": 0.0205,
+      "webSearch": 0
+     },
      "avgContext": 9315.5,
      "first": "2026-11-12T13:05:00.000Z",
      "last": "2026-11-12T13:30:00.000Z",
@@ -5360,6 +6837,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 300,
+     "costs": {
+      "input": 0.00003,
+      "cacheWrite": 0,
+      "cacheRead": 0,
+      "output": 0.00002,
+      "webSearch": 0
+     },
      "avgContext": 300,
      "first": "2026-11-12T07:52:10.000Z",
      "last": "2026-11-12T07:52:10.000Z",
@@ -5380,8 +6864,16 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.03827800000000001,
+      "cacheWrite": 1.31105,
+      "cacheRead": 0.17387000000000002,
+      "output": 0.7007700000000001,
+      "webSearch": 0.03
+     },
      "share": 1,
-     "avgContext": 44847.12
+     "avgContext": 44847.12,
+     "sessions": 8
     }
    ],
    "skills": [],
@@ -5440,10 +6932,19 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 30050
+     "maxContext": 30050,
+     "costs": {
+      "input": 0.0004,
+      "cacheWrite": 0.16,
+      "cacheRead": 0.008,
+      "output": 0.06,
+      "webSearch": 0
+     }
     },
     "busiestWeekday": "Mon",
+    "busiestWeekdayCost": 1.235232,
     "busiestHour": 9,
+    "busiestHourCost": 0.65224,
     "limits": {
      "hits": 2,
      "types": [
@@ -5482,28 +6983,51 @@
       "account": "Personal",
       "plan": "max5x",
       "price": 100,
+      "days": 12,
       "cost": 0.595188,
-      "multiple": 0.014879700000000003
+      "per30": 1.4879700000000002,
+      "multiple": 0.014879700000000003,
+      "hits": 1
      },
      {
       "account": "Work",
       "plan": "teamPremium",
       "price": 125,
+      "days": 12,
       "cost": 1.3878579999999998,
-      "multiple": 0.027757159999999996
+      "per30": 3.4696449999999994,
+      "multiple": 0.027757159999999996,
+      "hits": 0
      },
      {
       "account": "Club",
       "plan": "free",
       "price": null,
+      "days": 12,
       "cost": 0.270922,
-      "multiple": null
+      "per30": 0.677305,
+      "multiple": null,
+      "hits": 1
      }
     ],
+    "total": {
+     "days": 12,
+     "cost": 2.253968000000001,
+     "per30": 5.634920000000002,
+     "multiples": {
+      "pro": 0.2817460000000001,
+      "max5x": 0.056349200000000016,
+      "max20x": 0.028174600000000008,
+      "teamStandard": 0.22539680000000006,
+      "teamPremium": 0.04507936000000001
+     },
+     "hits": 2
+    },
     "combined": {
      "n": 2,
      "price": 225,
      "cost": 1.9830459999999999,
+     "per30": 4.957615,
      "multiple": 0.022033844444444443
     },
     "sponsored": [
@@ -5523,7 +7047,14 @@
     "thinking": 1200,
     "webSearch": 3,
     "webFetch": 2,
-    "maxContext": 522011
+    "maxContext": 522011,
+    "costs": {
+     "input": 0.03801000000000001,
+     "cacheWrite": 0.7110500000000001,
+     "cacheRead": 0.15187000000000003,
+     "output": 0.45977000000000007,
+     "webSearch": 0.03
+    }
    },
    "daily": [
     {
@@ -5539,6 +7070,13 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 18000,
+     "costs": {
+      "input": 0.03686,
+      "cacheWrite": 0.08024999999999999,
+      "cacheRead": 0.0018,
+      "output": 0.06215,
+      "webSearch": 0.03
+     },
      "cacheWrite": 12000
     },
     {
@@ -5554,6 +7092,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 39207,
+     "costs": {
+      "input": 0.000564,
+      "cacheWrite": 0.2196,
+      "cacheRead": 0.0288,
+      "output": 0.12299999999999998,
+      "webSearch": 0
+     },
      "cacheWrite": 19700
     },
     {
@@ -5569,6 +7114,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 15025,
+     "costs": {
+      "input": 0.00005,
+      "cacheWrite": 0.06,
+      "cacheRead": 0,
+      "output": 0.013,
+      "webSearch": 0
+     },
      "cacheWrite": 15000
     },
     {
@@ -5584,6 +7136,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.000536,
+      "cacheWrite": 0.35120000000000007,
+      "cacheRead": 0.12127,
+      "output": 0.2616200000000001,
+      "webSearch": 0
+     },
      "cacheWrite": 56300
     }
    ],
@@ -5601,7 +7160,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 2600
+     "maxContext": 2600,
+     "costs": {
+      "input": 0.00006,
+      "cacheWrite": 0.00025,
+      "cacheRead": 0,
+      "output": 0.00015,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-06",
@@ -5616,7 +7182,14 @@
      "thinking": 0,
      "webSearch": 3,
      "webFetch": 2,
-     "maxContext": 18000
+     "maxContext": 18000,
+     "costs": {
+      "input": 0.0368,
+      "cacheWrite": 0.07999999999999999,
+      "cacheRead": 0.0018,
+      "output": 0.062,
+      "webSearch": 0.03
+     }
     },
     {
      "date": "2026-11-09",
@@ -5631,7 +7204,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 39207
+     "maxContext": 39207,
+     "costs": {
+      "input": 0.000164,
+      "cacheWrite": 0.0596,
+      "cacheRead": 0.0208,
+      "output": 0.063,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-09",
@@ -5646,7 +7226,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 30050
+     "maxContext": 30050,
+     "costs": {
+      "input": 0.0004,
+      "cacheWrite": 0.16,
+      "cacheRead": 0.008,
+      "output": 0.06,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-11",
@@ -5661,7 +7248,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 15025
+     "maxContext": 15025,
+     "costs": {
+      "input": 0.00005,
+      "cacheWrite": 0.06,
+      "cacheRead": 0,
+      "output": 0.013,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-12",
@@ -5676,7 +7270,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 300
+     "maxContext": 300,
+     "costs": {
+      "input": 0.00003,
+      "cacheWrite": 0,
+      "cacheRead": 0,
+      "output": 0.00002,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-12",
@@ -5691,7 +7292,14 @@
      "thinking": 1200,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 522011
+     "maxContext": 522011,
+     "costs": {
+      "input": 0.000312,
+      "cacheWrite": 0.252,
+      "cacheRead": 0.115,
+      "output": 0.1826,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-12",
@@ -5706,7 +7314,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 16010
+     "maxContext": 16010,
+     "costs": {
+      "input": 0.000194,
+      "cacheWrite": 0.0992,
+      "cacheRead": 0.0062699999999999995,
+      "output": 0.079,
+      "webSearch": 0
+     }
     }
    ],
    "weekly": [
@@ -5723,6 +7338,13 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 18000,
+     "costs": {
+      "input": 0.03686,
+      "cacheWrite": 0.08024999999999999,
+      "cacheRead": 0.0018,
+      "output": 0.06215,
+      "webSearch": 0.03
+     },
      "cacheWrite": 12000
     },
     {
@@ -5738,6 +7360,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.0011500000000000002,
+      "cacheWrite": 0.6308,
+      "cacheRead": 0.15007,
+      "output": 0.39762000000000003,
+      "webSearch": 0
+     },
      "cacheWrite": 91000
     }
    ],
@@ -5755,6 +7384,13 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.03801000000000001,
+      "cacheWrite": 0.7110500000000001,
+      "cacheRead": 0.15187000000000003,
+      "output": 0.45977000000000007,
+      "webSearch": 0.03
+     },
      "cacheWrite": 103000
     }
    ],
@@ -5772,8 +7408,16 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.03727600000000001,
+      "cacheWrite": 0.39160000000000006,
+      "cacheRead": 0.1376,
+      "output": 0.3076,
+      "webSearch": 0.03
+     },
      "share": 0.6500870065434674,
-     "avgContext": 83168.77777777778
+     "avgContext": 83168.77777777778,
+     "sessions": 3
     },
     {
      "model": "claude-sonnet-5-5",
@@ -5788,8 +7432,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 16010,
+     "costs": {
+      "input": 0.000244,
+      "cacheWrite": 0.1592,
+      "cacheRead": 0.0062699999999999995,
+      "output": 0.09199999999999998,
+      "webSearch": 0
+     },
      "share": 0.1853124325879054,
-     "avgContext": 12827.75
+     "avgContext": 12827.75,
+     "sessions": 3
     },
     {
      "model": "claude-opus-5-5-fast",
@@ -5804,8 +7456,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 30050,
+     "costs": {
+      "input": 0.0004,
+      "cacheWrite": 0.16,
+      "cacheRead": 0.008,
+      "output": 0.06,
+      "webSearch": 0
+     },
      "share": 0.16423383907384775,
-     "avgContext": 30050
+     "avgContext": 30050,
+     "sessions": 1
     },
     {
      "model": "claude-haiku-5-5",
@@ -5820,8 +7480,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 2600,
+     "costs": {
+      "input": 0.00009,
+      "cacheWrite": 0.00025,
+      "cacheRead": 0,
+      "output": 0.00016999999999999999,
+      "webSearch": 0
+     },
      "share": 0.0003667217947796075,
-     "avgContext": 1450
+     "avgContext": 1450,
+     "sessions": 2
     }
    ],
    "machines": [
@@ -5838,8 +7506,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.000906,
+      "cacheWrite": 0.4716,
+      "cacheRead": 0.14379999999999998,
+      "output": 0.30562,
+      "webSearch": 0
+     },
      "share": 0.6629222693607538,
      "avgContext": 83407.66666666667,
+     "sessions": 3,
      "accounts": [
       {
        "account": "Work",
@@ -5854,8 +7530,16 @@
        "webSearch": 0,
        "webFetch": 0,
        "maxContext": 522011,
+       "costs": {
+        "input": 0.000906,
+        "cacheWrite": 0.4716,
+        "cacheRead": 0.14379999999999998,
+        "output": 0.30562,
+        "webSearch": 0
+       },
        "share": 1,
-       "avgContext": 83407.66666666667
+       "avgContext": 83407.66666666667,
+       "sessions": 3
       }
      ]
     },
@@ -5872,8 +7556,16 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 18000,
+     "costs": {
+      "input": 0.037104,
+      "cacheWrite": 0.23945,
+      "cacheRead": 0.008069999999999999,
+      "output": 0.15415,
+      "webSearch": 0.03
+     },
      "share": 0.3370777306392465,
      "avgContext": 12129.272727272728,
+     "sessions": 4,
      "accounts": [
       {
        "account": "Club",
@@ -5888,8 +7580,16 @@
        "webSearch": 3,
        "webFetch": 2,
        "maxContext": 18000,
+       "costs": {
+        "input": 0.036921999999999996,
+        "cacheWrite": 0.11864999999999999,
+        "cacheRead": 0.0027,
+        "output": 0.08265,
+        "webSearch": 0.03
+       },
        "share": 0.5779373429413748,
-       "avgContext": 9886.2
+       "avgContext": 9886.2,
+       "sessions": 2
       },
       {
        "account": "Work",
@@ -5904,8 +7604,16 @@
        "webSearch": 0,
        "webFetch": 0,
        "maxContext": 16010,
+       "costs": {
+        "input": 0.000182,
+        "cacheWrite": 0.1208,
+        "cacheRead": 0.00537,
+        "output": 0.0715,
+        "webSearch": 0
+       },
        "share": 0.4220626570586252,
-       "avgContext": 13998.5
+       "avgContext": 13998.5,
+       "sessions": 2
       }
      ]
     }
@@ -5924,8 +7632,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.0010880000000000002,
+      "cacheWrite": 0.5924,
+      "cacheRead": 0.14917,
+      "output": 0.37712,
+      "webSearch": 0
+     },
      "share": 0.8051901919896455,
-     "avgContext": 55644
+     "avgContext": 55644,
+     "sessions": 5
     },
     {
      "account": "Club",
@@ -5940,8 +7656,16 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 18000,
+     "costs": {
+      "input": 0.036921999999999996,
+      "cacheWrite": 0.11864999999999999,
+      "cacheRead": 0.0027,
+      "output": 0.08265,
+      "webSearch": 0.03
+     },
      "share": 0.19480980801035455,
-     "avgContext": 9886.2
+     "avgContext": 9886.2,
+     "sessions": 2
     }
    ],
    "accountsByMachine": [
@@ -5958,7 +7682,14 @@
      "thinking": 1200,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 522011
+     "maxContext": 522011,
+     "costs": {
+      "input": 0.000906,
+      "cacheWrite": 0.4716,
+      "cacheRead": 0.14379999999999998,
+      "output": 0.30562,
+      "webSearch": 0
+     }
     },
     {
      "machine": "laptop",
@@ -5973,7 +7704,14 @@
      "thinking": 0,
      "webSearch": 3,
      "webFetch": 2,
-     "maxContext": 18000
+     "maxContext": 18000,
+     "costs": {
+      "input": 0.036921999999999996,
+      "cacheWrite": 0.11864999999999999,
+      "cacheRead": 0.0027,
+      "output": 0.08265,
+      "webSearch": 0.03
+     }
     },
     {
      "machine": "laptop",
@@ -5988,7 +7726,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 16010
+     "maxContext": 16010,
+     "costs": {
+      "input": 0.000182,
+      "cacheWrite": 0.1208,
+      "cacheRead": 0.00537,
+      "output": 0.0715,
+      "webSearch": 0
+     }
     }
    ],
    "projects": [
@@ -6005,8 +7750,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.000404,
+      "cacheWrite": 0.2904,
+      "cacheRead": 0.1159,
+      "output": 0.20312000000000002,
+      "webSearch": 0
+     },
      "share": 0.43850147407780277,
-     "avgContext": 89358.42857142857
+     "avgContext": 89358.42857142857,
+     "sessions": 3
     },
     {
      "project": "web",
@@ -6021,8 +7774,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 39207,
+     "costs": {
+      "input": 0.0007460000000000001,
+      "cacheWrite": 0.3404,
+      "cacheRead": 0.034170000000000006,
+      "output": 0.1945,
+      "webSearch": 0
+     },
      "share": 0.40973322787085653,
-     "avgContext": 22778.2
+     "avgContext": 22778.2,
+     "sessions": 3
     },
     {
      "project": "a-very-long-project-name-for-layout-checks-0123456789",
@@ -6037,8 +7798,16 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 18000,
+     "costs": {
+      "input": 0.03686,
+      "cacheWrite": 0.08024999999999999,
+      "cacheRead": 0.0018,
+      "output": 0.06215,
+      "webSearch": 0.03
+     },
      "share": 0.1517652980513411,
-     "avgContext": 10266.666666666666
+     "avgContext": 10266.666666666666,
+     "sessions": 1
     }
    ],
    "sessions": [
@@ -6057,6 +7826,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.000312,
+      "cacheWrite": 0.252,
+      "cacheRead": 0.115,
+      "output": 0.1826,
+      "webSearch": 0
+     },
      "avgContext": 151644.5,
      "first": "2026-11-12T08:05:00.000Z",
      "last": "2026-11-12T12:55:00.000Z",
@@ -6077,6 +7853,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 39207,
+     "costs": {
+      "input": 0.000564,
+      "cacheWrite": 0.2196,
+      "cacheRead": 0.0288,
+      "output": 0.12299999999999998,
+      "webSearch": 0
+     },
      "avgContext": 35947.75,
      "first": "2026-11-09T13:00:00.000Z",
      "last": "2026-11-09T14:00:00.000Z",
@@ -6097,6 +7880,13 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 18000,
+     "costs": {
+      "input": 0.03686,
+      "cacheWrite": 0.08024999999999999,
+      "cacheRead": 0.0018,
+      "output": 0.06215,
+      "webSearch": 0.03
+     },
      "avgContext": 10266.666666666666,
      "first": "2026-11-06T15:00:00.000Z",
      "last": "2026-11-06T15:45:00.000Z",
@@ -6117,6 +7907,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 14206,
+     "costs": {
+      "input": 0.00011200000000000001,
+      "cacheWrite": 0.0568,
+      "cacheRead": 0.0038699999999999993,
+      "output": 0.041499999999999995,
+      "webSearch": 0
+     },
      "avgContext": 13239,
      "first": "2026-11-12T10:15:00.000Z",
      "last": "2026-11-12T13:40:00.000Z",
@@ -6137,6 +7934,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 16010,
+     "costs": {
+      "input": 0.00007000000000000001,
+      "cacheWrite": 0.064,
+      "cacheRead": 0.0015,
+      "output": 0.03,
+      "webSearch": 0
+     },
      "avgContext": 15517.5,
      "first": "2026-11-11T22:40:00.000Z",
      "last": "2026-11-11T23:10:00.000Z",
@@ -6157,6 +7961,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 9609,
+     "costs": {
+      "input": 0.000062,
+      "cacheWrite": 0.0384,
+      "cacheRead": 0.0009,
+      "output": 0.0205,
+      "webSearch": 0
+     },
      "avgContext": 9315.5,
      "first": "2026-11-12T13:05:00.000Z",
      "last": "2026-11-12T13:30:00.000Z",
@@ -6177,6 +7988,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 300,
+     "costs": {
+      "input": 0.00003,
+      "cacheWrite": 0,
+      "cacheRead": 0,
+      "output": 0.00002,
+      "webSearch": 0
+     },
      "avgContext": 300,
      "first": "2026-11-12T07:52:10.000Z",
      "last": "2026-11-12T07:52:10.000Z",
@@ -6197,8 +8015,16 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.03801000000000001,
+      "cacheWrite": 0.7110500000000001,
+      "cacheRead": 0.15187000000000003,
+      "output": 0.45977000000000007,
+      "webSearch": 0.03
+     },
      "share": 1,
-     "avgContext": 44204.55
+     "avgContext": 44204.55,
+     "sessions": 7
     }
    ],
    "skills": [],
@@ -6257,10 +8083,19 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 30050
+     "maxContext": 30050,
+     "costs": {
+      "input": 0.0004,
+      "cacheWrite": 0.16,
+      "cacheRead": 0.008,
+      "output": 0.06,
+      "webSearch": 0
+     }
     },
     "busiestWeekday": "Thu",
+    "busiestWeekdayCost": 0.7346260000000001,
     "busiestHour": 14,
+    "busiestHourCost": 0.41498000000000007,
     "limits": {
      "hits": 1,
      "types": [
@@ -6298,21 +8133,41 @@
       "account": "Work",
       "plan": "teamPremium",
       "price": 125,
+      "days": 7,
       "cost": 1.1197779999999997,
-      "multiple": 0.038392388571428564
+      "per30": 4.79904857142857,
+      "multiple": 0.038392388571428564,
+      "hits": 0
      },
      {
       "account": "Club",
       "plan": "free",
       "price": null,
+      "days": 7,
       "cost": 0.270922,
-      "multiple": null
+      "per30": 1.1610942857142859,
+      "multiple": null,
+      "hits": 1
      }
     ],
+    "total": {
+     "days": 7,
+     "cost": 1.3906999999999996,
+     "per30": 5.960142857142856,
+     "multiples": {
+      "pro": 0.2980071428571428,
+      "max5x": 0.059601428571428555,
+      "max20x": 0.029800714285714278,
+      "teamStandard": 0.23840571428571422,
+      "teamPremium": 0.047681142857142846
+     },
+     "hits": 2
+    },
     "combined": {
      "n": 1,
      "price": 125,
      "cost": 1.1197779999999997,
+     "per30": 4.79904857142857,
      "multiple": 0.038392388571428564
     },
     "sponsored": [
@@ -6332,7 +8187,14 @@
     "thinking": 1500,
     "webSearch": 3,
     "webFetch": 2,
-    "maxContext": 522011
+    "maxContext": 522011,
+    "costs": {
+     "input": 0.03800800000000001,
+     "cacheWrite": 1.3116,
+     "cacheRead": 0.184,
+     "output": 0.7674000000000002,
+     "webSearch": 0.03
+    }
    },
    "daily": [
     {
@@ -6348,6 +8210,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 13505,
+     "costs": {
+      "input": 0.000032000000000000005,
+      "cacheWrite": 0.108,
+      "cacheRead": 0.0024,
+      "output": 0.041800000000000004,
+      "webSearch": 0
+     },
      "cacheWrite": 13500
     },
     {
@@ -6363,6 +8232,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 30010,
+     "costs": {
+      "input": 0.00004,
+      "cacheWrite": 0.24,
+      "cacheRead": 0,
+      "output": 0.06,
+      "webSearch": 0
+     },
      "cacheWrite": 30000
     },
     {
@@ -6378,6 +8254,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 33504,
+     "costs": {
+      "input": 0.000072,
+      "cacheWrite": 0.028,
+      "cacheRead": 0.019000000000000003,
+      "output": 0.104,
+      "webSearch": 0
+     },
      "cacheWrite": 3500
     },
     {
@@ -6393,6 +8276,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 48012,
+     "costs": {
+      "input": 0.00018800000000000002,
+      "cacheWrite": 0.384,
+      "cacheRead": 0.017,
+      "output": 0.194,
+      "webSearch": 0
+     },
      "cacheWrite": 48000
     },
     {
@@ -6408,6 +8298,13 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 18000,
+     "costs": {
+      "input": 0.0368,
+      "cacheWrite": 0.07999999999999999,
+      "cacheRead": 0.0018,
+      "output": 0.062,
+      "webSearch": 0.03
+     },
      "cacheWrite": 10000
     },
     {
@@ -6423,6 +8320,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 39207,
+     "costs": {
+      "input": 0.000564,
+      "cacheWrite": 0.2196,
+      "cacheRead": 0.0288,
+      "output": 0.12299999999999998,
+      "webSearch": 0
+     },
      "cacheWrite": 19700
     },
     {
@@ -6438,6 +8342,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.000312,
+      "cacheWrite": 0.252,
+      "cacheRead": 0.115,
+      "output": 0.1826,
+      "webSearch": 0
+     },
      "cacheWrite": 31500
     }
    ],
@@ -6455,7 +8366,14 @@
      "thinking": 300,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 13505
+     "maxContext": 13505,
+     "costs": {
+      "input": 0.000032000000000000005,
+      "cacheWrite": 0.108,
+      "cacheRead": 0.0024,
+      "output": 0.041800000000000004,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-10-24",
@@ -6470,7 +8388,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 30010
+     "maxContext": 30010,
+     "costs": {
+      "input": 0.00004,
+      "cacheWrite": 0.24,
+      "cacheRead": 0,
+      "output": 0.06,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-10-25",
@@ -6485,7 +8410,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 33504
+     "maxContext": 33504,
+     "costs": {
+      "input": 0.000072,
+      "cacheWrite": 0.028,
+      "cacheRead": 0.019000000000000003,
+      "output": 0.104,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-02",
@@ -6500,7 +8432,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 48012
+     "maxContext": 48012,
+     "costs": {
+      "input": 0.00018800000000000002,
+      "cacheWrite": 0.384,
+      "cacheRead": 0.017,
+      "output": 0.194,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-06",
@@ -6515,7 +8454,14 @@
      "thinking": 0,
      "webSearch": 3,
      "webFetch": 2,
-     "maxContext": 18000
+     "maxContext": 18000,
+     "costs": {
+      "input": 0.0368,
+      "cacheWrite": 0.07999999999999999,
+      "cacheRead": 0.0018,
+      "output": 0.062,
+      "webSearch": 0.03
+     }
     },
     {
      "date": "2026-11-09",
@@ -6530,7 +8476,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 39207
+     "maxContext": 39207,
+     "costs": {
+      "input": 0.000164,
+      "cacheWrite": 0.0596,
+      "cacheRead": 0.0208,
+      "output": 0.063,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-09",
@@ -6545,7 +8498,14 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 30050
+     "maxContext": 30050,
+     "costs": {
+      "input": 0.0004,
+      "cacheWrite": 0.16,
+      "cacheRead": 0.008,
+      "output": 0.06,
+      "webSearch": 0
+     }
     },
     {
      "date": "2026-11-12",
@@ -6560,7 +8520,14 @@
      "thinking": 1200,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 522011
+     "maxContext": 522011,
+     "costs": {
+      "input": 0.000312,
+      "cacheWrite": 0.252,
+      "cacheRead": 0.115,
+      "output": 0.1826,
+      "webSearch": 0
+     }
     }
    ],
    "weekly": [
@@ -6577,6 +8544,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 13505,
+     "costs": {
+      "input": 0.000032000000000000005,
+      "cacheWrite": 0.108,
+      "cacheRead": 0.0024,
+      "output": 0.041800000000000004,
+      "webSearch": 0
+     },
      "cacheWrite": 13500
     },
     {
@@ -6592,6 +8566,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 33504,
+     "costs": {
+      "input": 0.000112,
+      "cacheWrite": 0.268,
+      "cacheRead": 0.019000000000000003,
+      "output": 0.16399999999999998,
+      "webSearch": 0
+     },
      "cacheWrite": 33500
     },
     {
@@ -6607,6 +8588,13 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 48012,
+     "costs": {
+      "input": 0.036988,
+      "cacheWrite": 0.464,
+      "cacheRead": 0.0188,
+      "output": 0.256,
+      "webSearch": 0.03
+     },
      "cacheWrite": 58000
     },
     {
@@ -6622,6 +8610,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.000876,
+      "cacheWrite": 0.4716,
+      "cacheRead": 0.14379999999999998,
+      "output": 0.3056,
+      "webSearch": 0
+     },
      "cacheWrite": 51200
     }
    ],
@@ -6639,6 +8634,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 33504,
+     "costs": {
+      "input": 0.00014400000000000003,
+      "cacheWrite": 0.376,
+      "cacheRead": 0.021400000000000002,
+      "output": 0.20579999999999998,
+      "webSearch": 0
+     },
      "cacheWrite": 47000
     },
     {
@@ -6654,6 +8656,13 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.03786400000000001,
+      "cacheWrite": 0.9356000000000002,
+      "cacheRead": 0.1626,
+      "output": 0.5616000000000001,
+      "webSearch": 0.03
+     },
      "cacheWrite": 109200
     }
    ],
@@ -6671,8 +8680,16 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.03760800000000001,
+      "cacheWrite": 1.1516000000000002,
+      "cacheRead": 0.176,
+      "output": 0.7074000000000001,
+      "webSearch": 0.03
+     },
      "share": 0.9020166382955356,
-     "avgContext": 57533.444444444445
+     "avgContext": 57533.444444444445,
+     "sessions": 6
     },
     {
      "model": "claude-opus-5-5-fast",
@@ -6687,8 +8704,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 30050,
+     "costs": {
+      "input": 0.0004,
+      "cacheWrite": 0.16,
+      "cacheRead": 0.008,
+      "output": 0.06,
+      "webSearch": 0
+     },
      "share": 0.09798336170446434,
-     "avgContext": 30050
+     "avgContext": 30050,
+     "sessions": 1
     }
    ],
    "machines": [
@@ -6705,8 +8730,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.001208,
+      "cacheWrite": 1.2316000000000003,
+      "cacheRead": 0.1822,
+      "output": 0.7054000000000001,
+      "webSearch": 0
+     },
      "share": 0.9096528197243423,
      "avgContext": 61026.58823529412,
+     "sessions": 5,
      "accounts": [
       {
        "account": "Personal",
@@ -6721,8 +8754,16 @@
        "webSearch": 0,
        "webFetch": 0,
        "maxContext": 48012,
+       "costs": {
+        "input": 0.00033200000000000005,
+        "cacheWrite": 0.76,
+        "cacheRead": 0.038400000000000004,
+        "output": 0.3998,
+        "webSearch": 0
+       },
        "share": 0.5652365016543986,
-       "avgContext": 31898.11111111111
+       "avgContext": 31898.11111111111,
+       "sessions": 3
       },
       {
        "account": "Work",
@@ -6737,8 +8778,16 @@
        "webSearch": 0,
        "webFetch": 0,
        "maxContext": 522011,
+       "costs": {
+        "input": 0.000876,
+        "cacheWrite": 0.4716,
+        "cacheRead": 0.14379999999999998,
+        "output": 0.3056,
+        "webSearch": 0
+       },
        "share": 0.4347634983456014,
-       "avgContext": 93796.125
+       "avgContext": 93796.125,
+       "sessions": 2
       }
      ]
     },
@@ -6755,8 +8804,16 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 18000,
+     "costs": {
+      "input": 0.0368,
+      "cacheWrite": 0.07999999999999999,
+      "cacheRead": 0.0018,
+      "output": 0.062,
+      "webSearch": 0.03
+     },
      "share": 0.09034718027565757,
      "avgContext": 14100,
+     "sessions": 1,
      "accounts": [
       {
        "account": "Club",
@@ -6771,8 +8828,16 @@
        "webSearch": 3,
        "webFetch": 2,
        "maxContext": 18000,
+       "costs": {
+        "input": 0.0368,
+        "cacheWrite": 0.07999999999999999,
+        "cacheRead": 0.0018,
+        "output": 0.062,
+        "webSearch": 0.03
+       },
        "share": 1,
-       "avgContext": 14100
+       "avgContext": 14100,
+       "sessions": 1
       }
      ]
     }
@@ -6791,8 +8856,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 48012,
+     "costs": {
+      "input": 0.00033200000000000005,
+      "cacheWrite": 0.76,
+      "cacheRead": 0.038400000000000004,
+      "output": 0.3998,
+      "webSearch": 0
+     },
      "share": 0.5141689775410466,
-     "avgContext": 31898.11111111111
+     "avgContext": 31898.11111111111,
+     "sessions": 3
     },
     {
      "account": "Work",
@@ -6807,8 +8880,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.000876,
+      "cacheWrite": 0.4716,
+      "cacheRead": 0.14379999999999998,
+      "output": 0.3056,
+      "webSearch": 0
+     },
      "share": 0.39548384218329574,
-     "avgContext": 93796.125
+     "avgContext": 93796.125,
+     "sessions": 2
     },
     {
      "account": "Club",
@@ -6823,8 +8904,16 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 18000,
+     "costs": {
+      "input": 0.0368,
+      "cacheWrite": 0.07999999999999999,
+      "cacheRead": 0.0018,
+      "output": 0.062,
+      "webSearch": 0.03
+     },
      "share": 0.09034718027565757,
-     "avgContext": 14100
+     "avgContext": 14100,
+     "sessions": 1
     }
    ],
    "accountsByMachine": [
@@ -6841,7 +8930,14 @@
      "thinking": 300,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 48012
+     "maxContext": 48012,
+     "costs": {
+      "input": 0.00033200000000000005,
+      "cacheWrite": 0.76,
+      "cacheRead": 0.038400000000000004,
+      "output": 0.3998,
+      "webSearch": 0
+     }
     },
     {
      "machine": "desk",
@@ -6856,7 +8952,14 @@
      "thinking": 1200,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 522011
+     "maxContext": 522011,
+     "costs": {
+      "input": 0.000876,
+      "cacheWrite": 0.4716,
+      "cacheRead": 0.14379999999999998,
+      "output": 0.3056,
+      "webSearch": 0
+     }
     },
     {
      "machine": "laptop",
@@ -6871,7 +8974,14 @@
      "thinking": 0,
      "webSearch": 3,
      "webFetch": 2,
-     "maxContext": 18000
+     "maxContext": 18000,
+     "costs": {
+      "input": 0.0368,
+      "cacheWrite": 0.07999999999999999,
+      "cacheRead": 0.0018,
+      "output": 0.062,
+      "webSearch": 0.03
+     }
     }
    ],
    "projects": [
@@ -6888,8 +8998,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.000532,
+      "cacheWrite": 0.744,
+      "cacheRead": 0.1344,
+      "output": 0.4184,
+      "webSearch": 0
+     },
      "share": 0.5565540744604909,
-     "avgContext": 85014.77777777778
+     "avgContext": 85014.77777777778,
+     "sessions": 3
     },
     {
      "project": "a-very-long-project-name-for-layout-checks-0123456789",
@@ -6904,8 +9022,16 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 33504,
+     "costs": {
+      "input": 0.036912,
+      "cacheWrite": 0.34800000000000003,
+      "cacheRead": 0.020800000000000003,
+      "output": 0.22599999999999995,
+      "webSearch": 0.03
+     },
      "share": 0.28387375761902145,
-     "avgContext": 26121.333333333332
+     "avgContext": 26121.333333333332,
+     "sessions": 2
     },
     {
      "project": "web",
@@ -6920,8 +9046,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 39207,
+     "costs": {
+      "input": 0.000564,
+      "cacheWrite": 0.2196,
+      "cacheRead": 0.0288,
+      "output": 0.12299999999999998,
+      "webSearch": 0
+     },
      "share": 0.15957216792048762,
-     "avgContext": 35947.75
+     "avgContext": 35947.75,
+     "sessions": 1
     }
    ],
    "sessions": [
@@ -6940,6 +9074,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 48012,
+     "costs": {
+      "input": 0.00018800000000000002,
+      "cacheWrite": 0.384,
+      "cacheRead": 0.017,
+      "output": 0.194,
+      "webSearch": 0
+     },
      "avgContext": 44349,
      "first": "2026-11-02T08:40:00.000Z",
      "last": "2026-11-02T10:45:00.000Z",
@@ -6960,6 +9101,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.000312,
+      "cacheWrite": 0.252,
+      "cacheRead": 0.115,
+      "output": 0.1826,
+      "webSearch": 0
+     },
      "avgContext": 151644.5,
      "first": "2026-11-12T08:05:00.000Z",
      "last": "2026-11-12T12:55:00.000Z",
@@ -6980,6 +9128,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 33504,
+     "costs": {
+      "input": 0.000112,
+      "cacheWrite": 0.268,
+      "cacheRead": 0.019000000000000003,
+      "output": 0.16399999999999998,
+      "webSearch": 0
+     },
      "avgContext": 32132,
      "first": "2026-10-24T21:30:00.000Z",
      "last": "2026-10-25T01:30:00.000Z",
@@ -7000,6 +9155,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 39207,
+     "costs": {
+      "input": 0.000564,
+      "cacheWrite": 0.2196,
+      "cacheRead": 0.0288,
+      "output": 0.12299999999999998,
+      "webSearch": 0
+     },
      "avgContext": 35947.75,
      "first": "2026-11-09T13:00:00.000Z",
      "last": "2026-11-09T14:00:00.000Z",
@@ -7020,6 +9182,13 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 18000,
+     "costs": {
+      "input": 0.0368,
+      "cacheWrite": 0.07999999999999999,
+      "cacheRead": 0.0018,
+      "output": 0.062,
+      "webSearch": 0.03
+     },
      "avgContext": 14100,
      "first": "2026-11-06T15:00:00.000Z",
      "last": "2026-11-06T15:20:00.000Z",
@@ -7040,6 +9209,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 13505,
+     "costs": {
+      "input": 0.000032000000000000005,
+      "cacheWrite": 0.108,
+      "cacheRead": 0.0024,
+      "output": 0.041800000000000004,
+      "webSearch": 0
+     },
      "avgContext": 12754,
      "first": "2026-10-10T10:15:00.000Z",
      "last": "2026-10-10T10:40:00.000Z",
@@ -7060,8 +9236,16 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.03800800000000001,
+      "cacheWrite": 1.3116,
+      "cacheRead": 0.184,
+      "output": 0.7674000000000002,
+      "webSearch": 0.03
+     },
      "share": 1,
-     "avgContext": 56086.94736842105
+     "avgContext": 56086.94736842105,
+     "sessions": 6
     }
    ],
    "skills": [],
@@ -7120,10 +9304,19 @@
      "thinking": 0,
      "webSearch": 0,
      "webFetch": 0,
-     "maxContext": 30050
+     "maxContext": 30050,
+     "costs": {
+      "input": 0.0004,
+      "cacheWrite": 0.16,
+      "cacheRead": 0.008,
+      "output": 0.06,
+      "webSearch": 0
+     }
     },
     "busiestWeekday": "Mon",
+    "busiestWeekdayCost": 0.9671520000000002,
     "busiestHour": 9,
+    "busiestHourCost": 0.65224,
     "limits": {
      "hits": 2,
      "types": [
@@ -7176,28 +9369,51 @@
       "account": "Personal",
       "plan": "max5x",
       "price": 100,
+      "days": 34,
       "cost": 1.1985320000000002,
-      "multiple": 0.01057528235294118
+      "per30": 1.057528235294118,
+      "multiple": 0.01057528235294118,
+      "hits": 1
      },
      {
       "account": "Work",
       "plan": "teamPremium",
       "price": 125,
+      "days": 34,
       "cost": 0.9218759999999999,
-      "multiple": 0.00650736
+      "per30": 0.81342,
+      "multiple": 0.00650736,
+      "hits": 0
      },
      {
       "account": "Club",
       "plan": "free",
       "price": null,
+      "days": 34,
       "cost": 0.2106,
-      "multiple": null
+      "per30": 0.18582352941176472,
+      "multiple": null,
+      "hits": 1
      }
     ],
+    "total": {
+     "days": 34,
+     "cost": 2.331008,
+     "per30": 2.0567717647058825,
+     "multiples": {
+      "pro": 0.10283858823529413,
+      "max5x": 0.020567717647058826,
+      "max20x": 0.010283858823529413,
+      "teamStandard": 0.0822708705882353,
+      "teamPremium": 0.01645417411764706
+     },
+     "hits": 2
+    },
     "combined": {
      "n": 2,
      "price": 225,
      "cost": 2.1204080000000003,
+     "per30": 1.8709482352941178,
      "multiple": 0.008315325490196078
     },
     "sponsored": [
@@ -7214,19 +9430,16 @@
     "endUtc": "2026-10-10T15:15:00.000Z",
     "cost": 0.152232,
     "calls": 2,
-    "input": 8,
-    "write5m": 0,
-    "write1h": 13500,
-    "read": 12000,
-    "output": 2090,
-    "thinking": 300,
-    "webSearch": 0,
-    "webFetch": 0,
-    "maxContext": 13505,
     "tokens": 27598,
+    "callsInside": [
+     "c01",
+     "c02"
+    ],
+    "costInside": 0.152232,
     "active": false,
     "minutesLeft": 0,
-    "fromLimit": false
+    "fromLimit": false,
+    "hits": 0
    },
    {
     "account": "Personal",
@@ -7236,19 +9449,18 @@
     "endUtc": "2026-10-20T13:05:00.000Z",
     "cost": 0.084259,
     "calls": 4,
-    "input": 2552,
-    "write5m": 0,
-    "write1h": 17000,
-    "read": 61000,
-    "output": 4850,
-    "thinking": 0,
-    "webSearch": 0,
-    "webFetch": 0,
-    "maxContext": 30012,
     "tokens": 85402,
+    "callsInside": [
+     "c03",
+     "c05",
+     "c06",
+     "c04"
+    ],
+    "costInside": 0.084259,
     "active": false,
     "minutesLeft": 0,
-    "fromLimit": false
+    "fromLimit": false,
+    "hits": 0
    },
    {
     "account": "Personal",
@@ -7258,19 +9470,18 @@
     "endUtc": "2026-10-25T02:30:00.000Z",
     "cost": 0.45111199999999996,
     "calls": 4,
-    "input": 28,
-    "write5m": 0,
-    "write1h": 33500,
-    "read": 95000,
-    "output": 8200,
-    "thinking": 0,
-    "webSearch": 0,
-    "webFetch": 0,
-    "maxContext": 33504,
     "tokens": 136728,
+    "callsInside": [
+     "c07",
+     "c08",
+     "c09",
+     "c10"
+    ],
+    "costInside": 0.45111199999999996,
     "active": false,
     "minutesLeft": 0,
-    "fromLimit": false
+    "fromLimit": false,
+    "hits": 0
    },
    {
     "account": "Personal",
@@ -7280,19 +9491,17 @@
     "endUtc": "2026-11-02T13:00:00.000Z",
     "cost": 0.595188,
     "calls": 3,
-    "input": 47,
-    "write5m": 0,
-    "write1h": 48000,
-    "read": 85000,
-    "output": 9700,
-    "thinking": 0,
-    "webSearch": 0,
-    "webFetch": 0,
-    "maxContext": 48012,
     "tokens": 142747,
+    "callsInside": [
+     "c11",
+     "c12",
+     "c13"
+    ],
+    "costInside": 0.595188,
     "active": false,
     "minutesLeft": 0,
-    "fromLimit": true
+    "fromLimit": true,
+    "hits": 1
    }
   ]
  },
@@ -7378,8 +9587,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.000312,
+       "cacheWrite": 0.252,
+       "cacheRead": 0.115,
+       "output": 0.1826,
+       "webSearch": 0
+      },
       "share": 0.7485604920054558,
-      "avgContext": 151644.5
+      "avgContext": 151644.5,
+      "sessions": 1
      },
      {
       "model": "claude-sonnet-5-5",
@@ -7394,8 +9611,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 16010,
+      "costs": {
+       "input": 0.000194,
+       "cacheWrite": 0.0992,
+       "cacheRead": 0.0062699999999999995,
+       "output": 0.079,
+       "webSearch": 0
+      },
       "share": 0.25137144615083046,
-      "avgContext": 12513.857142857143
+      "avgContext": 12513.857142857143,
+      "sessions": 3
      },
      {
       "model": "claude-haiku-5-5",
@@ -7410,8 +9635,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 300,
+      "costs": {
+       "input": 0.00003,
+       "cacheWrite": 0,
+       "cacheRead": 0,
+       "output": 0.00002,
+       "webSearch": 0
+      },
       "share": 0.00006806184371367198,
-      "avgContext": 300
+      "avgContext": 300,
+      "sessions": 1
      }
     ],
     "projects": [
@@ -7428,8 +9661,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.000404,
+       "cacheWrite": 0.2904,
+       "cacheRead": 0.1159,
+       "output": 0.20312000000000002,
+       "webSearch": 0
+      },
       "share": 0.8301149156169262,
-      "avgContext": 89358.42857142857
+      "avgContext": 89358.42857142857,
+      "sessions": 3
      },
      {
       "project": "web",
@@ -7444,8 +9685,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 16010,
+      "costs": {
+       "input": 0.000132,
+       "cacheWrite": 0.06080000000000001,
+       "cacheRead": 0.00537,
+       "output": 0.058499999999999996,
+       "webSearch": 0
+      },
       "share": 0.16988508438307381,
-      "avgContext": 13793.2
+      "avgContext": 13793.2,
+      "sessions": 2
      }
     ],
     "sessions": [
@@ -7464,6 +9713,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.000312,
+       "cacheWrite": 0.252,
+       "cacheRead": 0.115,
+       "output": 0.1826,
+       "webSearch": 0
+      },
       "avgContext": 151644.5,
       "first": "2026-11-12T08:05:00.000Z",
       "last": "2026-11-12T12:55:00.000Z",
@@ -7484,6 +9740,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 14206,
+      "costs": {
+       "input": 0.00011200000000000001,
+       "cacheWrite": 0.0568,
+       "cacheRead": 0.0038699999999999993,
+       "output": 0.041499999999999995,
+       "webSearch": 0
+      },
       "avgContext": 13239,
       "first": "2026-11-12T10:15:00.000Z",
       "last": "2026-11-12T13:40:00.000Z",
@@ -7504,6 +9767,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 9609,
+      "costs": {
+       "input": 0.000062,
+       "cacheWrite": 0.0384,
+       "cacheRead": 0.0009,
+       "output": 0.0205,
+       "webSearch": 0
+      },
       "avgContext": 9315.5,
       "first": "2026-11-12T13:05:00.000Z",
       "last": "2026-11-12T13:30:00.000Z",
@@ -7524,6 +9794,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 16010,
+      "costs": {
+       "input": 0.00002,
+       "cacheWrite": 0.004,
+       "cacheRead": 0.0015,
+       "output": 0.017,
+       "webSearch": 0
+      },
       "avgContext": 16010,
       "first": "2026-11-11T23:10:00.000Z",
       "last": "2026-11-11T23:10:00.000Z",
@@ -7544,6 +9821,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 300,
+      "costs": {
+       "input": 0.00003,
+       "cacheWrite": 0,
+       "cacheRead": 0,
+       "output": 0.00002,
+       "webSearch": 0
+      },
       "avgContext": 300,
       "first": "2026-11-12T07:52:10.000Z",
       "last": "2026-11-12T07:52:10.000Z",
@@ -7564,8 +9848,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.000536,
+       "cacheWrite": 0.35120000000000007,
+       "cacheRead": 0.12127,
+       "output": 0.2616200000000001,
+       "webSearch": 0
+      },
       "share": 1,
-      "avgContext": 57872.916666666664
+      "avgContext": 57872.916666666664,
+      "sessions": 5
      }
     ],
     "skills": [],
@@ -7584,8 +9876,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.000342,
+       "cacheWrite": 0.252,
+       "cacheRead": 0.115,
+       "output": 0.18262,
+       "webSearch": 0
+      },
       "share": 0.7486285538491695,
       "avgContext": 121375.6,
+      "sessions": 2,
       "accounts": [
        {
         "account": "Work",
@@ -7600,8 +9900,16 @@
         "webSearch": 0,
         "webFetch": 0,
         "maxContext": 522011,
+        "costs": {
+         "input": 0.000342,
+         "cacheWrite": 0.252,
+         "cacheRead": 0.115,
+         "output": 0.18262,
+         "webSearch": 0
+        },
         "share": 1,
-        "avgContext": 121375.6
+        "avgContext": 121375.6,
+        "sessions": 2
        }
       ]
      },
@@ -7618,8 +9926,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 16010,
+      "costs": {
+       "input": 0.000194,
+       "cacheWrite": 0.0992,
+       "cacheRead": 0.0062699999999999995,
+       "output": 0.079,
+       "webSearch": 0
+      },
       "share": 0.25137144615083046,
       "avgContext": 12513.857142857143,
+      "sessions": 3,
       "accounts": [
        {
         "account": "Work",
@@ -7634,8 +9950,16 @@
         "webSearch": 0,
         "webFetch": 0,
         "maxContext": 16010,
+        "costs": {
+         "input": 0.000132,
+         "cacheWrite": 0.06080000000000001,
+         "cacheRead": 0.00537,
+         "output": 0.058499999999999996,
+         "webSearch": 0
+        },
         "share": 0.6758328640124767,
-        "avgContext": 13793.2
+        "avgContext": 13793.2,
+        "sessions": 2
        },
        {
         "account": "Club",
@@ -7650,8 +9974,16 @@
         "webSearch": 0,
         "webFetch": 0,
         "maxContext": 9609,
+        "costs": {
+         "input": 0.000062,
+         "cacheWrite": 0.0384,
+         "cacheRead": 0.0009,
+         "output": 0.0205,
+         "webSearch": 0
+        },
         "share": 0.32416713598752334,
-        "avgContext": 9315.5
+        "avgContext": 9315.5,
+        "sessions": 1
        }
       ]
      }
@@ -7897,8 +10229,16 @@
       "webSearch": 3,
       "webFetch": 2,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.03727600000000001,
+       "cacheWrite": 0.39160000000000006,
+       "cacheRead": 0.1376,
+       "output": 0.3076,
+       "webSearch": 0.03
+      },
       "share": 0.6500870065434674,
-      "avgContext": 83168.77777777778
+      "avgContext": 83168.77777777778,
+      "sessions": 3
      },
      {
       "model": "claude-sonnet-5-5",
@@ -7913,8 +10253,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 16010,
+      "costs": {
+       "input": 0.000244,
+       "cacheWrite": 0.1592,
+       "cacheRead": 0.0062699999999999995,
+       "output": 0.09199999999999998,
+       "webSearch": 0
+      },
       "share": 0.1853124325879054,
-      "avgContext": 12827.75
+      "avgContext": 12827.75,
+      "sessions": 3
      },
      {
       "model": "claude-opus-5-5-fast",
@@ -7929,8 +10277,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 30050,
+      "costs": {
+       "input": 0.0004,
+       "cacheWrite": 0.16,
+       "cacheRead": 0.008,
+       "output": 0.06,
+       "webSearch": 0
+      },
       "share": 0.16423383907384775,
-      "avgContext": 30050
+      "avgContext": 30050,
+      "sessions": 1
      },
      {
       "model": "claude-haiku-5-5",
@@ -7945,8 +10301,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 2600,
+      "costs": {
+       "input": 0.00009,
+       "cacheWrite": 0.00025,
+       "cacheRead": 0,
+       "output": 0.00016999999999999999,
+       "webSearch": 0
+      },
       "share": 0.0003667217947796075,
-      "avgContext": 1450
+      "avgContext": 1450,
+      "sessions": 2
      }
     ],
     "projects": [
@@ -7963,8 +10327,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.000404,
+       "cacheWrite": 0.2904,
+       "cacheRead": 0.1159,
+       "output": 0.20312000000000002,
+       "webSearch": 0
+      },
       "share": 0.43850147407780277,
-      "avgContext": 89358.42857142857
+      "avgContext": 89358.42857142857,
+      "sessions": 3
      },
      {
       "project": "web",
@@ -7979,8 +10351,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 39207,
+      "costs": {
+       "input": 0.0007460000000000001,
+       "cacheWrite": 0.3404,
+       "cacheRead": 0.034170000000000006,
+       "output": 0.1945,
+       "webSearch": 0
+      },
       "share": 0.40973322787085653,
-      "avgContext": 22778.2
+      "avgContext": 22778.2,
+      "sessions": 3
      },
      {
       "project": "a-very-long-project-name-for-layout-checks-0123456789",
@@ -7995,8 +10375,16 @@
       "webSearch": 3,
       "webFetch": 2,
       "maxContext": 18000,
+      "costs": {
+       "input": 0.03686,
+       "cacheWrite": 0.08024999999999999,
+       "cacheRead": 0.0018,
+       "output": 0.06215,
+       "webSearch": 0.03
+      },
       "share": 0.1517652980513411,
-      "avgContext": 10266.666666666666
+      "avgContext": 10266.666666666666,
+      "sessions": 1
      }
     ],
     "sessions": [
@@ -8015,6 +10403,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.000312,
+       "cacheWrite": 0.252,
+       "cacheRead": 0.115,
+       "output": 0.1826,
+       "webSearch": 0
+      },
       "avgContext": 151644.5,
       "first": "2026-11-12T08:05:00.000Z",
       "last": "2026-11-12T12:55:00.000Z",
@@ -8035,6 +10430,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 39207,
+      "costs": {
+       "input": 0.000564,
+       "cacheWrite": 0.2196,
+       "cacheRead": 0.0288,
+       "output": 0.12299999999999998,
+       "webSearch": 0
+      },
       "avgContext": 35947.75,
       "first": "2026-11-09T13:00:00.000Z",
       "last": "2026-11-09T14:00:00.000Z",
@@ -8055,6 +10457,13 @@
       "webSearch": 3,
       "webFetch": 2,
       "maxContext": 18000,
+      "costs": {
+       "input": 0.03686,
+       "cacheWrite": 0.08024999999999999,
+       "cacheRead": 0.0018,
+       "output": 0.06215,
+       "webSearch": 0.03
+      },
       "avgContext": 10266.666666666666,
       "first": "2026-11-06T15:00:00.000Z",
       "last": "2026-11-06T15:45:00.000Z",
@@ -8075,6 +10484,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 14206,
+      "costs": {
+       "input": 0.00011200000000000001,
+       "cacheWrite": 0.0568,
+       "cacheRead": 0.0038699999999999993,
+       "output": 0.041499999999999995,
+       "webSearch": 0
+      },
       "avgContext": 13239,
       "first": "2026-11-12T10:15:00.000Z",
       "last": "2026-11-12T13:40:00.000Z",
@@ -8095,6 +10511,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 16010,
+      "costs": {
+       "input": 0.00007000000000000001,
+       "cacheWrite": 0.064,
+       "cacheRead": 0.0015,
+       "output": 0.03,
+       "webSearch": 0
+      },
       "avgContext": 15517.5,
       "first": "2026-11-11T22:40:00.000Z",
       "last": "2026-11-11T23:10:00.000Z",
@@ -8115,6 +10538,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 9609,
+      "costs": {
+       "input": 0.000062,
+       "cacheWrite": 0.0384,
+       "cacheRead": 0.0009,
+       "output": 0.0205,
+       "webSearch": 0
+      },
       "avgContext": 9315.5,
       "first": "2026-11-12T13:05:00.000Z",
       "last": "2026-11-12T13:30:00.000Z",
@@ -8135,6 +10565,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 300,
+      "costs": {
+       "input": 0.00003,
+       "cacheWrite": 0,
+       "cacheRead": 0,
+       "output": 0.00002,
+       "webSearch": 0
+      },
       "avgContext": 300,
       "first": "2026-11-12T07:52:10.000Z",
       "last": "2026-11-12T07:52:10.000Z",
@@ -8155,8 +10592,16 @@
       "webSearch": 3,
       "webFetch": 2,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.03801000000000001,
+       "cacheWrite": 0.7110500000000001,
+       "cacheRead": 0.15187000000000003,
+       "output": 0.45977000000000007,
+       "webSearch": 0.03
+      },
       "share": 1,
-      "avgContext": 44204.55
+      "avgContext": 44204.55,
+      "sessions": 7
      }
     ],
     "skills": [],
@@ -8175,8 +10620,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.000906,
+       "cacheWrite": 0.4716,
+       "cacheRead": 0.14379999999999998,
+       "output": 0.30562,
+       "webSearch": 0
+      },
       "share": 0.6629222693607538,
       "avgContext": 83407.66666666667,
+      "sessions": 3,
       "accounts": [
        {
         "account": "Work",
@@ -8191,8 +10644,16 @@
         "webSearch": 0,
         "webFetch": 0,
         "maxContext": 522011,
+        "costs": {
+         "input": 0.000906,
+         "cacheWrite": 0.4716,
+         "cacheRead": 0.14379999999999998,
+         "output": 0.30562,
+         "webSearch": 0
+        },
         "share": 1,
-        "avgContext": 83407.66666666667
+        "avgContext": 83407.66666666667,
+        "sessions": 3
        }
       ]
      },
@@ -8209,8 +10670,16 @@
       "webSearch": 3,
       "webFetch": 2,
       "maxContext": 18000,
+      "costs": {
+       "input": 0.037104,
+       "cacheWrite": 0.23945,
+       "cacheRead": 0.008069999999999999,
+       "output": 0.15415,
+       "webSearch": 0.03
+      },
       "share": 0.3370777306392465,
       "avgContext": 12129.272727272728,
+      "sessions": 4,
       "accounts": [
        {
         "account": "Club",
@@ -8225,8 +10694,16 @@
         "webSearch": 3,
         "webFetch": 2,
         "maxContext": 18000,
+        "costs": {
+         "input": 0.036921999999999996,
+         "cacheWrite": 0.11864999999999999,
+         "cacheRead": 0.0027,
+         "output": 0.08265,
+         "webSearch": 0.03
+        },
         "share": 0.5779373429413748,
-        "avgContext": 9886.2
+        "avgContext": 9886.2,
+        "sessions": 2
        },
        {
         "account": "Work",
@@ -8241,8 +10718,16 @@
         "webSearch": 0,
         "webFetch": 0,
         "maxContext": 16010,
+        "costs": {
+         "input": 0.000182,
+         "cacheWrite": 0.1208,
+         "cacheRead": 0.00537,
+         "output": 0.0715,
+         "webSearch": 0
+        },
         "share": 0.4220626570586252,
-        "avgContext": 13998.5
+        "avgContext": 13998.5,
+        "sessions": 2
        }
       ]
      }
@@ -8744,8 +11229,16 @@
       "webSearch": 3,
       "webFetch": 2,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.03757600000000001,
+       "cacheWrite": 1.0436000000000003,
+       "cacheRead": 0.1736,
+       "output": 0.6656000000000001,
+       "webSearch": 0.03
+      },
       "share": 0.66475447425587,
-      "avgContext": 63130.875
+      "avgContext": 63130.875,
+      "sessions": 5
      },
      {
       "model": "claude-sonnet-5-5",
@@ -8760,8 +11253,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 54010,
+      "costs": {
+       "input": 0.000468,
+       "cacheWrite": 0.49520000000000003,
+       "cacheRead": 0.01607,
+       "output": 0.19400000000000006,
+       "webSearch": 0
+      },
       "share": 0.24053951297205728,
-      "avgContext": 21902.615384615383
+      "avgContext": 21902.615384615383,
+      "sessions": 6
      },
      {
       "model": "claude-opus-5-5-fast",
@@ -8776,8 +11277,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 30050,
+      "costs": {
+       "input": 0.0004,
+       "cacheWrite": 0.16,
+       "cacheRead": 0.008,
+       "output": 0.06,
+       "webSearch": 0
+      },
       "share": 0.07784648802079225,
-      "avgContext": 30050
+      "avgContext": 30050,
+      "sessions": 1
      },
      {
       "model": "claude-haiku-5-5",
@@ -8792,8 +11301,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 240000,
+      "costs": {
+       "input": 0.0017405,
+       "cacheWrite": 0.02085,
+       "cacheRead": 0.01703,
+       "output": 0.009845,
+       "webSearch": 0
+      },
       "share": 0.016859524751280643,
-      "avgContext": 66485.85714285714
+      "avgContext": 66485.85714285714,
+      "sessions": 4
      }
     ],
     "projects": [
@@ -8810,8 +11327,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.0010260000000000002,
+       "cacheWrite": 0.9318,
+       "cacheRead": 0.14283,
+       "output": 0.48169500000000004,
+       "webSearch": 0
+      },
       "share": 0.5307981872402313,
-      "avgContext": 58946.75
+      "avgContext": 58946.75,
+      "sessions": 5
      },
      {
       "project": "web",
@@ -8826,8 +11351,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 240000,
+      "costs": {
+       "input": 0.0021865,
+       "cacheWrite": 0.43960000000000005,
+       "cacheRead": 0.051070000000000004,
+       "output": 0.22160000000000007,
+       "webSearch": 0
+      },
       "share": 0.24351107429346386,
-      "avgContext": 49128.78571428572
+      "avgContext": 49128.78571428572,
+      "sessions": 4
      },
      {
       "project": "a-very-long-project-name-for-layout-checks-0123456789",
@@ -8842,8 +11375,16 @@
       "webSearch": 3,
       "webFetch": 2,
       "maxContext": 33504,
+      "costs": {
+       "input": 0.036972,
+       "cacheWrite": 0.34825,
+       "cacheRead": 0.020800000000000003,
+       "output": 0.22614999999999996,
+       "webSearch": 0.03
+      },
       "share": 0.22569073846630489,
-      "avgContext": 22761.14285714286
+      "avgContext": 22761.14285714286,
+      "sessions": 2
      }
     ],
     "sessions": [
@@ -8862,6 +11403,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 54010,
+      "costs": {
+       "input": 0.000268,
+       "cacheWrite": 0.6000000000000001,
+       "cacheRead": 0.022000000000000002,
+       "output": 0.241,
+       "webSearch": 0
+      },
       "avgContext": 47417.4,
       "first": "2026-11-02T08:40:00.000Z",
       "last": "2026-11-02T12:10:00.000Z",
@@ -8882,6 +11430,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.000312,
+       "cacheWrite": 0.252,
+       "cacheRead": 0.115,
+       "output": 0.1826,
+       "webSearch": 0
+      },
       "avgContext": 151644.5,
       "first": "2026-11-12T08:05:00.000Z",
       "last": "2026-11-12T12:55:00.000Z",
@@ -8902,6 +11457,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 33504,
+      "costs": {
+       "input": 0.000112,
+       "cacheWrite": 0.268,
+       "cacheRead": 0.019000000000000003,
+       "output": 0.16399999999999998,
+       "webSearch": 0
+      },
       "avgContext": 32132,
       "first": "2026-10-24T21:30:00.000Z",
       "last": "2026-10-25T01:30:00.000Z",
@@ -8922,6 +11484,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 39207,
+      "costs": {
+       "input": 0.000564,
+       "cacheWrite": 0.2196,
+       "cacheRead": 0.0288,
+       "output": 0.12299999999999998,
+       "webSearch": 0
+      },
       "avgContext": 35947.75,
       "first": "2026-11-09T13:00:00.000Z",
       "last": "2026-11-09T14:00:00.000Z",
@@ -8942,6 +11511,13 @@
       "webSearch": 3,
       "webFetch": 2,
       "maxContext": 18000,
+      "costs": {
+       "input": 0.03686,
+       "cacheWrite": 0.08024999999999999,
+       "cacheRead": 0.0018,
+       "output": 0.06215,
+       "webSearch": 0.03
+      },
       "avgContext": 10266.666666666666,
       "first": "2026-11-06T15:00:00.000Z",
       "last": "2026-11-06T15:45:00.000Z",
@@ -8962,6 +11538,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 240000,
+      "costs": {
+       "input": 0.0014405000000000002,
+       "cacheWrite": 0.09920000000000001,
+       "cacheRead": 0.0169,
+       "output": 0.0271,
+       "webSearch": 0
+      },
       "avgContext": 115005.25,
       "first": "2026-10-30T09:00:00.000Z",
       "last": "2026-10-30T10:00:00.000Z",
@@ -8982,6 +11565,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 14206,
+      "costs": {
+       "input": 0.00011200000000000001,
+       "cacheWrite": 0.0568,
+       "cacheRead": 0.0038699999999999993,
+       "output": 0.041499999999999995,
+       "webSearch": 0
+      },
       "avgContext": 13239,
       "first": "2026-11-12T10:15:00.000Z",
       "last": "2026-11-12T13:40:00.000Z",
@@ -9002,6 +11592,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 16010,
+      "costs": {
+       "input": 0.00007000000000000001,
+       "cacheWrite": 0.064,
+       "cacheRead": 0.0015,
+       "output": 0.03,
+       "webSearch": 0
+      },
       "avgContext": 15517.5,
       "first": "2026-11-11T22:40:00.000Z",
       "last": "2026-11-11T23:10:00.000Z",
@@ -9022,6 +11619,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 30012,
+      "costs": {
+       "input": 0.00035400000000000004,
+       "cacheWrite": 0.0414,
+       "cacheRead": 0.00493,
+       "output": 0.037575,
+       "webSearch": 0
+      },
       "avgContext": 20138,
       "first": "2026-10-20T08:05:00.000Z",
       "last": "2026-10-20T08:20:00.000Z",
@@ -9042,6 +11646,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 9609,
+      "costs": {
+       "input": 0.000062,
+       "cacheWrite": 0.0384,
+       "cacheRead": 0.0009,
+       "output": 0.0205,
+       "webSearch": 0
+      },
       "avgContext": 9315.5,
       "first": "2026-11-12T13:05:00.000Z",
       "last": "2026-11-12T13:30:00.000Z",
@@ -9062,6 +11673,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 300,
+      "costs": {
+       "input": 0.00003,
+       "cacheWrite": 0,
+       "cacheRead": 0,
+       "output": 0.00002,
+       "webSearch": 0
+      },
       "avgContext": 300,
       "first": "2026-11-12T07:52:10.000Z",
       "last": "2026-11-12T07:52:10.000Z",
@@ -9082,8 +11700,16 @@
       "webSearch": 3,
       "webFetch": 2,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.03993450000000001,
+       "cacheWrite": 1.7182500000000003,
+       "cacheRead": 0.21457000000000004,
+       "output": 0.9288700000000002,
+       "webSearch": 0.03
+      },
       "share": 0.9991973359050397,
-      "avgContext": 50507.97142857143
+      "avgContext": 50507.97142857143,
+      "sessions": 11
      },
      {
       "agent": "Explore",
@@ -9098,8 +11724,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 12000,
+      "costs": {
+       "input": 0.00025,
+       "cacheWrite": 0.0014,
+       "cacheRead": 0.00013000000000000002,
+       "output": 0.000575,
+       "webSearch": 0
+      },
       "share": 0.0008026640949604455,
-      "avgContext": 11250
+      "avgContext": 11250,
+      "sessions": 1
      }
     ],
     "skills": [
@@ -9116,8 +11750,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 28040,
+      "costs": {
+       "input": 0.00008,
+       "cacheWrite": 0.032,
+       "cacheRead": 0.002,
+       "output": 0.021,
+       "webSearch": 0
+      },
       "share": 0.018773137303788254,
-      "avgContext": 28040
+      "avgContext": 28040,
+      "sessions": 1
      }
     ],
     "mcp": [
@@ -9134,8 +11776,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 30012,
+      "costs": {
+       "input": 0.000024,
+       "cacheWrite": 0.008,
+       "cacheRead": 0.0028,
+       "output": 0.016,
+       "webSearch": 0
+      },
       "share": 0.009142531500305303,
-      "avgContext": 30012
+      "avgContext": 30012,
+      "sessions": 1
      }
     ],
     "machines": [
@@ -9152,8 +11802,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.0016400000000000004,
+       "cacheWrite": 1.381,
+       "cacheRead": 0.18973,
+       "output": 0.7481950000000002,
+       "webSearch": 0
+      },
       "share": 0.7909274758054718,
       "avgContext": 54401.63636363636,
+      "sessions": 6,
       "accounts": [
        {
         "account": "Work",
@@ -9168,8 +11826,16 @@
         "webSearch": 0,
         "webFetch": 0,
         "maxContext": 522011,
+        "costs": {
+         "input": 0.000986,
+         "cacheWrite": 0.6876000000000001,
+         "cacheRead": 0.1488,
+         "output": 0.35262,
+         "webSearch": 0
+        },
         "share": 0.512808734079847,
-        "avgContext": 77700.81818181818
+        "avgContext": 77700.81818181818,
+        "sessions": 4
        },
        {
         "account": "Personal",
@@ -9184,8 +11850,16 @@
         "webSearch": 0,
         "webFetch": 0,
         "maxContext": 48012,
+        "costs": {
+         "input": 0.0006540000000000001,
+         "cacheWrite": 0.6934,
+         "cacheRead": 0.04093,
+         "output": 0.395575,
+         "webSearch": 0
+        },
         "share": 0.48719126592015305,
-        "avgContext": 31102.454545454544
+        "avgContext": 31102.454545454544,
+        "sessions": 3
        }
       ]
      },
@@ -9202,8 +11876,16 @@
       "webSearch": 3,
       "webFetch": 2,
       "maxContext": 240000,
+      "costs": {
+       "input": 0.038544499999999995,
+       "cacheWrite": 0.33865000000000006,
+       "cacheRead": 0.02497,
+       "output": 0.18125000000000002,
+       "webSearch": 0.03
+      },
       "share": 0.20907252419452832,
       "avgContext": 39562.86666666667,
+      "sessions": 5,
       "accounts": [
        {
         "account": "Work",
@@ -9218,8 +11900,16 @@
         "webSearch": 0,
         "webFetch": 0,
         "maxContext": 240000,
+        "costs": {
+         "input": 0.0016225,
+         "cacheWrite": 0.22,
+         "cacheRead": 0.022269999999999998,
+         "output": 0.0986,
+         "webSearch": 0
+        },
         "share": 0.5583377960579673,
-        "avgContext": 54401.2
+        "avgContext": 54401.2,
+        "sessions": 3
        },
        {
         "account": "Club",
@@ -9234,8 +11924,16 @@
         "webSearch": 3,
         "webFetch": 2,
         "maxContext": 18000,
+        "costs": {
+         "input": 0.036921999999999996,
+         "cacheWrite": 0.11864999999999999,
+         "cacheRead": 0.0027,
+         "output": 0.08265,
+         "webSearch": 0.03
+        },
         "share": 0.4416622039420326,
-        "avgContext": 9886.2
+        "avgContext": 9886.2,
+        "sessions": 2
        }
       ]
      }
@@ -9635,8 +12333,16 @@
       "webSearch": 3,
       "webFetch": 2,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.03746400000000001,
+       "cacheWrite": 0.7756000000000001,
+       "cacheRead": 0.15460000000000002,
+       "output": 0.5016,
+       "webSearch": 0.03
+      },
       "share": 0.6651664974835488,
-      "avgContext": 73463.83333333333
+      "avgContext": 73463.83333333333,
+      "sessions": 4
      },
      {
       "model": "claude-sonnet-5-5",
@@ -9651,8 +12357,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 54010,
+      "costs": {
+       "input": 0.000324,
+       "cacheWrite": 0.37520000000000003,
+       "cacheRead": 0.01127,
+       "output": 0.139,
+       "webSearch": 0
+      },
       "share": 0.23327482910138914,
-      "avgContext": 20666.2
+      "avgContext": 20666.2,
+      "sessions": 4
      },
      {
       "model": "claude-opus-5-5-fast",
@@ -9667,8 +12381,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 30050,
+      "costs": {
+       "input": 0.0004,
+       "cacheWrite": 0.16,
+       "cacheRead": 0.008,
+       "output": 0.06,
+       "webSearch": 0
+      },
       "share": 0.10133240578393302,
-      "avgContext": 30050
+      "avgContext": 30050,
+      "sessions": 1
      },
      {
       "model": "claude-haiku-5-5",
@@ -9683,8 +12405,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 2600,
+      "costs": {
+       "input": 0.00009,
+       "cacheWrite": 0.00025,
+       "cacheRead": 0,
+       "output": 0.00016999999999999999,
+       "webSearch": 0
+      },
       "share": 0.0002262676311287471,
-      "avgContext": 1450
+      "avgContext": 1450,
+      "sessions": 2
      }
     ],
     "projects": [
@@ -9701,8 +12431,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.0006720000000000001,
+       "cacheWrite": 0.8904000000000001,
+       "cacheRead": 0.13790000000000002,
+       "output": 0.44412,
+       "webSearch": 0
+      },
       "share": 0.6535549750484477,
-      "avgContext": 71883
+      "avgContext": 71883,
+      "sessions": 4
      },
      {
       "project": "web",
@@ -9717,8 +12455,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 39207,
+      "costs": {
+       "input": 0.0007460000000000001,
+       "cacheWrite": 0.3404,
+       "cacheRead": 0.034170000000000006,
+       "output": 0.1945,
+       "webSearch": 0
+      },
       "share": 0.2528057186259964,
-      "avgContext": 22778.2
+      "avgContext": 22778.2,
+      "sessions": 3
      },
      {
       "project": "a-very-long-project-name-for-layout-checks-0123456789",
@@ -9733,8 +12479,16 @@
       "webSearch": 3,
       "webFetch": 2,
       "maxContext": 18000,
+      "costs": {
+       "input": 0.03686,
+       "cacheWrite": 0.08024999999999999,
+       "cacheRead": 0.0018,
+       "output": 0.06215,
+       "webSearch": 0.03
+      },
       "share": 0.0936393063255556,
-      "avgContext": 10266.666666666666
+      "avgContext": 10266.666666666666,
+      "sessions": 1
      }
     ],
     "sessions": [
@@ -9753,6 +12507,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 54010,
+      "costs": {
+       "input": 0.000268,
+       "cacheWrite": 0.6000000000000001,
+       "cacheRead": 0.022000000000000002,
+       "output": 0.241,
+       "webSearch": 0
+      },
       "avgContext": 47417.4,
       "first": "2026-11-02T08:40:00.000Z",
       "last": "2026-11-02T12:10:00.000Z",
@@ -9773,6 +12534,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.000312,
+       "cacheWrite": 0.252,
+       "cacheRead": 0.115,
+       "output": 0.1826,
+       "webSearch": 0
+      },
       "avgContext": 151644.5,
       "first": "2026-11-12T08:05:00.000Z",
       "last": "2026-11-12T12:55:00.000Z",
@@ -9793,6 +12561,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 39207,
+      "costs": {
+       "input": 0.000564,
+       "cacheWrite": 0.2196,
+       "cacheRead": 0.0288,
+       "output": 0.12299999999999998,
+       "webSearch": 0
+      },
       "avgContext": 35947.75,
       "first": "2026-11-09T13:00:00.000Z",
       "last": "2026-11-09T14:00:00.000Z",
@@ -9813,6 +12588,13 @@
       "webSearch": 3,
       "webFetch": 2,
       "maxContext": 18000,
+      "costs": {
+       "input": 0.03686,
+       "cacheWrite": 0.08024999999999999,
+       "cacheRead": 0.0018,
+       "output": 0.06215,
+       "webSearch": 0.03
+      },
       "avgContext": 10266.666666666666,
       "first": "2026-11-06T15:00:00.000Z",
       "last": "2026-11-06T15:45:00.000Z",
@@ -9833,6 +12615,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 14206,
+      "costs": {
+       "input": 0.00011200000000000001,
+       "cacheWrite": 0.0568,
+       "cacheRead": 0.0038699999999999993,
+       "output": 0.041499999999999995,
+       "webSearch": 0
+      },
       "avgContext": 13239,
       "first": "2026-11-12T10:15:00.000Z",
       "last": "2026-11-12T13:40:00.000Z",
@@ -9853,6 +12642,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 16010,
+      "costs": {
+       "input": 0.00007000000000000001,
+       "cacheWrite": 0.064,
+       "cacheRead": 0.0015,
+       "output": 0.03,
+       "webSearch": 0
+      },
       "avgContext": 15517.5,
       "first": "2026-11-11T22:40:00.000Z",
       "last": "2026-11-11T23:10:00.000Z",
@@ -9873,6 +12669,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 9609,
+      "costs": {
+       "input": 0.000062,
+       "cacheWrite": 0.0384,
+       "cacheRead": 0.0009,
+       "output": 0.0205,
+       "webSearch": 0
+      },
       "avgContext": 9315.5,
       "first": "2026-11-12T13:05:00.000Z",
       "last": "2026-11-12T13:30:00.000Z",
@@ -9893,6 +12696,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 300,
+      "costs": {
+       "input": 0.00003,
+       "cacheWrite": 0,
+       "cacheRead": 0,
+       "output": 0.00002,
+       "webSearch": 0
+      },
       "avgContext": 300,
       "first": "2026-11-12T07:52:10.000Z",
       "last": "2026-11-12T07:52:10.000Z",
@@ -9913,8 +12723,16 @@
       "webSearch": 3,
       "webFetch": 2,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.03827800000000001,
+       "cacheWrite": 1.31105,
+       "cacheRead": 0.17387000000000002,
+       "output": 0.7007700000000001,
+       "webSearch": 0.03
+      },
       "share": 1,
-      "avgContext": 44847.12
+      "avgContext": 44847.12,
+      "sessions": 8
      }
     ],
     "skills": [],
@@ -9933,8 +12751,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.0011740000000000001,
+       "cacheWrite": 1.0716000000000003,
+       "cacheRead": 0.1658,
+       "output": 0.5466200000000001,
+       "webSearch": 0
+      },
       "share": 0.7920227793828482,
       "avgContext": 70554,
+      "sessions": 4,
       "accounts": [
        {
         "account": "Work",
@@ -9949,8 +12775,16 @@
         "webSearch": 0,
         "webFetch": 0,
         "maxContext": 522011,
+        "costs": {
+         "input": 0.000986,
+         "cacheWrite": 0.6876000000000001,
+         "cacheRead": 0.1488,
+         "output": 0.35262,
+         "webSearch": 0
+        },
         "share": 0.6665975798708712,
-        "avgContext": 77700.81818181818
+        "avgContext": 77700.81818181818,
+        "sessions": 4
        },
        {
         "account": "Personal",
@@ -9965,8 +12799,16 @@
         "webSearch": 0,
         "webFetch": 0,
         "maxContext": 48012,
+        "costs": {
+         "input": 0.00018800000000000002,
+         "cacheWrite": 0.384,
+         "cacheRead": 0.017,
+         "output": 0.194,
+         "webSearch": 0
+        },
         "share": 0.3334024201291288,
-        "avgContext": 44349
+        "avgContext": 44349,
+        "sessions": 1
        }
       ]
      },
@@ -9983,8 +12825,16 @@
       "webSearch": 3,
       "webFetch": 2,
       "maxContext": 18000,
+      "costs": {
+       "input": 0.037104,
+       "cacheWrite": 0.23945,
+       "cacheRead": 0.008069999999999999,
+       "output": 0.15415,
+       "webSearch": 0.03
+      },
       "share": 0.20797722061715151,
       "avgContext": 12129.272727272728,
+      "sessions": 4,
       "accounts": [
        {
         "account": "Club",
@@ -9999,8 +12849,16 @@
         "webSearch": 3,
         "webFetch": 2,
         "maxContext": 18000,
+        "costs": {
+         "input": 0.036921999999999996,
+         "cacheWrite": 0.11864999999999999,
+         "cacheRead": 0.0027,
+         "output": 0.08265,
+         "webSearch": 0.03
+        },
         "share": 0.5779373429413748,
-        "avgContext": 9886.2
+        "avgContext": 9886.2,
+        "sessions": 2
        },
        {
         "account": "Work",
@@ -10015,8 +12873,16 @@
         "webSearch": 0,
         "webFetch": 0,
         "maxContext": 16010,
+        "costs": {
+         "input": 0.000182,
+         "cacheWrite": 0.1208,
+         "cacheRead": 0.00537,
+         "output": 0.0715,
+         "webSearch": 0
+        },
         "share": 0.4220626570586252,
-        "avgContext": 13998.5
+        "avgContext": 13998.5,
+        "sessions": 2
        }
       ]
      }
@@ -10590,8 +13456,16 @@
       "webSearch": 3,
       "webFetch": 2,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.03760800000000001,
+       "cacheWrite": 1.1516000000000002,
+       "cacheRead": 0.176,
+       "output": 0.7074000000000001,
+       "webSearch": 0.03
+      },
       "share": 0.6812909614263312,
-      "avgContext": 57533.444444444445
+      "avgContext": 57533.444444444445,
+      "sessions": 6
      },
      {
       "model": "claude-sonnet-5-5",
@@ -10606,8 +13480,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 54010,
+      "costs": {
+       "input": 0.000468,
+       "cacheWrite": 0.49520000000000003,
+       "cacheRead": 0.01607,
+       "output": 0.19400000000000006,
+       "webSearch": 0
+      },
       "share": 0.22867454158601896,
-      "avgContext": 21902.615384615383
+      "avgContext": 21902.615384615383,
+      "sessions": 6
      },
      {
       "model": "claude-opus-5-5-fast",
@@ -10622,8 +13504,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 30050,
+      "costs": {
+       "input": 0.0004,
+       "cacheWrite": 0.16,
+       "cacheRead": 0.008,
+       "output": 0.06,
+       "webSearch": 0
+      },
       "share": 0.07400659352089123,
-      "avgContext": 30050
+      "avgContext": 30050,
+      "sessions": 1
      },
      {
       "model": "claude-haiku-5-5",
@@ -10638,8 +13528,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 240000,
+      "costs": {
+       "input": 0.0017405,
+       "cacheWrite": 0.02085,
+       "cacheRead": 0.01703,
+       "output": 0.009845,
+       "webSearch": 0
+      },
       "share": 0.016027903466758513,
-      "avgContext": 66485.85714285714
+      "avgContext": 66485.85714285714,
+      "sessions": 4
      }
     ],
     "projects": [
@@ -10656,8 +13554,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.001058,
+       "cacheWrite": 1.0398,
+       "cacheRead": 0.14523000000000003,
+       "output": 0.523495,
+       "webSearch": 0
+      },
       "share": 0.5539422687006381,
-      "avgContext": 53814.22222222222
+      "avgContext": 53814.22222222222,
+      "sessions": 6
      },
      {
       "project": "web",
@@ -10672,8 +13578,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 240000,
+      "costs": {
+       "input": 0.0021865,
+       "cacheWrite": 0.43960000000000005,
+       "cacheRead": 0.051070000000000004,
+       "output": 0.22160000000000007,
+       "webSearch": 0
+      },
       "share": 0.2314995261990307,
-      "avgContext": 49128.78571428572
+      "avgContext": 49128.78571428572,
+      "sessions": 4
      },
      {
       "project": "a-very-long-project-name-for-layout-checks-0123456789",
@@ -10688,8 +13602,16 @@
       "webSearch": 3,
       "webFetch": 2,
       "maxContext": 33504,
+      "costs": {
+       "input": 0.036972,
+       "cacheWrite": 0.34825,
+       "cacheRead": 0.020800000000000003,
+       "output": 0.22614999999999996,
+       "webSearch": 0.03
+      },
       "share": 0.21455820510033088,
-      "avgContext": 22761.14285714286
+      "avgContext": 22761.14285714286,
+      "sessions": 2
      }
     ],
     "sessions": [
@@ -10708,6 +13630,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 54010,
+      "costs": {
+       "input": 0.000268,
+       "cacheWrite": 0.6000000000000001,
+       "cacheRead": 0.022000000000000002,
+       "output": 0.241,
+       "webSearch": 0
+      },
       "avgContext": 47417.4,
       "first": "2026-11-02T08:40:00.000Z",
       "last": "2026-11-02T12:10:00.000Z",
@@ -10728,6 +13657,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.000312,
+       "cacheWrite": 0.252,
+       "cacheRead": 0.115,
+       "output": 0.1826,
+       "webSearch": 0
+      },
       "avgContext": 151644.5,
       "first": "2026-11-12T08:05:00.000Z",
       "last": "2026-11-12T12:55:00.000Z",
@@ -10748,6 +13684,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 33504,
+      "costs": {
+       "input": 0.000112,
+       "cacheWrite": 0.268,
+       "cacheRead": 0.019000000000000003,
+       "output": 0.16399999999999998,
+       "webSearch": 0
+      },
       "avgContext": 32132,
       "first": "2026-10-24T21:30:00.000Z",
       "last": "2026-10-25T01:30:00.000Z",
@@ -10768,6 +13711,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 39207,
+      "costs": {
+       "input": 0.000564,
+       "cacheWrite": 0.2196,
+       "cacheRead": 0.0288,
+       "output": 0.12299999999999998,
+       "webSearch": 0
+      },
       "avgContext": 35947.75,
       "first": "2026-11-09T13:00:00.000Z",
       "last": "2026-11-09T14:00:00.000Z",
@@ -10788,6 +13738,13 @@
       "webSearch": 3,
       "webFetch": 2,
       "maxContext": 18000,
+      "costs": {
+       "input": 0.03686,
+       "cacheWrite": 0.08024999999999999,
+       "cacheRead": 0.0018,
+       "output": 0.06215,
+       "webSearch": 0.03
+      },
       "avgContext": 10266.666666666666,
       "first": "2026-11-06T15:00:00.000Z",
       "last": "2026-11-06T15:45:00.000Z",
@@ -10808,6 +13765,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 13505,
+      "costs": {
+       "input": 0.000032000000000000005,
+       "cacheWrite": 0.108,
+       "cacheRead": 0.0024,
+       "output": 0.041800000000000004,
+       "webSearch": 0
+      },
       "avgContext": 12754,
       "first": "2026-10-10T10:15:00.000Z",
       "last": "2026-10-10T10:40:00.000Z",
@@ -10828,6 +13792,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 240000,
+      "costs": {
+       "input": 0.0014405000000000002,
+       "cacheWrite": 0.09920000000000001,
+       "cacheRead": 0.0169,
+       "output": 0.0271,
+       "webSearch": 0
+      },
       "avgContext": 115005.25,
       "first": "2026-10-30T09:00:00.000Z",
       "last": "2026-10-30T10:00:00.000Z",
@@ -10848,6 +13819,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 14206,
+      "costs": {
+       "input": 0.00011200000000000001,
+       "cacheWrite": 0.0568,
+       "cacheRead": 0.0038699999999999993,
+       "output": 0.041499999999999995,
+       "webSearch": 0
+      },
       "avgContext": 13239,
       "first": "2026-11-12T10:15:00.000Z",
       "last": "2026-11-12T13:40:00.000Z",
@@ -10868,6 +13846,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 16010,
+      "costs": {
+       "input": 0.00007000000000000001,
+       "cacheWrite": 0.064,
+       "cacheRead": 0.0015,
+       "output": 0.03,
+       "webSearch": 0
+      },
       "avgContext": 15517.5,
       "first": "2026-11-11T22:40:00.000Z",
       "last": "2026-11-11T23:10:00.000Z",
@@ -10888,6 +13873,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 30012,
+      "costs": {
+       "input": 0.00035400000000000004,
+       "cacheWrite": 0.0414,
+       "cacheRead": 0.00493,
+       "output": 0.037575,
+       "webSearch": 0
+      },
       "avgContext": 20138,
       "first": "2026-10-20T08:05:00.000Z",
       "last": "2026-10-20T08:20:00.000Z",
@@ -10908,6 +13900,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 9609,
+      "costs": {
+       "input": 0.000062,
+       "cacheWrite": 0.0384,
+       "cacheRead": 0.0009,
+       "output": 0.0205,
+       "webSearch": 0
+      },
       "avgContext": 9315.5,
       "first": "2026-11-12T13:05:00.000Z",
       "last": "2026-11-12T13:30:00.000Z",
@@ -10928,6 +13927,13 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 300,
+      "costs": {
+       "input": 0.00003,
+       "cacheWrite": 0,
+       "cacheRead": 0,
+       "output": 0.00002,
+       "webSearch": 0
+      },
       "avgContext": 300,
       "first": "2026-11-12T07:52:10.000Z",
       "last": "2026-11-12T07:52:10.000Z",
@@ -10948,8 +13954,16 @@
       "webSearch": 3,
       "webFetch": 2,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.03996650000000001,
+       "cacheWrite": 1.8262500000000002,
+       "cacheRead": 0.21697000000000002,
+       "output": 0.9706700000000003,
+       "webSearch": 0.03
+      },
       "share": 0.9992369285125144,
-      "avgContext": 48467.21621621621
+      "avgContext": 48467.21621621621,
+      "sessions": 12
      },
      {
       "agent": "Explore",
@@ -10964,8 +13978,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 12000,
+      "costs": {
+       "input": 0.00025,
+       "cacheWrite": 0.0014,
+       "cacheRead": 0.00013000000000000002,
+       "output": 0.000575,
+       "webSearch": 0
+      },
       "share": 0.0007630714874855465,
-      "avgContext": 11250
+      "avgContext": 11250,
+      "sessions": 1
      }
     ],
     "skills": [
@@ -10982,8 +14004,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 28040,
+      "costs": {
+       "input": 0.00008,
+       "cacheWrite": 0.032,
+       "cacheRead": 0.002,
+       "output": 0.021,
+       "webSearch": 0
+      },
       "share": 0.017847124216859408,
-      "avgContext": 28040
+      "avgContext": 28040,
+      "sessions": 1
      }
     ],
     "mcp": [
@@ -11000,8 +14030,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 30012,
+      "costs": {
+       "input": 0.000024,
+       "cacheWrite": 0.008,
+       "cacheRead": 0.0028,
+       "output": 0.016,
+       "webSearch": 0
+      },
       "share": 0.008691562454485052,
-      "avgContext": 30012
+      "avgContext": 30012,
+      "sessions": 1
      }
     ],
     "machines": [
@@ -11018,8 +14056,16 @@
       "webSearch": 0,
       "webFetch": 0,
       "maxContext": 522011,
+      "costs": {
+       "input": 0.0016720000000000003,
+       "cacheWrite": 1.489,
+       "cacheRead": 0.19213,
+       "output": 0.7899950000000002,
+       "webSearch": 0
+      },
       "share": 0.8012402908873871,
       "avgContext": 50931,
+      "sessions": 7,
       "accounts": [
        {
         "account": "Personal",
@@ -11034,8 +14080,16 @@
         "webSearch": 0,
         "webFetch": 0,
         "maxContext": 48012,
+        "costs": {
+         "input": 0.000686,
+         "cacheWrite": 0.8014000000000001,
+         "cacheRead": 0.04333,
+         "output": 0.437375,
+         "webSearch": 0
+        },
         "share": 0.5187611437574536,
-        "avgContext": 28279.615384615383
+        "avgContext": 28279.615384615383,
+        "sessions": 4
        },
        {
         "account": "Work",
@@ -11050,8 +14104,16 @@
         "webSearch": 0,
         "webFetch": 0,
         "maxContext": 522011,
+        "costs": {
+         "input": 0.000986,
+         "cacheWrite": 0.6876000000000001,
+         "cacheRead": 0.1488,
+         "output": 0.35262,
+         "webSearch": 0
+        },
         "share": 0.4812388562425465,
-        "avgContext": 77700.81818181818
+        "avgContext": 77700.81818181818,
+        "sessions": 4
        }
       ]
      },
@@ -11068,8 +14130,16 @@
       "webSearch": 3,
       "webFetch": 2,
       "maxContext": 240000,
+      "costs": {
+       "input": 0.038544499999999995,
+       "cacheWrite": 0.33865000000000006,
+       "cacheRead": 0.02497,
+       "output": 0.18125000000000002,
+       "webSearch": 0.03
+      },
       "share": 0.19875970911261265,
       "avgContext": 39562.86666666667,
+      "sessions": 5,
       "accounts": [
        {
         "account": "Work",
@@ -11084,8 +14154,16 @@
         "webSearch": 0,
         "webFetch": 0,
         "maxContext": 240000,
+        "costs": {
+         "input": 0.0016225,
+         "cacheWrite": 0.22,
+         "cacheRead": 0.022269999999999998,
+         "output": 0.0986,
+         "webSearch": 0
+        },
         "share": 0.5583377960579673,
-        "avgContext": 54401.2
+        "avgContext": 54401.2,
+        "sessions": 3
        },
        {
         "account": "Club",
@@ -11100,8 +14178,16 @@
         "webSearch": 3,
         "webFetch": 2,
         "maxContext": 18000,
+        "costs": {
+         "input": 0.036921999999999996,
+         "cacheWrite": 0.11864999999999999,
+         "cacheRead": 0.0027,
+         "output": 0.08265,
+         "webSearch": 0.03
+        },
         "share": 0.4416622039420326,
-        "avgContext": 9886.2
+        "avgContext": 9886.2,
+        "sessions": 2
        }
       ]
      }
@@ -11648,8 +14734,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.000476,
+      "cacheWrite": 0.31160000000000004,
+      "cacheRead": 0.1358,
+      "output": 0.24559999999999998,
+      "webSearch": 0
+     },
      "share": 0.4525133303556252,
-     "avgContext": 102902.71428571429
+     "avgContext": 102902.71428571429,
+     "sessions": 2
     },
     {
      "model": "claude-sonnet-5-5",
@@ -11664,8 +14758,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 54010,
+     "costs": {
+      "input": 0.000302,
+      "cacheWrite": 0.41680000000000006,
+      "cacheRead": 0.01037,
+      "output": 0.1365,
+      "webSearch": 0
+     },
      "share": 0.368008190546353,
-     "avgContext": 23116.777777777777
+     "avgContext": 23116.777777777777,
+     "sessions": 4
     },
     {
      "model": "claude-opus-5-5-fast",
@@ -11680,8 +14782,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 30050,
+     "costs": {
+      "input": 0.0004,
+      "cacheWrite": 0.16,
+      "cacheRead": 0.008,
+      "output": 0.06,
+      "webSearch": 0
+     },
      "share": 0.14903766626851514,
-     "avgContext": 30050
+     "avgContext": 30050,
+     "sessions": 1
     },
     {
      "model": "claude-haiku-5-5",
@@ -11696,8 +14806,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 240000,
+     "costs": {
+      "input": 0.0014305000000000001,
+      "cacheWrite": 0.019200000000000002,
+      "cacheRead": 0.0169,
+      "output": 0.00912,
+      "webSearch": 0
+     },
      "share": 0.030440812829506857,
-     "avgContext": 110075.25
+     "avgContext": 110075.25,
+     "sessions": 2
     }
    ],
    "projects": [
@@ -11714,8 +14832,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.000422,
+      "cacheWrite": 0.4680000000000001,
+      "cacheRead": 0.12,
+      "output": 0.22962,
+      "webSearch": 0
+     },
      "share": 0.5337962810404057,
-     "avgContext": 101559.71428571429
+     "avgContext": 101559.71428571429,
+     "sessions": 3
     },
     {
      "project": "web",
@@ -11730,8 +14856,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 240000,
+     "costs": {
+      "input": 0.0021865,
+      "cacheWrite": 0.43960000000000005,
+      "cacheRead": 0.051070000000000004,
+      "output": 0.22160000000000007,
+      "webSearch": 0
+     },
      "share": 0.46620371895959445,
-     "avgContext": 49128.78571428572
+     "avgContext": 49128.78571428572,
+     "sessions": 4
     }
    ],
    "sessions": [
@@ -11750,6 +14884,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.000312,
+      "cacheWrite": 0.252,
+      "cacheRead": 0.115,
+      "output": 0.1826,
+      "webSearch": 0
+     },
      "avgContext": 151644.5,
      "first": "2026-11-12T08:05:00.000Z",
      "last": "2026-11-12T12:55:00.000Z",
@@ -11770,6 +14911,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 39207,
+     "costs": {
+      "input": 0.000564,
+      "cacheWrite": 0.2196,
+      "cacheRead": 0.0288,
+      "output": 0.12299999999999998,
+      "webSearch": 0
+     },
      "avgContext": 35947.75,
      "first": "2026-11-09T13:00:00.000Z",
      "last": "2026-11-09T14:00:00.000Z",
@@ -11790,6 +14938,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 54010,
+     "costs": {
+      "input": 0.00008,
+      "cacheWrite": 0.21600000000000003,
+      "cacheRead": 0.005,
+      "output": 0.047,
+      "webSearch": 0
+     },
      "avgContext": 52020,
      "first": "2026-11-02T11:45:00.000Z",
      "last": "2026-11-02T12:10:00.000Z",
@@ -11810,6 +14965,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 240000,
+     "costs": {
+      "input": 0.0014405000000000002,
+      "cacheWrite": 0.09920000000000001,
+      "cacheRead": 0.0169,
+      "output": 0.0271,
+      "webSearch": 0
+     },
      "avgContext": 115005.25,
      "first": "2026-10-30T09:00:00.000Z",
      "last": "2026-10-30T10:00:00.000Z",
@@ -11830,6 +14992,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 14206,
+     "costs": {
+      "input": 0.00011200000000000001,
+      "cacheWrite": 0.0568,
+      "cacheRead": 0.0038699999999999993,
+      "output": 0.041499999999999995,
+      "webSearch": 0
+     },
      "avgContext": 13239,
      "first": "2026-11-12T10:15:00.000Z",
      "last": "2026-11-12T13:40:00.000Z",
@@ -11850,6 +15019,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 16010,
+     "costs": {
+      "input": 0.00007000000000000001,
+      "cacheWrite": 0.064,
+      "cacheRead": 0.0015,
+      "output": 0.03,
+      "webSearch": 0
+     },
      "avgContext": 15517.5,
      "first": "2026-11-11T22:40:00.000Z",
      "last": "2026-11-11T23:10:00.000Z",
@@ -11870,6 +15046,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 300,
+     "costs": {
+      "input": 0.00003,
+      "cacheWrite": 0,
+      "cacheRead": 0,
+      "output": 0.00002,
+      "webSearch": 0
+     },
      "avgContext": 300,
      "first": "2026-11-12T07:52:10.000Z",
      "last": "2026-11-12T07:52:10.000Z",
@@ -11890,8 +15073,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.0026085000000000006,
+      "cacheWrite": 0.9076000000000003,
+      "cacheRead": 0.17107000000000003,
+      "output": 0.45122000000000007,
+      "webSearch": 0
+     },
      "share": 1,
-     "avgContext": 66605.76190476191
+     "avgContext": 66605.76190476191,
+     "sessions": 7
     }
    ],
    "skills": [],
@@ -11910,8 +15101,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.000986,
+      "cacheWrite": 0.6876000000000001,
+      "cacheRead": 0.1488,
+      "output": 0.35262,
+      "webSearch": 0
+     },
      "share": 0.7765136474848101,
      "avgContext": 77700.81818181818,
+     "sessions": 4,
      "accounts": [
       {
        "account": "Work",
@@ -11926,8 +15125,16 @@
        "webSearch": 0,
        "webFetch": 0,
        "maxContext": 522011,
+       "costs": {
+        "input": 0.000986,
+        "cacheWrite": 0.6876000000000001,
+        "cacheRead": 0.1488,
+        "output": 0.35262,
+        "webSearch": 0
+       },
        "share": 1,
-       "avgContext": 77700.81818181818
+       "avgContext": 77700.81818181818,
+       "sessions": 4
       }
      ]
     },
@@ -11944,8 +15151,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 240000,
+     "costs": {
+      "input": 0.0016225,
+      "cacheWrite": 0.22,
+      "cacheRead": 0.022269999999999998,
+      "output": 0.0986,
+      "webSearch": 0
+     },
      "share": 0.2234863525151901,
      "avgContext": 54401.2,
+     "sessions": 3,
      "accounts": [
       {
        "account": "Work",
@@ -11960,8 +15175,16 @@
        "webSearch": 0,
        "webFetch": 0,
        "maxContext": 240000,
+       "costs": {
+        "input": 0.0016225,
+        "cacheWrite": 0.22,
+        "cacheRead": 0.022269999999999998,
+        "output": 0.0986,
+        "webSearch": 0
+       },
        "share": 1,
-       "avgContext": 54401.2
+       "avgContext": 54401.2,
+       "sessions": 3
       }
      ]
     }
@@ -12450,8 +15673,16 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.03757600000000001,
+      "cacheWrite": 1.0436000000000003,
+      "cacheRead": 0.1736,
+      "output": 0.6656000000000001,
+      "webSearch": 0.03
+     },
      "share": 0.895170499399663,
-     "avgContext": 63130.875
+     "avgContext": 63130.875,
+     "sessions": 5
     },
     {
      "model": "claude-opus-5-5-fast",
@@ -12466,8 +15697,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 30050,
+     "costs": {
+      "input": 0.0004,
+      "cacheWrite": 0.16,
+      "cacheRead": 0.008,
+      "output": 0.06,
+      "webSearch": 0
+     },
      "share": 0.10482950060033708,
-     "avgContext": 30050
+     "avgContext": 30050,
+     "sessions": 1
     }
    ],
    "projects": [
@@ -12484,8 +15723,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.0005,
+      "cacheWrite": 0.6360000000000001,
+      "cacheRead": 0.132,
+      "output": 0.3766,
+      "webSearch": 0
+     },
      "share": 0.5255703202164885,
-     "avgContext": 105660.71428571429
+     "avgContext": 105660.71428571429,
+     "sessions": 2
     },
     {
      "project": "a-very-long-project-name-for-layout-checks-0123456789",
@@ -12500,8 +15747,16 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 33504,
+     "costs": {
+      "input": 0.036912,
+      "cacheWrite": 0.34800000000000003,
+      "cacheRead": 0.020800000000000003,
+      "output": 0.22599999999999995,
+      "webSearch": 0.03
+     },
      "share": 0.3037081370457541,
-     "avgContext": 26121.333333333332
+     "avgContext": 26121.333333333332,
+     "sessions": 2
     },
     {
      "project": "web",
@@ -12516,8 +15771,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 39207,
+     "costs": {
+      "input": 0.000564,
+      "cacheWrite": 0.2196,
+      "cacheRead": 0.0288,
+      "output": 0.12299999999999998,
+      "webSearch": 0
+     },
      "share": 0.17072154273775736,
-     "avgContext": 35947.75
+     "avgContext": 35947.75,
+     "sessions": 1
     }
    ],
    "sessions": [
@@ -12536,6 +15799,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 48012,
+     "costs": {
+      "input": 0.00018800000000000002,
+      "cacheWrite": 0.384,
+      "cacheRead": 0.017,
+      "output": 0.194,
+      "webSearch": 0
+     },
      "avgContext": 44349,
      "first": "2026-11-02T08:40:00.000Z",
      "last": "2026-11-02T10:45:00.000Z",
@@ -12556,6 +15826,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.000312,
+      "cacheWrite": 0.252,
+      "cacheRead": 0.115,
+      "output": 0.1826,
+      "webSearch": 0
+     },
      "avgContext": 151644.5,
      "first": "2026-11-12T08:05:00.000Z",
      "last": "2026-11-12T12:55:00.000Z",
@@ -12576,6 +15853,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 33504,
+     "costs": {
+      "input": 0.000112,
+      "cacheWrite": 0.268,
+      "cacheRead": 0.019000000000000003,
+      "output": 0.16399999999999998,
+      "webSearch": 0
+     },
      "avgContext": 32132,
      "first": "2026-10-24T21:30:00.000Z",
      "last": "2026-10-25T01:30:00.000Z",
@@ -12596,6 +15880,13 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 39207,
+     "costs": {
+      "input": 0.000564,
+      "cacheWrite": 0.2196,
+      "cacheRead": 0.0288,
+      "output": 0.12299999999999998,
+      "webSearch": 0
+     },
      "avgContext": 35947.75,
      "first": "2026-11-09T13:00:00.000Z",
      "last": "2026-11-09T14:00:00.000Z",
@@ -12616,6 +15907,13 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 18000,
+     "costs": {
+      "input": 0.0368,
+      "cacheWrite": 0.07999999999999999,
+      "cacheRead": 0.0018,
+      "output": 0.062,
+      "webSearch": 0.03
+     },
      "avgContext": 14100,
      "first": "2026-11-06T15:00:00.000Z",
      "last": "2026-11-06T15:20:00.000Z",
@@ -12636,8 +15934,16 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.03797600000000001,
+      "cacheWrite": 1.2036000000000002,
+      "cacheRead": 0.1816,
+      "output": 0.7256000000000001,
+      "webSearch": 0.03
+     },
      "share": 1,
-     "avgContext": 61184.94117647059
+     "avgContext": 61184.94117647059,
+     "sessions": 5
     }
    ],
    "skills": [],
@@ -12656,8 +15962,16 @@
      "webSearch": 0,
      "webFetch": 0,
      "maxContext": 522011,
+     "costs": {
+      "input": 0.0011760000000000002,
+      "cacheWrite": 1.1236000000000004,
+      "cacheRead": 0.17980000000000002,
+      "output": 0.6636000000000001,
+      "webSearch": 0
+     },
      "share": 0.9033402240524037,
      "avgContext": 67462.93333333333,
+     "sessions": 4,
      "accounts": [
       {
        "account": "Personal",
@@ -12672,8 +15986,16 @@
        "webSearch": 0,
        "webFetch": 0,
        "maxContext": 48012,
+       "costs": {
+        "input": 0.00030000000000000003,
+        "cacheWrite": 0.6520000000000001,
+        "cacheRead": 0.036000000000000004,
+        "output": 0.358,
+        "webSearch": 0
+       },
        "share": 0.5316089618001643,
-       "avgContext": 37367.857142857145
+       "avgContext": 37367.857142857145,
+       "sessions": 2
       },
       {
        "account": "Work",
@@ -12688,8 +16010,16 @@
        "webSearch": 0,
        "webFetch": 0,
        "maxContext": 522011,
+       "costs": {
+        "input": 0.000876,
+        "cacheWrite": 0.4716,
+        "cacheRead": 0.14379999999999998,
+        "output": 0.3056,
+        "webSearch": 0
+       },
        "share": 0.46839103819983574,
-       "avgContext": 93796.125
+       "avgContext": 93796.125,
+       "sessions": 2
       }
      ]
     },
@@ -12706,8 +16036,16 @@
      "webSearch": 3,
      "webFetch": 2,
      "maxContext": 18000,
+     "costs": {
+      "input": 0.0368,
+      "cacheWrite": 0.07999999999999999,
+      "cacheRead": 0.0018,
+      "output": 0.062,
+      "webSearch": 0.03
+     },
      "share": 0.09665977594759627,
      "avgContext": 14100,
+     "sessions": 1,
      "accounts": [
       {
        "account": "Club",
@@ -12722,8 +16060,16 @@
        "webSearch": 3,
        "webFetch": 2,
        "maxContext": 18000,
+       "costs": {
+        "input": 0.0368,
+        "cacheWrite": 0.07999999999999999,
+        "cacheRead": 0.0018,
+        "output": 0.062,
+        "webSearch": 0.03
+       },
        "share": 1,
-       "avgContext": 14100
+       "avgContext": 14100,
+       "sessions": 1
       }
      ]
     }
@@ -12874,7 +16220,7 @@
     "account": "Work",
     "left": "3h 32m",
     "minutesLeft": 212,
-    "cost": 0.083034,
+    "cost": 0.084838,
     "start": "2026-11-12 13:52",
     "end": "2026-11-12 18:52"
    },
@@ -12899,14 +16245,14 @@
     "account": "Work",
     "start": "2026-11-12 08:52",
     "end": "2026-11-12 13:52",
-    "cost": 0.56921,
+    "cost": 0.567406,
     "active": false
    },
    {
     "account": "Work",
     "start": "2026-11-12 13:52",
     "end": "2026-11-12 18:52",
-    "cost": 0.083034,
+    "cost": 0.084838,
     "active": true
    },
    {

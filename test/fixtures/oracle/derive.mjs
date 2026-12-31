@@ -142,7 +142,14 @@ const tok = (cs) => ({
     output: sum(cs, (c) => c.output), thinking: sum(cs, (c) => c.thinking), webSearch: sum(cs, (c) => c.webSearch), webFetch: sum(cs, (c) => c.webFetch),
     maxContext: Math.max(0, ...cs.map((c) => c.prompt)),
 });
-const totals = (cs) => ({ cost: sum(cs, (c) => c.cost), calls: cs.length, ...tok(cs) });
+const totals = (cs) => ({
+    cost: sum(cs, (c) => c.cost), calls: cs.length, ...tok(cs),
+    // the cost by token type (label `item`: uncached input, cache write, cache read, output, web search)
+    costs: {
+        input: sum(cs, (c) => c.byType.input), cacheWrite: sum(cs, (c) => c.byType.write5m + c.byType.write1h), cacheRead: sum(cs, (c) => c.byType.read),
+        output: sum(cs, (c) => c.byType.output), webSearch: sum(cs, (c) => c.web),
+    },
+});
 const group = (cs, key) => {
     const m = new Map();
     for (const c of cs) {
@@ -155,7 +162,9 @@ const group = (cs, key) => {
 const byCost = (rows) => rows.sort((a, b) => b.cost - a.cost);
 const dimension = (cs, key, label) => {
     const all = sum(cs, (c) => c.cost);
-    return byCost([...group(cs, key)].map(([k, g]) => ({ [label]: k, ...totals(g), share: sum(g, (c) => c.cost) / all, avgContext: sum(g, (c) => c.prompt) / g.length })));
+    return byCost([...group(cs, key)].map(([k, g]) => ({
+        [label]: k, ...totals(g), share: sum(g, (c) => c.cost) / all, avgContext: sum(g, (c) => c.prompt) / g.length, sessions: new Set(g.map((c) => c.session)).size,
+    })));
 };
 const inRange = (cs, from, to) => cs.filter((c) => c.date >= from && c.date <= to);
 const FIRST_DAY = calls[0].date;
@@ -178,17 +187,25 @@ function windows() {
             const w = ws.find((x) => at >= x.start && at < x.end);
             if (w) Object.assign(w, { end: hit.resetsAt / 60, start: hit.resetsAt / 60 - 300, fixed: true });
         }
+        // docs/how-it-works.md "5-hour windows": "An hour whose calls fall on both sides of a window's start is shared
+        // between the two windows by its minutes." An hour is one hourly record: one machine, local hour, model (fast
+        // apart) and account; its cost, calls and tokens go to each window in proportion to its active minutes there.
+        const minuteOf = (c) => Math.floor(Date.parse(c.ts) / 60000);
+        const hourRows = [...group(cs, (c) => [c.machine, c.date, c.hour, c.model].join('|')).values()].map((g) => ({ g, minutes: [...new Set(g.map(minuteOf))] }));
         for (const w of ws) {
-            const inside = cs.filter((c) => {
-                const m = Math.floor(Date.parse(c.ts) / 60000);
-                return m >= w.start && m < w.end;
-            });
+            const inside = cs.filter((c) => minuteOf(c) >= w.start && minuteOf(c) < w.end);
+            const share = (r) => r.minutes.filter((m) => m >= w.start && m < w.end).length / r.minutes.length;
+            const part = (f) => sum(hourRows, (r) => share(r) * sum(r.g, f));
             const nowMin = Date.parse(NOW) / 60000;
             const active = nowMin >= w.start && nowMin < w.end;
             out.push({
                 account, start: localHM(w.start * 60000), end: localHM(w.end * 60000), startUtc: new Date(w.start * 60000).toISOString(), endUtc: new Date(w.end * 60000).toISOString(),
-                ...totals(inside), tokens: sum(inside, (c) => c.input + c.write5m + c.write1h + c.read + c.output),
+                cost: part((c) => c.cost), calls: part(() => 1), tokens: part((c) => c.input + c.write5m + c.write1h + c.read + c.output),
+                // the calls whose own minute is inside, for reference: they differ only where an hour is shared
+                callsInside: inside.map((c) => c.id), costInside: sum(inside, (c) => c.cost),
                 active, minutesLeft: active ? w.end - nowMin : 0, fromLimit: !!w.fixed,
+                // rejected hits of the account inside the window
+                hits: limits.filter((l) => l.account === account && l.status === 'rejected' && Date.parse(l.ts) / 60000 >= w.start && Date.parse(l.ts) / 60000 < w.end).length,
             });
         }
     }
@@ -234,7 +251,7 @@ function insights(cs, from, to) {
         items: it,
         thinkingShare: t.thinking / t.output,
         fast: totals(cs.filter((c) => c.model.endsWith('-fast'))),
-        busiestWeekday: byWeekday[0][0], busiestHour: byHour[0][0],
+        busiestWeekday: byWeekday[0][0], busiestWeekdayCost: byWeekday[0][1], busiestHour: byHour[0][0], busiestHourCost: byHour[0][1],
         limits: { hits: hits.length, types: [...new Set(hits.map((h) => h.type))], last: hits.at(-1)?.ts },
         whatIf: Object.fromEntries(Object.keys(RATES).filter((m) => !m.endsWith('-fast')).map((m) => [m, repriced(cs, m)])),
         saved: sum(cs, (c) => c.readAtInput - c.byType.read),
@@ -259,13 +276,17 @@ function planReport(cs, from, to) {
         const g = cs.filter((c) => c.account === a.name);
         const cost = sum(g, (c) => c.cost);
         const price = PLAN_PRICE[a.plan];
-        return { account: a.name, plan: a.plan, price: price ?? null, cost, multiple: price ? ((cost / days) * 30) / price : null };
+        const hits = limits.filter((l) => l.account === a.name && l.status === 'rejected' && parts(l.ts).date >= from && parts(l.ts).date <= to).length;
+        return { account: a.name, plan: a.plan, price: price ?? null, days, cost, per30: (cost / days) * 30, multiple: price ? ((cost / days) * 30) / price : null, hits };
     }).filter((a) => a.cost > 0);
     const paid = accounts.filter((a) => a.price);
     const paidCost = sum(paid, (a) => a.cost), paidPrice = sum(paid, (a) => a.price);
+    const all = sum(cs, (c) => c.cost);
     return {
         days, months, accounts,
-        combined: { n: paid.length, price: paidPrice, cost: paidCost, multiple: ((paidCost / days) * 30) / paidPrice },
+        // the whole range: its cost over 30 days at its pace, against every plan
+        total: { days, cost: all, per30: (all / days) * 30, multiples: Object.fromEntries(Object.entries(PLAN_PRICE).map(([p, price]) => [p, ((all / days) * 30) / price])), hits: sum(months, (m) => m.hits) },
+        combined: { n: paid.length, price: paidPrice, cost: paidCost, per30: (paidCost / days) * 30, multiple: ((paidCost / days) * 30) / paidPrice },
         sponsored: accounts.filter((a) => a.plan === 'free').map((a) => a.account),
     };
 }
@@ -405,10 +426,11 @@ fs.writeFileSync(path.join(HERE, 'expected.json'), JSON.stringify(expected, null
 const leaves = (v) => (v && typeof v === 'object' ? Object.values(v).reduce((s, x) => s + leaves(x), 0) : 1);
 console.log(`expected.json: ${calls.length} calls, ${limits.length} limit hits, ${BLOCKS.length} windows, ${leaves({ cli: expected.cli, filters: expected.filters, page })} values`);
 
-// the fixture avoids money that sits on a half cent, where rounding to 2 places could go either way
+// the fixture avoids money the page shows that sits on a half cent, where rounding to 2 places could go either way (the
+// cost by token type of a row is only in --json, at 4 places)
 const ties = [];
 const walk = (v, at) => {
-    if (typeof v === 'number' && /cost|total|Avg|perWorkday|monthEnd|saved|perCall|price|read|write|output|input|web/.test(at.split('.').slice(-2).join('.')) && Math.abs(((Math.abs(v) * 100) % 1) - 0.5) < 0.002)
+    if (typeof v === 'number' && !at.includes('.costs.') && /cost|total|Avg|perWorkday|monthEnd|saved|perCall|price|read|write|output|input|web/.test(at.split('.').slice(-2).join('.')) && Math.abs(((Math.abs(v) * 100) % 1) - 0.5) < 0.002)
         ties.push(`${at} = ${v}`);
     else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, at + '.' + k);
 };

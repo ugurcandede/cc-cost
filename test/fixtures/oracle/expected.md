@@ -143,6 +143,10 @@ cost / days × 30; a plan multiple = that / the plan's monthly price.
 
 UTC minutes; per account across machines; background calls count; start at the first call's minute, 300 minutes,
 the next at the first call at or after the end; a rejected five_hour hit fixes its window to resetsAt − 5 h … resetsAt.
+A window's cost, calls and tokens come from the hourly records (one machine, local hour, model, account): "an hour whose
+calls fall on both sides of a window's start is shared between the two windows by its minutes" (how-it-works, "5-hour
+windows", added with Task 1). Limit hits per window (*assumed*): every rejected hit of the account inside it, the weekly
+one included. A window's tokens (*assumed*): input + cache writes + cache reads + output.
 
 | Account | Window (local) | Calls | Cost |
 |---|---|---|---|
@@ -155,13 +159,16 @@ the next at the first call at or after the end; a rejected five_hour hit fixes i
 | Club | Nov 6 16:00 – 21:00 | c35–c37 | 0.211060 |
 | Work | Nov 9 14:00 – 19:00 | c16–c19 | 0.371964 |
 | Work | Nov 11 23:40 – Nov 12 04:40 | c29 c30 | 0.095570 |
-| Work | Nov 12 08:52 – 13:52 (c20 at 07:52:10 UTC opens it) | c20 c21 c22 c31 c23 c32 | 0.569210 |
-| Work | Nov 12 13:52 – 18:52, **open, 3h 32m left** (c33 at 12:52:30 UTC is the minute the last one ended) | c33 c24 c34 | 0.083034 |
+| Work | Nov 12 08:52 – 13:52 (c20 at 07:52:10 UTC opens it) | c20 c21 c22 c31 c23, half of laptop's 13:00 hour | 0.567406 |
+| Work | Nov 12 13:52 – 18:52, **open, 3h 32m left** (c33 at 12:52:30 UTC is the minute the last one ended) | half of laptop's 13:00 hour, c24 c34 | 0.084838 |
 | Club | Nov 12 14:05 – 19:05, **open, 3h 45m left** | c38 c39 | 0.059862 |
 
-Work's 08:52 window = 0.000050 + 0.252160 + 0.091672 + 0.063060 + 0.148044 + 0.014224 = 0.569210. Its open window =
-0.010616 + 0.058036 + 0.014382 = 0.083034; 18:52 − 15:20 = 3 h 32 m. Without the background call the window would start
-at 08:05 UTC and c33 would not open a new one.
+Laptop's Sonnet record for local hour 13 on Nov 12 holds c32 (minute 12:30 UTC) and c33 (minute 12:52 UTC), one active
+minute on each side of 12:52, so each window takes half of it: (0.014224 + 0.010616) / 2 = 0.012420, one call each.
+Desk's Opus record for the same hour holds only c24 (12:55), all in the second window. Work's 08:52 window = 0.000050 +
+0.252160 + 0.091672 + 0.063060 + 0.148044 + 0.012420 = **0.567406** (by the calls' own minutes it would be 0.569210).
+Its open window = 0.012420 + 0.058036 + 0.014382 = **0.084838**; 18:52 − 15:20 = 3 h 32 m. Without the background call
+the window would start at 08:05 UTC and c33 would not open a new one.
 
 ## 9. The page (labels in src/i18n/en.ts `dash`)
 
@@ -196,7 +203,7 @@ dashboard counts its periods and ranges in the browser's time zone"):
 - Tables: §4, §5 restricted to the period; share = cost / the period's total.
 - Sidebar account cards (*assumed*: the account's cost in the period, its share of the period's total, its multiple as
   above with its own price): 30 days, Personal 1.130559 (38.5%), Work 1.5324985 (52.2%), Club 0.270922 (9.2%).
-- Right now: Work 3h 32m left, 0.083034 in the block; Club 3h 45m left, 0.059862.
+- Right now: Work 3h 32m left, 0.084838 in the block; Club 3h 45m left, 0.059862.
 - Today's blocks (*assumed*: windows that overlap today's local day): Work 23:40 (yesterday) – 04:40, 08:52 – 13:52,
   13:52 – 18:52 (open); Club 14:05 – 19:05 (open).
 - Busiest hours (label "Cost by weekday and hour"): 30 days, the costliest cell is Monday 09 (c11, 0.400080); then
