@@ -23,7 +23,7 @@ jobs:
       - run: yarn install --immutable
       - run: yarn typecheck
       - run: yarn test
-      - run: yarn build
+      - run: yarn build && yarn test:build
 
       - name: CLI smoke test
         shell: bash
@@ -45,3 +45,74 @@ jobs:
           node dist/cli.js setup --remove --no-color
           node dist/cli.js status --json > status.json
           node -e "const s = require('./status.json'); if (s.hook || s.schedule) process.exit(1)"
+
+  browser:
+    name: browsers · ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            engines: chromium firefox webkit
+          - os: macos-latest
+            engines: webkit
+          - os: windows-latest
+            engines: chromium
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: yarn playwright install --with-deps ${{ matrix.engines }}
+      - run: yarn build
+      - run: yarn test:browser
+        env:
+          CC_COST_BROWSERS: ${{ matrix.engines }}
+
+  # The SSH store against a real sshd: on Linux the Alpine image (BusyBox tar) of scripts/sshd, on macOS the
+  # system sshd (bsdtar) run as the runner user on 127.0.0.1:2222 with a throwaway config, host key and key
+  ssh:
+    name: real sshd · ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: corepack enable
+      - run: yarn install --immutable
+      - name: Docker
+        if: runner.os == 'Linux'
+        run: yarn test:ssh:docker
+      - name: System sshd
+        if: runner.os == 'macOS'
+        run: |
+          d="$RUNNER_TEMP/sshd"
+          mkdir -p "$d"
+          ssh-keygen -t ed25519 -N '' -q -f "$d/host"
+          ssh-keygen -t ed25519 -N '' -q -f "$d/key"
+          cp "$d/key.pub" "$d/authorized_keys"
+          cat > "$d/sshd_config" <<END
+          Port 2222
+          ListenAddress 127.0.0.1
+          HostKey $d/host
+          AuthorizedKeysFile $d/authorized_keys
+          PidFile $d/sshd.pid
+          PasswordAuthentication no
+          KbdInteractiveAuthentication no
+          UsePAM no
+          StrictModes no
+          END
+          /usr/sbin/sshd -f "$d/sshd_config" -E "$d/sshd.log"
+          for _ in $(seq 50); do nc -z 127.0.0.1 2222 && break; sleep 0.2; done
+          CC_COST_SSH_TEST="ssh://$(id -un)@127.0.0.1:2222/$d/data" CC_COST_SSH_KEY="$d/key" yarn test:ssh
+      - name: sshd log
+        if: failure() && runner.os == 'macOS'
+        run: cat "$RUNNER_TEMP/sshd/sshd.log"

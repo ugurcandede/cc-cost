@@ -10,6 +10,13 @@ const out = path.join(here, 'out');
 fs.mkdirSync(out, { recursive: true });
 const shim = path.join(here, "..", "..", "test", "fake-tty.mjs");
 const demo = path.join(here, 'demo.sh');
+// The dashboard's mono font, from the dev dependency, so every computer renders the same; its subset has no box
+// drawing, so the table rules come from the next font, which must be as wide (0.6em)
+const fontFace = (weight) => {
+    const file = path.join(here, '..', '..', 'node_modules', '@fontsource', 'jetbrains-mono', 'files', `jetbrains-mono-latin-${weight}-normal.woff2`);
+    return `@font-face{font-family:"JetBrains Mono";font-weight:${weight};src:url(data:font/woff2;base64,${fs.readFileSync(file).toString('base64')})}`;
+};
+const fonts = fontFace(400) + fontFace(600);
 const SHOTS = {
     summary: ['demo-pc', '--no-sync'],
     plan: ['demo-pc', 'plan', '--no-sync'],
@@ -51,11 +58,12 @@ for (const [name, args] of Object.entries(SHOTS)) {
     const body = ansiToHtml(r.stdout.replace(/\s+$/, ''));
     const cmd = 'cc-cost ' + args.slice(1).filter((a) => a !== '--no-sync').join(' ');
     fs.writeFileSync(path.join(out, `term-${name}.html`), `<!doctype html><meta charset="utf-8"><title>${cmd}</title>
-<style>body{margin:0;background:#0d0d0d;color:#e6e6e2;font:13px/1.45 "Cascadia Mono","JetBrains Mono",Consolas,monospace}
+<style>${fonts}
+body{margin:0;background:#0d0d0d;color:#e6e6e2;font:13px/1.45 "JetBrains Mono","Liberation Mono","DejaVu Sans Mono",Menlo,"Cascadia Mono",monospace}
 .win{display:inline-block;background:#161615;border:1px solid #2c2c2a;border-radius:10px;padding:14px 22px 20px;margin:16px}
 .bar{display:flex;gap:7px;margin:0 0 14px}.bar i{width:11px;height:11px;border-radius:50%;background:#3a3a38}
 .bar i:nth-child(1){background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
-pre{margin:0;white-space:pre}.p{color:#898781}</style>
+pre{margin:0;white-space:pre;font:inherit}.p{color:#898781}</style>
 <div class="win" id="win"><div class="bar"><i></i><i></i><i></i></div><pre><span class="p">$</span> ${cmd.trimEnd()}
 ${body}</pre></div>`);
     console.log(name, r.status, r.stdout.length);

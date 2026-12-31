@@ -1,0 +1,10 @@
+{
+  // The page and what it shares with the CLI, against the browser's types and none of Node's
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "types": []
+  },
+  "include": ["src/dashboard", "src/core", "src/i18n"],
+  "exclude": []
+}

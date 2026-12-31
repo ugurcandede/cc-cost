@@ -8,6 +8,7 @@
 #   demo.sh server-stop      stop the SSH server, to see how cc-cost copes without it
 #   demo.sh server-start     start it again, with its files and host key
 #   demo.sh down             stop the server and delete the demo folder
+#   demo.sh build            build the page as the next release, so the screenshots name its version
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 DEMO="${TMPDIR:-/tmp}/cc-cost-demo"
@@ -16,12 +17,13 @@ IMAGE=lscr.io/linuxserver/openssh-server:10.3_p1-r1-ls239
 CONTAINER=cc-cost-demo-sshd
 
 # Every path cc-cost looks at points inside the demo machine's home. CC_COST_TASK keeps a schedule
-# installed or removed here away from the real "cc-cost" task.
+# installed or removed here away from the real "cc-cost" task. CI keeps the pretend machines from sending anonymous
+# statistics, and the screenshots free of the line about them.
 as() {
     local h="$DEMO/$1"; shift
     PATH="$h/bin:$PATH" HOME="$h" USERPROFILE="$h" APPDATA="$h/AppData/Roaming" LOCALAPPDATA="$h/AppData/Local" \
         XDG_CONFIG_HOME="$h/.config" XDG_STATE_HOME="$h/.local/state" OneDrive= OneDriveConsumer= OneDriveCommercial= \
-        CLAUDE_CONFIG_DIR= CC_COST_TASK=cc-cost-demo "$@"
+        CLAUDE_CONFIG_DIR= CC_COST_TASK=cc-cost-demo CI=1 "$@"
 }
 
 # Windows may leave system folders (INetCache) in the demo home that rm cannot delete
@@ -92,7 +94,7 @@ up)
 demo-pc | demo-mac)
     m=$1; shift
     if [ "${1:-}" = setup ]; then set -- "$@" --no-schedule; fi
-    as "$m" node "$REPO/src/cli.ts" "$@"
+    as "$m" node "$REPO/src/cli/bin.ts" "$@"
     ;;
 server) as demo-pc ssh -o StrictHostKeyChecking=accept-new demo-pi 'ls -la cc-cost/machines' ;;
 server-stop)
@@ -108,9 +110,15 @@ server-start)
 down)
     docker rm -f "$CONTAINER" >/dev/null 2>&1 || true
     # the demo hooks and a cc-cost-demo schedule left by an older version of this script
-    [ -d "$DEMO/demo-pc" ] && as demo-pc node "$REPO/src/cli.ts" setup --remove --yes --no-color || true
+    [ -d "$DEMO/demo-pc" ] && as demo-pc node "$REPO/src/cli/bin.ts" setup --remove --yes --no-color || true
     wipe
     echo "removed"
     ;;
-*) sed -n '2,10p' "$0" ;;
+# package.json keeps its version until the release; the page is built as the next major
+build)
+    major=$(node -p "require('$REPO/package.json').version.split('.')[0]")
+    (cd "$REPO" && CC_COST_VERSION="$((major + 1)).0.0" node scripts/build.mjs)
+    echo "built as $((major + 1)).0.0"
+    ;;
+*) sed -n '2,11p' "$0" ;;
 esac
