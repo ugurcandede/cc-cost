@@ -655,14 +655,15 @@ export function limits(sel: Selection) {
 
 // ---------- colors
 
-// Chart colors by model: 2.0's eight keep theirs, the four current models follow. Checked with the dataviz palette
-// validator against the page's paper (#FFFFFF light, #181B21 dark): the current four and the first unlisted color are
-// apart from each other in both themes (every pair), and every adjacent pair of the whole list clears the hard gates; on
-// white, 2.0's green, amber and pink stay below 3:1 as in 2.0. Some current colors sit near an old model's; old models
+// Chart colors by model: 2.0's eight keep theirs, the current models follow (Opus 5.6 took what was the first unlisted
+// color). Checked with the dataviz palette validator against the page's paper (#FFFFFF light, #181B21 dark): the current
+// six and the first unlisted color are apart from each other in both themes (every pair, no hard fail; a few pairs in
+// the 6-8 CVD band, which the legend and tooltip names relieve), and every adjacent pair of the whole list clears the
+// hard gates; on white, 2.0's green, amber and pink stay below 3:1 as in 2.0, and the unlisted color in dark sits at 2.9:1. Some current colors sit near an old model's; old models
 // appear only in old months, and the legend and tooltip name every series.
 export const ORDER = [
     'claude-opus-5', 'claude-fable-5-1', 'claude-fable-5', 'claude-sonnet-5', 'claude-haiku-4-5', 'claude-opus-4-8', 'claude-sonnet-4-6', 'claude-opus-5-fast',
-    'claude-opus-5-5', 'claude-fable-5-2', 'claude-sonnet-5-5', 'claude-haiku-5-5',
+    'claude-opus-5-5', 'claude-fable-5-2', 'claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-opus-5-6', 'claude-sonnet-5-6',
 ];
 export interface Color {
     light: string;
@@ -674,7 +675,7 @@ export const PALETTE: Color[] = [
     pair('#2a78d6', '#3987e5'), pair('#eb6834', '#d95926'), pair('#1baf7a', '#199e70'), pair('#eda100', '#c98500'),
     pair('#e87ba4', '#d55181'), pair('#008300', '#008300'), pair('#4a3aa7', '#9085e9'), pair('#e34948', '#e66767'),
     pair('#3693c1', '#48a3d2'), pair('#97271b', '#ab594d'), pair('#6344f8', '#684cff'), pair('#984f92', '#bd0db7'),
-    pair('#5e904d', '#5eb03d'),
+    pair('#5e904d', '#5eb03d'), pair('#ee44aa', '#dd66aa'), pair('#0055aa', '#0066aa'),
 ];
 // Any further model
 export const GRAY: Color = pair('#7b8291', '#8b93a1');

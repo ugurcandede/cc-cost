@@ -15,7 +15,7 @@ import { call, claudeDir } from '../scan/transcripts.ts';
 import { cli, NOW, snapshot, world } from './harness.ts';
 
 const pkg = JSON.parse(fs.readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as { version: string };
-const offline = fill(en.pricesFallback, { reason: en.priceNote.offline, source: 'bundled', date: '2026-12-19' });
+const offline = fill(en.pricesFallback, { reason: en.priceNote.offline, source: 'bundled', date: '2026-12-31' });
 
 test('--help and --version, in the language asked for', async () => {
     const w = world();

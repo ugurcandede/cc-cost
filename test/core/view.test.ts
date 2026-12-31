@@ -284,14 +284,15 @@ test('the daily split: every model; the costliest seven accounts, projects or ma
 });
 
 test('split colors: the palette in order of cost over all the data, gray past it; the rest gray and hatched; a filter moves none', () => {
-    const projectsOf = viewData([{ ...pc, rows: Array.from({ length: 15 }, (_, i) => row(shiftDay('2026-12-01', i), `p${i}`, `s${i}`, 'claude-opus-5-5', 'acc-w', tokens(15 - i, 50_000))) }], TABLE);
+    const n = PALETTE.length;
+    const projectsOf = viewData([{ ...pc, rows: Array.from({ length: n + 2 }, (_, i) => row(shiftDay('2026-12-01', i), `p${i}`, `s${i}`, 'claude-opus-5-5', 'acc-w', tokens(n + 2 - i, 50_000))) }], TABLE);
     const all = projectsOf.rows;
-    for (let i = 0; i < 13; i++) assert.deepEqual(seriesColor('project', `p${i}`, all), { color: PALETTE[i], hatch: false }, `p${i}`);
-    assert.deepEqual(seriesColor('project', 'p13', all), { color: GRAY, hatch: false }, 'past the palette: gray, not hatched');
+    for (let i = 0; i < n; i++) assert.deepEqual(seriesColor('project', `p${i}`, all), { color: PALETTE[i], hatch: false }, `p${i}`);
+    assert.deepEqual(seriesColor('project', `p${n}`, all), { color: GRAY, hatch: false }, 'past the palette: gray, not hatched');
     assert.deepEqual(seriesColor('project', OTHER, all), { color: GRAY, hatch: true });
     assert.deepEqual(seriesColor('project', 'nowhere', all), { color: GRAY, hatch: false });
     // a filter that hides the costliest keys leaves the others' colors
-    const narrow = select(projectsOf, 'all', { project: ['p5', 'p14'] }, NOW, IST);
+    const narrow = select(projectsOf, 'all', { project: ['p5', `p${n + 1}`] }, NOW, IST);
     assert.deepEqual(overview(narrow, 'project').daily.keys.map((k) => seriesColor('project', k, narrow.data.rows).color), [PALETTE[5], GRAY]);
     assert.deepEqual(seriesColor('account', 'acc-w', DATA.rows).color, PALETTE[0]);
     assert.deepEqual(seriesColor('machine', 'pc', DATA.rows).color, PALETTE[1]);
@@ -562,7 +563,7 @@ test('viewData: without a configured plan, rows without an account take the plan
 
 test('colors: 2.0\'s eight keep theirs, the current models follow, others take the next free color by first appearance', () => {
     assert.deepEqual(ORDER, ['claude-opus-5', 'claude-fable-5-1', 'claude-fable-5', 'claude-sonnet-5', 'claude-haiku-4-5', 'claude-opus-4-8',
-        'claude-sonnet-4-6', 'claude-opus-5-fast', 'claude-opus-5-5', 'claude-fable-5-2', 'claude-sonnet-5-5', 'claude-haiku-5-5']);
+        'claude-sonnet-4-6', 'claude-opus-5-fast', 'claude-opus-5-5', 'claude-fable-5-2', 'claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-opus-5-6', 'claude-sonnet-5-6']);
     assert.deepEqual(PALETTE[0], { light: '#2a78d6', dark: '#3987e5' });
     assert.deepEqual(PALETTE[7], { light: '#e34948', dark: '#e66767' });
     ORDER.forEach((m, i) => assert.equal(colorOf(m, []).color, PALETTE[i]));
@@ -574,7 +575,7 @@ test('colors: 2.0\'s eight keep theirs, the current models follow, others take t
 });
 
 test('colors: a fast mode takes its model\'s color, hatched; 2.0\'s opus-5-fast keeps its own, hatched', () => {
-    for (const m of ['claude-opus-5-5', 'claude-fable-5-2', 'claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-opus-4-8'])
+    for (const m of ['claude-opus-5-5', 'claude-fable-5-2', 'claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-opus-4-8', 'claude-opus-5-6', 'claude-sonnet-5-6'])
         assert.deepEqual(colorOf(m + '-fast', []), { color: colorOf(m, []).color, hatch: true }, m);
     assert.deepEqual(colorOf('claude-opus-5-fast', []), { color: PALETTE[7], hatch: true });
     assert.notEqual(PALETTE[7], colorOf('claude-opus-5', []).color);

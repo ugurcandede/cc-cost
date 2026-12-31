@@ -109,7 +109,21 @@ test('the bundled table is the parsed page plus the models it dropped', () => {
     for (const [m, p] of Object.entries(t.fast)) assert.deepEqual(BUNDLED.fast[m], p, m);
     assert.deepEqual(BUNDLED.tiers, t.tiers);
     assert.deepEqual(BUNDLED.models['claude-3-5-haiku'], [0.8, 1, 1.6, 0.08, 4]);
-    assert.equal(BUNDLED.date, '2026-12-19');
+    assert.equal(BUNDLED.date, '2026-12-31');
+});
+
+test('the live page of 2026-12-31 parses whole: Opus 5.6 and Sonnet 5.6; the bundled table is it plus the models it dropped', () => {
+    const page = fs.readFileSync(new URL('../fixtures/pricing-2026-12-31.md', import.meta.url), 'utf8');
+    const r = parsePricingPage(page, '2026-12-31');
+    assert.ok(r.ok);
+    const t = r.table;
+    assert.deepEqual(t.models['claude-opus-5-6'], [4, 5, 8, 0.2, 20]);
+    assert.deepEqual(t.models['claude-sonnet-5-6'], [2, 2.5, 4, 0.1, 10]);
+    assert.deepEqual(t.fast['claude-opus-5-6'], [8, 10, 16, 0.4, 40]);
+    assert.deepEqual(BUNDLED.models, { ...t.models, 'claude-3-5-haiku': [0.8, 1, 1.6, 0.08, 4] });
+    assert.deepEqual(BUNDLED.fast, { ...t.fast, 'claude-opus-4-8': [10, 12.5, 20, 1, 50] });
+    assert.deepEqual(BUNDLED.tiers, t.tiers);
+    assert.equal(BUNDLED.webSearch, t.webSearch);
 });
 
 test('tier rows in reverse order give the same price and tier', () => {

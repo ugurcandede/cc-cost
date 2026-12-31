@@ -12,7 +12,7 @@ import { cli, data20, snapshot, world, type CliOptions, type World } from './har
 
 const PAGE = fs.readFileSync(new URL('../fixtures/pricing-2026-12-19.md', import.meta.url), 'utf8');
 const pkg = JSON.parse(fs.readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as { version: string };
-const offline = fill(en.pricesFallback, { reason: en.priceNote.offline, source: 'bundled', date: '2026-12-19' });
+const offline = fill(en.pricesFallback, { reason: en.priceNote.offline, source: 'bundled', date: '2026-12-31' });
 const unknown = fill(en.unknownModels, { list: 'claude-mystery-1' });
 
 // This machine (3.0, synced by the run) with two priced calls and one of a model without a price, today and two days
@@ -187,12 +187,12 @@ test('the footer: price notes, own prices that do not read, models without a pri
 
     // the page and the registry down
     const down = await online(w, ['models'], net(new Error('HTTP 503'), new Error('timeout')));
-    assert.ok(down.out.endsWith(fill(en.pricesFallback, { reason: 'HTTP 503', source: 'bundled', date: '2026-12-19' }) + '\n' + unknown), down.out);
+    assert.ok(down.out.endsWith(fill(en.pricesFallback, { reason: 'HTTP 503', source: 'bundled', date: '2026-12-31' }) + '\n' + unknown), down.out);
 
     // a page that does not parse; a newer version, asked once a day
     const newer = await online(w, ['models'], net('# nothing here', '9.0.0'));
     const notice = fill(en.update.available, { latest: '9.0.0', current: pkg.version });
-    assert.ok(newer.out.endsWith(fill(en.pricesFallback, { reason: en.priceNote.models, source: 'bundled', date: '2026-12-19' }) + '\n' + unknown + '\n\n' + notice), newer.out);
+    assert.ok(newer.out.endsWith(fill(en.pricesFallback, { reason: en.priceNote.models, source: 'bundled', date: '2026-12-31' }) + '\n' + unknown + '\n\n' + notice), newer.out);
     assert.ok((await online(w, ['models'], net('# nothing here', new Error('not asked again')))).out.endsWith(notice));
 
     // the page as it is: no note, the table saved by the sync; the same version: no notice

@@ -24,7 +24,7 @@ import { cli, data20, NOW, snapshot, world, type World } from './harness.ts';
 
 const PAGE = fs.readFileSync(new URL('../fixtures/pricing-2026-12-19.md', import.meta.url), 'utf8');
 const pkg = JSON.parse(fs.readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as { version: string };
-const offline = fill(en.pricesFallback, { reason: en.priceNote.offline, source: 'bundled', date: '2026-12-19' });
+const offline = fill(en.pricesFallback, { reason: en.priceNote.offline, source: 'bundled', date: '2026-12-31' });
 const at = (dir: string, file: string) => path.join(dir, ...file.split('/'));
 const refused = 'ssh: connect to host host port 22: Connection refused';
 const down = async (): Promise<RunResult> => ({ status: 255, stdout: Buffer.alloc(0), stderr: refused });
@@ -68,9 +68,9 @@ test('pricing: the table in use and where it comes from; --json the table itself
     assert.deepEqual(fs.readdirSync(w.data), [], 'nothing written');
     // the bundled prices in the language's words
     const turkish = (await cli(w, ['pricing', '--offline', '--lang', 'tr'])).out;
-    assert.ok(turkish.endsWith(fill(tr.pricesFallback, { reason: tr.priceNote.offline, source: 'paketle gelen', date: '2026-12-19' })), turkish);
+    assert.ok(turkish.endsWith(fill(tr.pricesFallback, { reason: tr.priceNote.offline, source: 'paketle gelen', date: '2026-12-31' })), turkish);
     assert.match(turkish, /^Fiyatlar \(\$\/MTok\)\nModel +Girdi +Yazma 5dk +Yazma 1sa +Okuma +Çıktı\n/);
-    assert.ok((await cli(w, ['status', '--lang', 'tr'])).out.includes('paketle gelen, 19 Ara'));
+    assert.ok((await cli(w, ['status', '--lang', 'tr'])).out.includes('paketle gelen, 31 Ara'));
 });
 
 test('pricing --refresh: the page fetched again and saved as this machine\'s prices; before the first sync, not saved', async () => {
@@ -96,7 +96,7 @@ test('pricing: a failed fetch, and own prices that do not read, are said', async
     const w = world();
     fs.writeFileSync(path.join(w.data, OVERRIDES), 'cut off');
     const r = await cli(w, ['pricing', '--refresh'], { deps: { fetch: async () => Promise.reject(new Error('HTTP 503')) } });
-    assert.ok(r.out.endsWith(fill(en.pricesFallback, { reason: 'HTTP 503', source: 'bundled', date: '2026-12-19' }) + '\n' + en.badOverrides), r.out);
+    assert.ok(r.out.endsWith(fill(en.pricesFallback, { reason: 'HTTP 503', source: 'bundled', date: '2026-12-31' }) + '\n' + en.badOverrides), r.out);
 });
 
 test('pricing with an unreachable server: ssh\'s message and exit 1', async () => {
@@ -112,7 +112,7 @@ test('status --json: 2.0\'s fields, the machine id, the machines on the 2.0 form
     assert.deepEqual(fresh, {
         version: pkg.version, config: empty.file, syncDir: empty.data, remote: '', machine: null, machineId: null, machines: [], old: [],
         problems: [], claudeDirs: [], accounts: [], retentionDays: 30, schedule: false, hook: false,
-        scheduleVersion: null, hookVersion: null, scheduleThis: false, hookThis: false, prices: { source: 'bundled', date: '2026-12-19' },
+        scheduleVersion: null, hookVersion: null, scheduleThis: false, hookThis: false, prices: { source: 'bundled', date: '2026-12-31' },
         analytics: { on: false, reason: 'ci' },
     });
 
@@ -181,7 +181,7 @@ test('status: one line per setting, the machines, accounts and plans, the schedu
     assert.equal(row(en.status.retention), fill(en.status.retentionValue, { n: 30 }));
     assert.equal(row(en.status.scheduler), '✓ ' + en.status.yes);
     assert.equal(row(en.status.hook), '✗ ' + en.status.no, 'every account needs the hook');
-    assert.equal(row(en.status.prices), 'bundled, 19 Dec');
+    assert.equal(row(en.status.prices), 'bundled, 31 Dec');
     assert.equal(row(en.status.analytics), `${en.analytics.off} (${en.analytics.why.ci})`);
     assert.deepEqual(await cli(w, ['status', '--quiet']), { code: 0, out: '', err: '' });
 

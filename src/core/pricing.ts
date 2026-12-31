@@ -32,9 +32,9 @@ const BUNDLED_TIERS: Record<string, Tier[]> = {
     'claude-haiku-5-5': [{ above: 100000, price: [0.5, 0.625, 1, 0.05, 2.5] }],
 };
 
-// Fallback when the live page can't be fetched or parsed. Checked against PRICING_URL on 2026-12-19.
+// Fallback when the live page can't be fetched or parsed. Checked against PRICING_URL on 2026-12-31.
 export const BUNDLED: PriceTable = {
-    date: '2026-12-19',
+    date: '2026-12-31',
     source: 'bundled',
     models: {
         'claude-fable-5-2': [8, 10, 16, 0.2, 40],
@@ -43,6 +43,7 @@ export const BUNDLED: PriceTable = {
         'claude-mythos-5-1': [10, 12.5, 20, 0.25, 50],
         'claude-fable-5': [10, 12.5, 20, 1, 50],
         'claude-mythos-5': [10, 12.5, 20, 1, 50],
+        'claude-opus-5-6': [4, 5, 8, 0.2, 20],
         'claude-opus-5-5': [4, 5, 8, 0.2, 20],
         'claude-opus-5': [5, 6.25, 10, 0.5, 25],
         'claude-opus-4-8': [5, 6.25, 10, 0.5, 25],
@@ -51,6 +52,7 @@ export const BUNDLED: PriceTable = {
         'claude-opus-4-5': [5, 6.25, 10, 0.5, 25],
         'claude-opus-4-1': [15, 18.75, 30, 1.5, 75],
         'claude-opus-4': [15, 18.75, 30, 1.5, 75],
+        'claude-sonnet-5-6': [2, 2.5, 4, 0.1, 10],
         'claude-sonnet-5-5': [2, 2.5, 4, 0.1, 10],
         'claude-sonnet-5': [2, 2.5, 4, 0.2, 10],
         'claude-sonnet-4-6': [3, 3.75, 6, 0.3, 15],
@@ -63,6 +65,7 @@ export const BUNDLED: PriceTable = {
     fast: {
         'claude-fable-5-2': [16, 20, 32, 0.4, 80],
         'claude-mythos-5-2': [16, 20, 32, 0.4, 80],
+        'claude-opus-5-6': [8, 10, 16, 0.4, 40],
         'claude-opus-5-5': [8, 10, 16, 0.4, 40],
         'claude-opus-5': [10, 12.5, 20, 1, 50],
         'claude-opus-4-8': [10, 12.5, 20, 1, 50],
