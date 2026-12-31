@@ -733,3 +733,56 @@ test('filter and account picks made before a transition\'s update runs each appl
     assert.deepEqual(views.at(-1)!.filters, { project: ['api', 'web'], account: 'acc-f' });
     assert.deepEqual(views.map((v) => v!.filters.account), [undefined, undefined, 'acc-p', undefined, 'acc-f']);
 });
+
+test('Escape closes the filters, the menus, the range form and the accounts hint wherever focus is (Safari leaves a clicked button unfocused); opening puts the keyboard inside, closing back on the button', async () => {
+    const focused = (el: HTMLElement | null) => win.document.activeElement === (el as unknown);
+    const click = async (el: HTMLElement | null) => {
+        el!.click();
+        await tick();
+    };
+    // the focus left on the body, as Safari leaves it after a click; then Escape there
+    const escapeOnBody = async () => {
+        (win.document.activeElement as unknown as HTMLElement).blur();
+        const e = new win.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+        win.document.body.dispatchEvent(e);
+        await tick();
+        return e.defaultPrevented;
+    };
+    show();
+    // the filters: opened, the first choice has the keyboard
+    await click($('.filter-btn'));
+    assert.ok(focused($('.popover .groups button')), 'the first choice');
+    assert.ok(await escapeOnBody());
+    assert.ok(!$('.popover'));
+    assert.ok(focused($('.filter-btn')), 'back on the button');
+    assert.equal(await escapeOnBody(), false, 'closed: Escape is not taken');
+    // the button again, and Reset view, close it and put the keyboard on the button
+    await click($('.filter-btn'));
+    await click($('.filter-btn'));
+    assert.ok(!$('.popover') && focused($('.filter-btn')));
+    await click($('.filter-btn'));
+    await click($('.popover .reset'));
+    assert.ok(!$('.popover') && focused($('.filter-btn')));
+    // the More menu and the language menu
+    for (const [button, menu] of [['.more-btn', '.more-menu'], ['.lang .lang-btn', '.lang-menu']] as const) {
+        await click($(button));
+        assert.ok(!!$(menu), menu);
+        assert.ok(await escapeOnBody());
+        assert.ok(!$(menu), menu);
+        assert.ok(focused($(button)), button);
+    }
+    // the range form
+    await click($('.more-btn'));
+    await click($$('.more-menu [role="menuitemradio"]').at(-1)!);
+    assert.ok(!!$('.range-form'));
+    assert.ok(await escapeOnBody());
+    assert.ok(!$('.range-form') && focused($('.more-btn')));
+    // the accounts hint, with one account
+    show({ loaded: { ...LOADED, snaps: [snap('mac', '2026-12-20T09:00:00Z', [row('2026-12-18', 'api', 'claude-opus-5-5', 'acc-p')], { accounts: { 'acc-p': { name: 'Personal', plan: 'max5x' } } })] } });
+    // shown under the pointer, the focus elsewhere (a blur would hide it on its own)
+    $('.info-btn')!.dispatchEvent(new win.Event('mouseenter', { bubbles: false }) as unknown as Event);
+    await tick();
+    assert.ok(!$('#acct-hint')!.hasAttribute('hidden') && !focused($('.info-btn')));
+    assert.ok(await escapeOnBody());
+    assert.ok($('#acct-hint')!.hasAttribute('hidden'));
+});

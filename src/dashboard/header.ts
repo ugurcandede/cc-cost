@@ -8,7 +8,7 @@ import type { Filters, Named, Period, Selection } from '../core/view.ts';
 import { FilterButton, DIMS, type Dim } from './filters.ts';
 import { shortRange } from './format.ts';
 import { count, fill, locale, type Lang, type Texts } from './i18n.ts';
-import { Radios, useMenu } from './parts.ts';
+import { Radios, useEscape, useMenu } from './parts.ts';
 
 const day = (d: string) => new Date(d + 'T00:00:00Z');
 const BUTTONS: Named[] = ['today', '7d', '30d', 'month', 'all'];
@@ -58,10 +58,11 @@ function RangeForm(p: { t: Texts; from: string; to: string; bounds: { first: str
     const [to, setTo] = useState(p.to);
     const box = useRef<HTMLDivElement>(null);
     useLayoutEffect(() => box.current!.querySelector('input')!.focus(), []);
+    useEscape(box, true, p.onCancel);
     const bad = !!from && !!to && to < from;
     const input = (label: string, value: string, set: (v: string) => void) => h('label', null, h('span', null, label),
         h('input', { type: 'date', min: bounds.first, max: bounds.last, value, onInput: (e: Event) => set((e.currentTarget as HTMLInputElement).value) }));
-    return h('div', { class: 'range-form', role: 'dialog', 'aria-label': t.rangeLabel, ref: box, onKeyDown: (e: KeyboardEvent) => e.key === 'Escape' && p.onCancel() },
+    return h('div', { class: 'range-form', role: 'dialog', 'aria-label': t.rangeLabel, ref: box },
         h('div', { class: 'range-fields' }, input(t.from, from, setFrom), input(t.to, to, setTo)),
         bad && h('p', { class: 'range-bad', role: 'alert' }, t.rangeBad),
         h('div', { class: 'range-actions' },

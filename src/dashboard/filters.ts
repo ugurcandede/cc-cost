@@ -6,6 +6,7 @@ import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { modelLabel } from '../core/aggregate.ts';
 import type { Filters, ViewData } from '../core/view.ts';
 import { fill, type Texts } from './i18n.ts';
+import { useEscape } from './parts.ts';
 
 export type Dim = 'machine' | 'project' | 'model';
 export const DIMS: Dim[] = ['machine', 'project', 'model'];
@@ -31,14 +32,21 @@ export interface FilterProps {
 export function FilterButton({ t, value, options, onChange, onReset }: FilterProps) {
     const [open, setOpen] = useState(false);
     const box = useRef<HTMLDivElement>(null);
-    // a click anywhere else closes the popover
+    // opened, the keyboard is in its first choice; a click anywhere else closes it; Escape anywhere, the button again
+    // or Reset view close it and put the keyboard back on the button
     useLayoutEffect(() => {
         if (!open) return;
+        box.current!.querySelector<HTMLElement>('.groups button')?.focus();
         const doc = box.current!.ownerDocument;
         const away = (e: Event) => !box.current!.contains(e.target as Node) && setOpen(false);
         doc.addEventListener('click', away);
         return () => doc.removeEventListener('click', away);
     }, [open]);
+    const close = () => {
+        setOpen(false);
+        box.current!.querySelector<HTMLElement>('.filter-btn')!.focus();
+    };
+    useEscape(box, open, close);
     const chosen = DIMS.flatMap((dim) => (value[dim] ?? []).map((v) => ({ dim, v })));
     const title = chosen.length ? fill(t.filtersOn, { list: chosen.map((c) => `${t[c.dim]} ${c.v}`).join(', ') }) : t.filterAdd;
     const toggle = (dim: Dim, v: string) => onChange((now) => {
@@ -47,8 +55,8 @@ export function FilterButton({ t, value, options, onChange, onReset }: FilterPro
     });
     const check = h('svg', { viewBox: '0 0 24 24', width: 12, height: 12, fill: 'none', stroke: 'currentColor', 'stroke-width': 3, 'stroke-linecap': 'round', 'aria-hidden': 'true' },
         h('path', { d: 'M5 12.5l4.5 4.5L19 7.5' }));
-    return h('div', { class: 'filter', ref: box, onKeyDown: (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false) },
-        h('button', { type: 'button', class: `filter-btn${chosen.length ? ' on' : ''}`, 'aria-haspopup': 'menu', 'aria-expanded': String(open), 'aria-label': title, title, onClick: () => setOpen(!open) },
+    return h('div', { class: 'filter', ref: box },
+        h('button', { type: 'button', class: `filter-btn${chosen.length ? ' on' : ''}`, 'aria-haspopup': 'menu', 'aria-expanded': String(open), 'aria-label': title, title, onClick: () => (open ? close() : setOpen(true)) },
             h('svg', { viewBox: '0 0 24 24', width: 16, height: 16, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'aria-hidden': 'true' },
                 h('path', { d: 'M4 6h16M7 12h10M10 18h4' })),
             chosen.length > 0 && h('span', { class: 'count', 'aria-hidden': 'true' }, chosen.length)),
@@ -73,7 +81,7 @@ export function FilterButton({ t, value, options, onChange, onReset }: FilterPro
                             h('span', { class: 'box' }, check), h('span', { class: 'label' }, v));
                     })))),
             h('div', { class: 'popover-foot' }, h('button', { type: 'button', class: 'reset', onClick: () => {
-                setOpen(false);
+                close();
                 onReset();
             } }, t.resetView))));
 }

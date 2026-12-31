@@ -73,6 +73,24 @@ export function Radios<K>(p: { label: string; cls: string; items: Radio<K>[]; va
 // A menu button and its menu (the language, the periods past the buttons): opened, the chosen item or the first has
 // the focus; the arrow keys, Home and End move it; Escape closes the menu and gives the focus back to the button, as
 // choosing does; a click elsewhere closes it. Spread `item` on each item and give `box` the element holding both.
+// While `on`, Escape anywhere in the page calls `close`: Safari does not focus a button it clicks, so the key may go to
+// the body rather than to what is open. `box`: an element of the page, for its document.
+export function useEscape(box: { current: HTMLElement | null }, on: boolean, close: () => void) {
+    const latest = useRef(close);
+    latest.current = close;
+    useLayoutEffect(() => {
+        if (!on) return;
+        const doc = box.current!.ownerDocument;
+        const key = (e: KeyboardEvent) => {
+            if (e.key !== 'Escape') return;
+            e.preventDefault();
+            latest.current();
+        };
+        doc.addEventListener('keydown', key);
+        return () => doc.removeEventListener('keydown', key);
+    }, [on]);
+}
+
 export function useMenu() {
     const [open, setOpen] = useState(false);
     const box = useRef<HTMLDivElement>(null);
@@ -89,15 +107,10 @@ export function useMenu() {
         setOpen(false);
         box.current!.querySelector<HTMLElement>('[aria-haspopup]')!.focus();
     };
+    useEscape(box, open, close);
     return {
         open, box, close,
         toggle: () => setOpen(!open),
-        item: {
-            onKeyDown: (e: KeyboardEvent) => {
-                if (e.key !== 'Escape') return moveFocus(e, '[role="menu"]', 'button');
-                e.preventDefault();
-                close();
-            },
-        },
+        item: { onKeyDown: (e: KeyboardEvent) => moveFocus(e, '[role="menu"]', 'button') },
     };
 }

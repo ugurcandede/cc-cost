@@ -11,7 +11,7 @@ import { sourceName } from '../core/pricing.ts';
 import { STALE, accountPlan, coverage, planFigures, shiftDay, type Selection } from '../core/view.ts';
 import { LANGS } from '../i18n/index.ts';
 import { pct, shortDay, shortRange, times, usd } from './format.ts';
-import { CLOCK, Radios, pad, useMenu, withNode } from './parts.ts';
+import { CLOCK, Radios, pad, useEscape, useMenu, withNode } from './parts.ts';
 import { LANG_LIST, count, fill, langName, type Lang, type Texts } from './i18n.ts';
 
 export const SCREENS = ['overview', 'models', 'projects', 'sessions', 'attribution', 'machines', 'limits'] as const;
@@ -191,7 +191,7 @@ export interface SidebarProps {
 }
 
 // One account: an "i" by the heading whose tooltip says the others show up too, and where their plans are set. Shown on
-// hover, on focus and on a tap; hidden on blur, on Escape and on a press anywhere else (a tap elsewhere on a phone, which
+// hover, on focus and on a tap; hidden on blur, on Escape wherever focus is and on a press anywhere else (a tap elsewhere on a phone, which
 // does not blur the button), and a moment after the pointer leaves the icon or the tooltip, so it can cross the gap onto
 // the tooltip and stay (WCAG 1.4.13). Fixed under the icon, kept inside the window (the sidebar clips what sticks out of
 // it).
@@ -222,13 +222,14 @@ function AccountsHint({ t }: { t: Texts }) {
         stay();
         timer.current = setTimeout(hide, HINT_LINGER);
     };
+    useEscape(box, !!at, hide);
     return h('span', { class: 'acct-info', ref: box },
         h('button', { type: 'button', class: 'info-btn', ref: btn, 'aria-label': t.aboutAccounts, 'aria-describedby': 'acct-hint',
             onMouseEnter: () => {
                 stay();
                 show();
             },
-            onMouseLeave: leave, onFocus: show, onBlur: hide, onClick: show, onKeyDown: (e: KeyboardEvent) => e.key === 'Escape' && hide() },
+            onMouseLeave: leave, onFocus: show, onBlur: hide, onClick: show },
         h('svg', { viewBox: '0 0 24 24', width: 16, height: 16, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'aria-hidden': 'true' },
             h('circle', { cx: 12, cy: 12, r: 9 }), h('path', { d: 'M12 11v6M12 7.5v.01' }))),
         h('span', { id: 'acct-hint', role: 'tooltip', class: 'tooltip', hidden: !at, style: at && { left: `${at.left}px`, top: `${at.top}px` }, onMouseEnter: stay, onMouseLeave: leave },
