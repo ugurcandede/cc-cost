@@ -432,9 +432,13 @@ for (const name of names) {
                     }
                     assert.equal(Math.round(frames.at(-1)!.width), opening ? 272 : 72, where);
                     assert.equal(frames.at(-1)!.cls, opening ? 'side overlay' : 'side collapsed reveal', where);
-                    // closing, the rail's layout from the start: in the last frame over the page, the logo, the fold
-                    // button and the first icon already where the rail has them
-                    if (!opening) assert.equal(frames.filter((f) => f.cls.includes('closing')).at(-1)!.at, frames.at(-1)!.at, `${where}: nothing moves at the end`);
+                    // closing, the rail's layout from the start: in every frame over the page, the logo, the fold button
+                    // and the first icon already where the rail has them
+                    if (!opening) {
+                        const closing = frames.filter((f) => f.cls.includes('closing'));
+                        assert.ok(closing.length > 0, `${where}: a closing state`);
+                        for (const [k, f] of closing.entries()) assert.equal(f.at, frames.at(-1)!.at, `${where}, closing frame ${k}: nothing moves`);
+                    }
                     if (calm) assert.equal(frames.some((f) => between(f.width)), false, `${where}: no width animation`);
                     else if (name === 'chromium') assert.ok(frames.some((f) => between(f.width)), `${where}: mid-way ${frames.map((x) => Math.round(x.width)).join(' ')}`);
                 }
